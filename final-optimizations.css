@@ -1,0 +1,96 @@
+/* ===== Final Performance Optimizations ===== */
+
+/* Critical CSS for instant rendering */
+.critical-css {
+  display: block !important;
+}
+
+/* Non-critical CSS - load later */
+.non-critical-css {
+  display: none !important;
+}
+
+/* Optimize font loading */
+@font-face {
+  font-family: 'Cairo';
+  font-display: swap;
+  src: local('Cairo'), url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+}
+
+/* Reduce paint operations */
+* {
+  will-change: auto !important;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Optimize images */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Hide external resources on slow connections */
+@media (prefers-reduced-data: reduce) {
+  img,
+  video,
+  iframe {
+    display: none !important;
+  }
+  
+  body {
+    background: #000 !important;
+    background-image: none !important;
+  }
+}
+
+/* Ultra performance mode for mobile */
+@media (max-width: 768px) {
+  /* Disable all animations */
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+  
+  /* Remove all effects */
+  * {
+    filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  
+  /* Simple backgrounds */
+  body {
+    background: #0f0f0f !important;
+    background-image: none !important;
+  }
+  
+  /* Optimize scrolling */
+  html,
+  body {
+    -webkit-overflow-scrolling: touch;
+    overflow-x: hidden;
+  }
+  
+  /* Remove complex layouts */
+  .animated-bg,
+  .social-icons-bg,
+  #snow-bg {
+    display: none !important;
+  }
+}
+
+/* Memory optimization */
+.memory-optimized {
+  contain: layout style paint;
+}
+
+/* Network optimization */
+.network-optimized {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 500px;
+}

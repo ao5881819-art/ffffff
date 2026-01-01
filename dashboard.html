@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<title>service galaxy | لوحة التحكم</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="responsive-universal.css">
+<link rel="stylesheet" href="mobile-optimized.css">
+
+
+
+
+
+
+<style>
+*{box-sizing:border-box; margin:0; padding:0;}
+body{
+  font-family:'Cairo', sans-serif;
+  background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 50%, #16213e 100%);
+  color:#fff;
+  min-height:100vh;
+  display:flex;
+}
+
+/* ===== Sidebar ===== */
+.sidebar {
+  width: 280px;
+  background: rgba(0, 0, 0, 0.9);
+  border: 2px solid #3498db;
+  border-radius: 20px;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+  margin: 20px;
+  height: fit-content;
+}
+
+.sidebar-header {
+  text-align: center;
+  margin-bottom: 40px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #3498db;
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.sidebar-logo-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: 2px solid #3498db;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  background: #000;
+}
+
+.sidebar-logo span {
+  font-size: 24px;
+  font-weight: 700;
+  color: #3498db;
+}
+
+.user-info {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.user-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 2px solid #3498db;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 15px;
+  font-size: 32px;
+  background: #000;
+  color: #3498db;
+}
+
+.user-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.user-role {
+  font-size: 14px;
+  color: #666;
+}
+
+.nav-menu {
+  list-style: none;
+  flex: 1;
+}
+
+.nav-item {
+  margin-bottom: 10px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 20px;
+  color: #666;
+  text-decoration: none;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.nav-link:hover, .nav-link.active {
+  background: #3498db;
+  color: #fff;
+  transform: translateX(-5px);
+}
+
+.nav-link i {
+  width: 20px;
+  text-align: center;
+}
+
+.logout-btn {
+  background: #e74c3c;
+  border: none;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  margin-top: 20px;
+}
+
+.logout-btn:hover {
+  background: #c0392b;
+  transform: translateY(-2px);
+}
+
+/* ===== Main Content ===== */
+.main-content {
+  flex: 1;
+  padding: 30px;
+  overflow-y: auto;
+}
+
+.header {
+  background: rgba(0, 0, 0, 0.9);
+  border: 2px solid #3498db;
+  border-radius: 20px;
+  padding: 25px 30px;
+  margin-bottom: 30px;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.header-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #3498db;
+}
+
+.header-stats {
+  display: flex;
+  gap: 20px;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-number {
+  font-size: 24px;
+  font-weight: 700;
+  color: #3498db;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: #666;
+  margin-top: 5px;
+}
+
+/* ===== Dashboard Grid ===== */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.card {
+  background: rgba(0, 0, 0, 0.9);
+  border: 2px solid #3498db;
+  border-radius: 20px;
+  padding: 25px;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 25px rgba(52,152,219,.7);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #3498db;
+}
+
+.card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.card-icon.blue {
+  background: rgba(52,152,219,0.2);
+  color: #3498db;
+}
+
+.card-icon.green {
+  background: rgba(46,204,113,0.2);
+  color: #2ecc71;
+}
+
+.card-icon.orange {
+  background: rgba(243,156,18,0.2);
+  color: #f39c12;
+}
+
+.card-icon.red {
+  background: rgba(231,76,60,0.2);
+  color: #e74c3c;
+}
+
+.card-value {
+  font-size: 32px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.card-change {
+  font-size: 14px;
+  color: #666;
+}
+
+.card-change.positive {
+  color: #2ecc71;
+}
+
+.card-change.negative {
+  color: #e74c3c;
+}
+
+/* ===== Recent Orders ===== */
+.recent-orders {
+  background: rgba(0, 0, 0, 0.9);
+  border: 2px solid #3498db;
+  border-radius: 20px;
+  padding: 25px;
+}
+
+.section-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #3498db;
+  margin-bottom: 20px;
+}
+
+.orders-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.orders-table th {
+  text-align: right;
+  padding: 15px;
+  border-bottom: 2px solid #3498db;
+  font-weight: 600;
+  color: #3498db;
+}
+
+.orders-table td {
+  padding: 15px;
+  border-bottom: 1px solid #333;
+  color: #666;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-badge.completed {
+  background: rgba(46,204,113,0.2);
+  color: #2ecc71;
+}
+
+.status-badge.pending {
+  background: rgba(243,156,18,0.2);
+  color: #f39c12;
+}
+
+.status-badge.processing {
+  background: rgba(52,152,219,0.2);
+  color: #3498db;
+}
+
+/* ===== Quick Actions ===== */
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.action-btn {
+  background: rgba(0, 0, 0, 0.9);
+  border: 2px solid #3498db;
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  color: #333;
+}
+
+.action-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 25px rgba(52,152,219,.7);
+  background: #3498db;
+}
+
+.action-btn i {
+  font-size: 32px;
+  margin-bottom: 10px;
+  display: block;
+  color: #3498db;
+}
+
+.action-btn:hover i {
+  color: #fff;
+}
+
+.action-btn span {
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    left: -280px;
+    top: 0;
+    height: 100vh;
+    z-index: 1000;
+  }
+  
+  .sidebar.active {
+    left: 0;
+  }
+  
+  .main-content {
+    padding: 20px;
+  }
+  
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .header-stats {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+/* Mobile Menu Toggle */
+.menu-toggle {
+  display: none;
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1001;
+  background: #111;
+  border: 2px solid #3498db;
+  color: #3498db;
+  padding: 10px 15px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0b0b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3498db;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #5dade2;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Snow Background -->
+<div id="snow-bg"></div>
+
+<!-- Mobile Menu Toggle -->
+<button class="menu-toggle" onclick="toggleSidebar()">
+  <i class="fas fa-bars"></i>
+</button>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">✨</div>
+      <span>service galaxy</span>
+    </div>
+  </div>
+  
+  <div class="user-info">
+    <div class="user-avatar">
+      <i class="fas fa-user"></i>
+    </div>
+    <div class="user-name" id="userName">اسم المستخدم</div>
+    <div class="user-role">عميل</div>
+  </div>
+  
+  <nav>
+    <ul class="nav-menu">
+      <li class="nav-item">
+        <a href="#" class="nav-link active">
+          <i class="fas fa-home"></i>
+          <span>لوحة التحكم</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="services.html" class="nav-link">
+          <i class="fas fa-shopping-cart"></i>
+          <span>خدمات جديدة</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="#" class="nav-link">
+          <i class="fas fa-list"></i>
+          <span>طلباتي</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="#" class="nav-link">
+          <i class="fas fa-wallet"></i>
+          <span>المحفظة</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="#" class="nav-link">
+          <i class="fas fa-chart-bar"></i>
+          <span>الإحصائيات</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="#" class="nav-link">
+          <i class="fas fa-cog"></i>
+          <span>الإعدادات</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+  
+  <button class="logout-btn" onclick="logout()">
+    <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+  </button>
+</aside>
+
+<!-- Main Content -->
+<main class="main-content">
+  <!-- Header -->
+  <div class="header">
+    <div class="header-top">
+      <h1 class="header-title">لوحة التحكم</h1>
+      <div class="header-stats">
+        <div class="stat-item" id="totalOrders">
+          <div class="stat-number">156</div>
+          <div class="stat-label">إجمالي الطلبات</div>
+        </div>
+        <div class="stat-item" id="totalUsers">
+          <div class="stat-number">450,000</div>
+          <div class="stat-label">العملاء</div>
+        </div>
+        <div class="stat-item" id="activeOrders">
+          <div class="stat-number">98%</div>
+          <div class="stat-label">معدل الإنجاز</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard Grid -->
+  <div class="dashboard-grid">
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">الطلبات النشطة</h3>
+        <div class="card-icon blue">
+          <i class="fas fa-tasks"></i>
+        </div>
+      </div>
+      <div class="card-value">28</div>
+      <div class="card-change">5 قيد التنفيذ</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">العملاء</h3>
+        <div class="card-icon orange">
+          <i class="fas fa-users"></i>
+        </div>
+      </div>
+      <div class="card-value">1,245</div>
+      <div class="card-change positive">+89 عملاء جدد</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">معدل التحويل</h3>
+        <div class="card-icon red">
+          <i class="fas fa-chart-line"></i>
+        </div>
+      </div>
+      <div class="card-value">3.2%</div>
+      <div class="card-change negative">-0.5% من الأسبوع الماضي</div>
+    </div>
+  </div>
+
+  <!-- Recent Orders -->
+  <div class="recent-orders">
+    <h2 class="section-title">الطلبات الأخيرة</h2>
+    <table class="orders-table">
+      <thead>
+        <tr>
+          <th>رقم الطلب</th>
+          <th>المنصة</th>
+          <th>الخدمة</th>
+          <th>السعر</th>
+          <th>الحالة</th>
+          <th>التاريخ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>#1254</td>
+          <td>إنستجرام</td>
+          <td>متابعين</td>
+          <td>500 جنيه</td>
+          <td><span class="status-badge completed">مكتمل</span></td>
+          <td>2024-01-15</td>
+        </tr>
+        <tr>
+          <td>#1253</td>
+          <td>تيك توك</td>
+          <td>مشاهدات</td>
+          <td>300 جنيه</td>
+          <td><span class="status-badge processing">قيد التنفيذ</span></td>
+          <td>2024-01-15</td>
+        </tr>
+        <tr>
+          <td>#1252</td>
+          <td>فيسبوك</td>
+          <td>لايكات</td>
+          <td>200 جنيه</td>
+          <td><span class="status-badge pending">في الانتظار</span></td>
+          <td>2024-01-14</td>
+        </tr>
+        <tr>
+          <td>#1251</td>
+          <td>يوتيوب</td>
+          <td>مشتركين</td>
+          <td>800 جنيه</td>
+          <td><span class="status-badge completed">مكتمل</span></td>
+          <td>2024-01-14</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="quick-actions">
+    <a href="services.html" class="action-btn">
+      <i class="fas fa-plus-circle"></i>
+      <span>طلب جديد</span>
+    </a>
+    <a href="invoices.html" class="action-btn">
+      <i class="fas fa-file-invoice"></i>
+      <span>الفواتير</span>
+    </a>
+    <a href="chat-support.html" class="action-btn">
+      <i class="fas fa-headset"></i>
+      <span>الدعم الفني</span>
+    </a>
+    <a href="reports.html" class="action-btn">
+      <i class="fas fa-download"></i>
+      <span>التقارير</span>
+    </a>
+  </div>
+</main>
+
+<script>
+// تحميل بيانات المستخدم
+document.addEventListener('DOMContentLoaded', function() {
+    const user = JSON.parse(localStorage.getItem("user"));
+    const userName = document.getElementById('userName');
+    
+    if(user && user.name) {
+        userName.textContent = user.name;
+    } else {
+        userName.textContent = 'زائر';
+    }
+    
+    // تحميل البيانات الديناميكية
+    loadDashboardData();
+    loadRecentOrders();
+});
+
+// تحميل بيانات لوحة التحكم
+function loadDashboardData() {
+    // جلب البيانات من globalStats (نفسها المستخدمة في الصفحة الرئيسية)
+    let globalStats = JSON.parse(localStorage.getItem('globalStats'));
+    
+    if (!globalStats) {
+        // إذا لم توجد، أنشئ إحصائيات جديدة بنفس قيم الصفحة الرئيسية
+        globalStats = {
+            completedOrders: Math.floor(Math.random() * 5000) + 15000,
+            happyClients: Math.floor(Math.random() * 5000) + 15000,
+            totalUsers: 450000,
+            countriesServed: 7
+        };
+        localStorage.setItem('globalStats', JSON.stringify(globalStats));
+    }
+    
+    // زيادة الأرقام مثل الصفحة الرئيسية
+    globalStats.completedOrders += Math.floor(Math.random() * 3) + 1;
+    globalStats.happyClients += Math.floor(Math.random() * 3) + 1;
+    globalStats.totalUsers += Math.floor(Math.random() * 10) + 5;
+    
+    localStorage.setItem('globalStats', JSON.stringify(globalStats));
+    
+    const totalOrders = globalStats.completedOrders;
+    const totalUsers = globalStats.totalUsers;
+    const activeOrders = Math.floor(Math.random() * 10) + 95;
+    
+    // تحديث الإحصائيات في الصفحة
+    updateStat('totalOrders', totalOrders.toLocaleString());
+    updateStat('totalUsers', totalUsers.toLocaleString());
+    updateStat('activeOrders', activeOrders + '%');
+    
+    // تحديث بطاقات الإحصائيات بنفس أرقام الصفحة الرئيسية
+    updateCardValue('activeOrdersCard', activeOrders);
+    updateCardValue('customers', globalStats.totalUsers.toLocaleString());
+    updateCardValue('conversionRate', '3.2');
+}
+
+// دالة الرجوع إلى localStorage
+function loadDashboardDataFromLocalStorage() {
+    let globalStats = JSON.parse(localStorage.getItem('globalStats'));
+    
+    if (!globalStats) {
+        globalStats = {
+            completedOrders: Math.floor(Math.random() * 5000) + 15000,
+            happyClients: Math.floor(Math.random() * 5000) + 15000,
+            totalUsers: 450000,
+            countriesServed: 7
+        };
+        localStorage.setItem('globalStats', JSON.stringify(globalStats));
+    }
+    
+    globalStats.completedOrders += Math.floor(Math.random() * 3) + 1;
+    globalStats.happyClients += Math.floor(Math.random() * 3) + 1;
+    globalStats.totalUsers += Math.floor(Math.random() * 10) + 5;
+    
+    localStorage.setItem('globalStats', JSON.stringify(globalStats));
+    
+    const totalOrders = globalStats.completedOrders;
+    const totalUsers = globalStats.totalUsers;
+    const activeOrders = Math.floor(Math.random() * 10) + 95;
+    
+    updateStat('totalOrders', totalOrders.toLocaleString());
+    updateStat('totalUsers', totalUsers.toLocaleString());
+    updateStat('activeOrders', activeOrders + '%');
+    
+    updateCardValue('activeOrdersCard', activeOrders);
+    updateCardValue('customers', globalStats.totalUsers.toLocaleString());
+    updateCardValue('conversionRate', '3.2');
+}
+
+// تحديث قيمة الإحصائية
+function updateStat(id, value) {
+    const element = document.querySelector(`#${id} .stat-number`);
+    if (element) {
+        element.textContent = typeof value === 'number' ? value.toLocaleString() : value;
+    }
+}
+
+// تحديث قيمة البطاقة
+function updateCardValue(type, value) {
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(card => {
+        const title = card.querySelector('.card-title');
+        if (title) {
+            if (title.textContent.includes('الطلبات النشطة') && type === 'activeOrdersCard') {
+                card.querySelector('.card-value').textContent = value;
+            } else if (title.textContent.includes('العملاء') && type === 'customers') {
+                card.querySelector('.card-value').textContent = value;
+            } else if (title.textContent.includes('معدل التحويل') && type === 'conversionRate') {
+                card.querySelector('.card-value').textContent = value + '%';
+            }
+        }
+    });
+}
+
+// تحميل الطلبات الأخيرة
+function loadRecentOrders() {
+    // تحديث جدول الطلبات
+    const tbody = document.querySelector('.orders-table tbody');
+    if (tbody) {
+        tbody.innerHTML = '';
+        
+        // عرض آخر 4 طلبات من اليوم مع بيانات عشوائية متوافقة مع الخدمات
+        const todayOrders = generateTodayOrders();
+        const recentOrders = todayOrders.slice(0, 4);
+        
+        recentOrders.forEach(order => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${order.id}</td>
+                <td>${order.platform}</td>
+                <td>${order.service}</td>
+                <td>${order.price}</td>
+                <td><span class="status-badge ${getStatusClass(order.status)}">${getStatusText(order.status)}</span></td>
+                <td>${order.date}</td>
+            `;
+            tbody.appendChild(row);
+        });
+    }
+}
+
+// إنشاء طلبات عشوائية لليوم متوافقة مع الخدمات والأسعار
+function generateTodayOrders() {
+    const platforms = ['إنستجرام', 'تيك توك', 'فيسبوك', 'يوتيوب', 'ثريدز', 'واتساب'];
+    const services = {
+        'إنستجرام': ['متابعين عرب', 'متابعين اجانب', 'تعليقات عرب', 'تعليقات اجانب', 'لايكات'],
+        'تيك توك': ['متابعين', 'مشاهدات', 'لايكات لايف', 'تعليقات'],
+        'فيسبوك': ['لايكات', 'متابعين', 'تعليقات'],
+        'يوتيوب': ['مشتركين', 'مشاهدات', 'لايكات'],
+        'ثريدز': ['متابعين', 'تعليقات'],
+        'واتساب': ['مشاهدات']
+    };
+    
+    const prices = {
+        'متابعين عرب': [220, 260, 300, 50],
+        'متابعين اجانب': [150, 190, 170, 35],
+        'تعليقات عرب': [160, 200, 240, 270, 40],
+        'تعليقات اجانب': [140, 160, 190, 30],
+        'لايكات': [25, 35, 45],
+        'متابعين': [80, 120, 150],
+        'مشاهدات': [15, 25, 35],
+        'لايكات لايف': [17, 8, 6],
+        'تعليقات': [30, 40, 50],
+        'مشتركين': [300, 500, 800],
+        'لايكات': [20, 30, 40]
+    };
+    
+    const statuses = ['completed', 'processing', 'pending'];
+    const statusTexts = {
+        'completed': 'مكتمل',
+        'processing': 'قيد التنفيذ',
+        'pending': 'في الانتظار'
+    };
+    
+    const today = new Date().toLocaleDateString('ar-EG');
+    const orders = [];
+    
+    // إنشاء 8 طلبات عشوائية لليوم
+    for (let i = 0; i < 8; i++) {
+        const platform = platforms[Math.floor(Math.random() * platforms.length)];
+        const platformServices = services[platform];
+        const service = platformServices[Math.floor(Math.random() * platformServices.length)];
+        const servicePrices = prices[service] || [100, 200, 300];
+        const price = servicePrices[Math.floor(Math.random() * servicePrices.length)];
+        const quantity = Math.floor(Math.random() * 9 + 1) * 1000; // 1000-9000
+        const totalPrice = (price * quantity / 1000).toFixed(0);
+        const status = statuses[Math.floor(Math.random() * statuses.length)];
+        
+        orders.push({
+            id: '#' + (1000 + Math.floor(Math.random() * 9000) + 1000),
+            platform: platform,
+            service: service,
+            price: totalPrice + ' جنيه',
+            status: status,
+            date: today
+        });
+    }
+    
+    return orders.sort((a, b) => parseInt(b.id.substring(1)) - parseInt(a.id.substring(1)));
+}
+
+// تحديد حالة الطلب
+function getStatusClass(status) {
+    switch(status) {
+        case 'completed': return 'completed';
+        case 'processing': return 'processing';
+        case 'pending': return 'pending';
+        default: return 'pending';
+    }
+}
+
+// تحديد نص الحالة
+function getStatusText(status) {
+    switch(status) {
+        case 'completed': return 'مكتمل';
+        case 'processing': return 'قيد التنفيذ';
+        case 'pending': return 'في الانتظار';
+        default: return 'في الانتظار';
+    }
+}
+
+// تبديل القائمة الجانبية في الموبايل
+function toggleSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    sidebar.classList.toggle('active');
+}
+
+// تسجيل الخروج
+function logout() {
+    localStorage.removeItem("user");
+    localStorage.removeItem("selectedPlatform");
+    window.location.href = "index.html";
+}
+
+// إغلاق القائمة عند الضغط خارجها في الموبايل
+document.addEventListener('click', function(event) {
+    const sidebar = document.getElementById('sidebar');
+    const menuToggle = document.querySelector('.menu-toggle');
+    
+    if (window.innerWidth <= 768 && 
+        !sidebar.contains(event.target) && 
+        !menuToggle.contains(event.target)) {
+        sidebar.classList.remove('active');
+    }
+});
+
+// تحديث البيانات بشكل دوري
+setInterval(function() {
+    loadDashboardData();
+    loadRecentOrders();
+}, 30000); // كل 30 ثانية مثل الصفحة الرئيسية
+
+// حفظ الطلبات الجديدة تلقائياً
+function saveOrder(orderData) {
+    const orders = JSON.parse(localStorage.getItem("orders")) || [];
+    orders.push({
+        ...orderData,
+        id: '#' + (1000 + orders.length + 1),
+        status: 'pending',
+        date: new Date().toLocaleDateString('ar-EG'),
+        timestamp: new Date().toISOString()
+    });
+    localStorage.setItem("orders", JSON.stringify(orders));
+}
+
+// حفظ بيانات الدفع
+function savePayment(paymentData) {
+    const payments = JSON.parse(localStorage.getItem("payments")) || [];
+    payments.push({
+        ...paymentData,
+        timestamp: new Date().toISOString()
+    });
+    localStorage.setItem("payments", JSON.stringify(payments));
+}
+
+// الاستماع لأحداث الطلبات الجديدة
+window.addEventListener('storage', function(e) {
+    if (e.key === 'currentOrder' && e.newValue) {
+        const orderData = JSON.parse(e.newValue);
+        saveOrder(orderData);
+        loadDashboardData();
+        loadRecentOrders();
+    }
+    
+    if (e.key === 'paymentData' && e.newValue) {
+        const paymentData = JSON.parse(e.newValue);
+        savePayment(paymentData);
+        loadDashboardData();
+    }
+});
+</script>
+
+</body>
+</html>
+
+

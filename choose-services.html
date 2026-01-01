@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<title>service galaxy | بوابات الخدمات</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="responsive-universal.css">
+<link rel="stylesheet" href="mobile-optimized.css">
+
+
+
+
+
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Cairo', sans-serif;
+  background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 50%, #16213e 100%);
+  color:#fff;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+}
+header{
+  width:100%;
+  text-align:center;
+  padding:25px 0;
+}
+.logo{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  color:#3498db;
+  font-size:30px;
+  font-weight:700;
+}
+.logo-icon{
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  border:2px solid #3498db;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:18px;
+  background:#000;
+}
+.logo-desc{
+  font-size:14px;
+  color:#ccc;
+  margin-top:5px;
+}
+#welcomeMsg{
+  color:#fff;
+  font-size:16px;
+  margin-top:10px;
+}
+#logoutBtn{
+  margin-top:10px;
+  padding:10px 20px;
+  background:#e74c3c;
+  color:#fff;
+  border:none;
+  border-radius:8px;
+  font-weight:600;
+  cursor:pointer;
+  transition:.3s;
+}
+#logoutBtn:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 15px rgba(231,76,60,.7);
+}
+
+/* بوابات الخدمات */
+.service-gates{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* صفين في كل صف */
+  gap: 30px;
+  max-width: 1000px;
+  width: 90%;
+  margin-top: 50px;
+}
+
+
+.gate{
+  background:#111;
+  padding:30px 20px;
+  border-radius:20px;
+  text-align:center;
+  transition:.4s;
+  cursor:pointer;
+}
+.gate:hover{
+  transform:translateY(-8px);
+  box-shadow:0 0 25px rgba(52,152,219,.7);
+}
+.gate h3{
+  font-size:22px;
+  color:#3498db;
+  margin-bottom:15px;
+}
+.gate p{
+  font-size:15px;
+  color:#ccc;
+  line-height:1.7;
+}
+.gate button{
+  margin-top:15px;
+  padding:12px 25px;
+  background:#3498db;
+  color:#fff;
+  border:none;
+  border-radius:10px;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+  transition:.3s;
+}
+.gate button:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 20px rgba(52,152,219,.7);
+}
+</style>
+<link rel="stylesheet" href="responsive-universal.css">
+<link rel="stylesheet" href="mobile-optimized.css">
+</head>
+
+<body>
+
+<!-- Social Media Icons Background -->
+<div class="social-icons-bg"></div>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">✨</div>
+    <span>service galaxy</span>
+  </div>
+  <div class="logo-desc">Digital Excellence Agency</div>
+  <div id="welcomeMsg"></div>
+  <button id="logoutBtn" onclick="logout()">تسجيل الخروج</button>
+</header>
+
+<section class="service-gates">
+  <div class="gate">
+    <h3>بوابة التفاعل والمتابعين</h3>
+    <p>زيادة المتابعين، الإعجابات، المشاهدات، التعليقات لتعزيز حضورك الرقمي.</p>
+    <button onclick="goToService('services.html')">اختر هذه الخدمة</button>
+  </div>
+  <div class="gate">
+    <h3>بوابة التحليلات والتقارير</h3>
+    <p>تحليلات دقيقة لأداء الحسابات، تقارير عن التفاعل والمحتوى، وتوصيات احترافية.</p>
+    <button onclick="goToService('content-analysis-tools.html')">اختر هذه الخدمة</button>
+  </div>
+  <div class="gate">
+    <h3>بوابة الاشتراك في التطبيقات والمواقع المدفوعة</h3>
+    <p>الاشتراك في المواقع والتطبيقات المدفوعة للوصول الكامل لجميع المميزات.</p>
+    <button onclick="goToService('app-subscriptions.html')">اختر هذه الخدمة</button>
+  </div>
+  <div class="gate">
+    <h3>بوابة توثيق الحسابات</h3>
+    <p>خدمات توثيق الحسابات على المنصات المختلفة بشكل آمن وموثوق.</p>
+    <button onclick="goToService('account-verification.html')">اختر هذه الخدمة</button>
+  </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  console.log('Choose services page loaded');
+  
+  // Check if user is logged in
+  const user = JSON.parse(localStorage.getItem("user"));
+  if(user && user.name){
+    document.getElementById("welcomeMsg").innerText = `مرحباً، ${user.name} 👋`;
+    console.log('User found:', user.name);
+  } else {
+    console.log('No user found, redirecting to login');
+    window.location.href = "register.html";
+  }
+});
+
+function goToService(page){
+  console.log('Going to service:', page);
+  window.location.href = page;
+}
+
+async function logout(){
+  console.log('Logging out...');
+  
+  // Clear localStorage
+  localStorage.removeItem("user");
+  localStorage.removeItem("users");
+  
+  console.log('localStorage cleared');
+  
+  // Redirect to login page
+  window.location.href = "register.html";
+}
+</script>
+<script type="module" src="chat-widget.js"></script>
+
+</body>
+</html>
+
+

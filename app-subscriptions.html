@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<title>ReachPro | الاشتراكات المدفوعة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="responsive-universal.css">
+<link rel="stylesheet" href="mobile-optimized.css">
+<script src="فاير بيز"></script>
+<style>
+body{
+  font-family:'Cairo', sans-serif;
+  background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 50%, #16213e 100%);
+  color:#fff;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin:0;
+  padding:20px;
+}
+.container{width:90%;max-width:650px;background:#111;margin:0;padding:30px;border-radius:22px;box-shadow:0 0 20px rgba(52,152,219,.5);}
+h1{text-align:center;color:#3498db;margin-bottom:20px;}
+label{display:block;margin:14px 0 6px;font-weight:600;}
+input, select{width:100%;padding:11px;border:none;border-radius:8px;background:#1b1b1b;color:#fff;font-size:15px;}
+input::placeholder{color:#888;}
+.price-box{margin-top:20px;padding:15px;background:#0d1c2b;border:1px solid #3498db;border-radius:10px;font-size:18px;text-align:center;color:#00ffff;font-weight:700;}
+.submit-btn{width:100%;margin-top:25px;padding:14px;background:#3498db;border:none;border-radius:12px;font-size:18px;font-weight:700;cursor:pointer;transition:.3s;}
+.submit-btn:hover{transform:scale(1.05);box-shadow:0 0 20px rgba(52,152,219,.7);}
+</style>
+<link rel="stylesheet" href="responsive-universal.css">
+<link rel="stylesheet" href="mobile-optimized.css">
+</head>
+
+<body>
+
+<!-- Social Media Icons Background -->
+<div class="social-icons-bg"></div>
+
+<div class="container">
+  <h1>طلب الاشتراك في التطبيقات والمواقع المدفوعة</h1>
+
+  <form id="subscriptionForm">
+
+    <label>الاسم الكامل</label>
+    <input type="text" placeholder="الاسم الثلاثي" required>
+
+    <label>نوع الاشتراك</label>
+    <select id="subscriptionType" required>
+      <option value="">اختر نوع الاشتراك</option>
+      <option value="اسبوعي">اسبوعي</option>
+      <option value="شهري">شهري</option>
+      <option value="سنوي">سنوي</option>
+    </select>
+
+    <label>خطة الاشتراك</label>
+    <input type="text" placeholder="اكتب نوع الخطة (مثال: برو، بريميوم)" required>
+
+    <label>اسم التطبيق أو رابط الموقع</label>
+    <input type="text" placeholder="اسم التطبيق أو رابط الموقع" required>
+
+    <div class="price-box" id="priceBox">السعر: --</div>
+
+    <button class="submit-btn">الانتقال للدفع</button>
+  </form>
+  <div class="logo">
+    <div class="logo-icon">✨</div>
+    <span>service galaxy</span>
+  </div>
+  <div class="logo-desc">Digital Excellence Agency</div>
+</div>
+
+<script>
+// الأسعار حسب نوع الاشتراك
+const subscriptionPrices = { "اسبوعي": 60, "شهري": 120, "سنوي": 450 };
+
+const subscriptionType = document.getElementById("subscriptionType");
+const priceBox = document.getElementById("priceBox");
+
+// عرض السعر عند اختيار نوع الاشتراك
+subscriptionType.addEventListener("change", ()=>{
+  const type = subscriptionType.value;
+  priceBox.innerText = subscriptionPrices[type] ? `السعر: ${subscriptionPrices[type]} جنيه` : "السعر: --";
+});
+
+// جمع البيانات وحفظها في localStorage قبل الدفع
+document.getElementById("subscriptionForm").addEventListener("submit", e=>{
+  e.preventDefault();
+
+  const fullName = document.querySelector('input[placeholder="الاسم رباعي"]').value;
+  const type = subscriptionType.value;
+  const plan = document.querySelector('input[placeholder="اكتب نوع الخطة (مثال: برو، بريميوم)"]').value;
+  const app = document.querySelector('input[placeholder="اسم التطبيق أو رابط الموقع"]').value;
+  
+  // التحقق من الاسم
+  const nameValidation = validateName(fullName);
+  if (!nameValidation.isValid) {
+    alert(nameValidation.message);
+    return;
+  }
+  
+  // استخلاص السعر بشكل صحيح
+  let price = subscriptionPrices[type] || 0;
+  
+  // حفظ البيانات في localStorage
+  localStorage.setItem("paymentData", JSON.stringify({
+    service: "اشتراك في التطبيقات والمواقع المدفوعة",
+    fullName,
+    type,
+    plan,
+    app,
+    price
+  }));
+
+  // الانتقال لصفحة الدفع مع تمرير البيانات عبر URL parameters
+  const paymentUrl = `payment.html?service=app-subscription&username=${encodeURIComponent(fullName)}&package=${encodeURIComponent(type)}&plan=${encodeURIComponent(plan)}&app=${encodeURIComponent(app)}&price=${encodeURIComponent(price)}`;
+  window.location.href = paymentUrl;
+});
+
+// دالة التحقق من الاسم
+function validateName(name) {
+  // إزالة المسافات الزائدة من البداية والنهاية
+  const trimmedName = name.trim();
+  
+  // التحقق من أن الاسم ليس فارغاً
+  if (!trimmedName) {
+    return { isValid: false, message: "الرجاء إدخال الاسم" };
+  }
+  
+  // التحقق من عدد الكلمات (3 كلمات أو أكثر)
+  const words = trimmedName.split(/\s+/).filter(word => word.length > 0);
+  if (words.length < 3) {
+    return { isValid: false, message: "الاسم يجب أن يكون 3 كلمات على الأقل" };
+  }
+  
+  // التحقق من أن الاسم مكون من حروف فقط (بدون أرقام أو رموز)
+  const lettersOnly = /^[a-zA-Z\u0600-\u06FF\s]+$/;
+  if (!lettersOnly.test(trimmedName)) {
+    return { isValid: false, message: "الاسم يجب أن يحتوي على حروف فقط (بدون أرقام أو رموز)" };
+  }
+  
+  // التحقق من اللغة (لا خلط بين العربية والإنجليزية)
+  const hasArabic = /[\u0600-\u06FF]/.test(trimmedName);
+  const hasEnglish = /[a-zA-Z]/.test(trimmedName);
+  
+  if (hasArabic && hasEnglish) {
+    return { isValid: false, message: "الاسم يجب أن يكون بلغة واحدة فقط (عربي أو إنجليزي)" };
+  }
+  
+  // التحقق من أن كل الكلمات بنفس اللغة
+  for (let word of words) {
+    const wordHasArabic = /[\u0600-\u06FF]/.test(word);
+    const wordHasEnglish = /[a-zA-Z]/.test(word);
+    
+    if (wordHasArabic && wordHasEnglish) {
+      return { isValid: false, message: "كل كلمات الاسم يجب أن تكون بنفس اللغة" };
+    }
+  }
+  
+  // التحقق من طول الاسم المعقول
+  if (trimmedName.length < 2) {
+    return { isValid: false, message: "الاسم قصير جداً" };
+  }
+  
+  if (trimmedName.length > 50) {
+    return { isValid: false, message: "الاسم طويل جداً" };
+  }
+  
+  return { isValid: true, message: "الاسم صحيح" };
+}
+</script>
+<script src="chat-widget.js"></script>
+
+</body>
+</html>
+
+

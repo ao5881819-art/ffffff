@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>service galaxy | تم الدفع</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<script src="فاير بيز"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="responsive-universal.css">
+<link rel="stylesheet" href="mobile-optimized.css">
+
+<style>
+* { box-sizing: border-box; margin:0; padding:0; }
+
+body {
+    font-family: 'Cairo', sans-serif;
+    direction: rtl;
+    background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 50%, #16213e 100%);
+    color: #fff;
+    min-height: 100vh;
+    position: relative;
+}
+
+.container {
+    max-width: 600px;
+    margin: 30px auto;
+    background: rgba(17, 17, 17, 0.95);
+    border: 2px solid rgba(52,152,219,0.3);
+    border-radius: 25px;
+    padding: 40px 35px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.7), 0 0 60px rgba(52,152,219,0.1);
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+}
+
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #3498db, #1b6dbf, #3498db);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.logo-icon {
+    font-size: 32px;
+    margin-bottom: 10px;
+    display: inline-block;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.logo-desc {
+    font-size: 14px;
+    color: #aaa;
+    margin-top: 5px;
+}
+
+h1 {
+    text-align: center;
+    color: #2ecc71;
+    margin-bottom: 30px;
+    font-size: 32px;
+    text-shadow: 0 2px 4px rgba(46,204,113,0.3);
+    animation: fadeInUp 0.8s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.summary, .status {
+    background: linear-gradient(135deg, rgba(52, 73, 94, 0.8), rgba(52,152,219,0.1));
+    border: 1px solid rgba(52,152,219,0.3);
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px 0;
+    color: #3498db;
+    position: relative;
+    animation: slideIn 0.6s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.summary h3 {
+    color: #3498db;
+    font-size: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+    border-bottom: 2px solid rgba(52,152,219,0.3);
+    padding-bottom: 10px;
+}
+
+.summary p {
+    margin: 12px 0;
+    font-size: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(52,152,219,0.1);
+}
+
+.summary p:last-child {
+    border-bottom: none;
+    font-weight: bold;
+    color: #2ecc71;
+    font-size: 18px;
+}
+
+.status {
+    border: 2px solid #2ecc71;
+    color: #2ecc71;
+    font-weight: bold;
+    font-size: 20px;
+    text-align: center;
+    background: rgba(46,204,113,0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.status::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(46,204,113,0.1), transparent);
+    animation: statusShine 3s infinite;
+}
+
+@keyframes statusShine {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+button {
+    display: block;
+    margin: 30px auto;
+    padding: 18px 40px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 35px;
+    border: none;
+    background: linear-gradient(135deg, #3498db, #1b6dbf);
+    cursor: pointer;
+    color: #fff;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(52,152,219,0.3);
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(52,152,219,0.5);
+    background: linear-gradient(135deg, #2980b9, #1b6dbf);
+}
+
+.success-animation {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 60px;
+    animation: successBounce 1s ease;
+}
+
+@keyframes successBounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-20px); }
+    60% { transform: translateY(-10px); }
+}
+
+.order-details {
+    background: rgba(0,0,0,0.3);
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px 0;
+    border: 1px solid rgba(52,152,219,0.2);
+}
+
+.order-details h4 {
+    color: #3498db;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.payment-info {
+    background: rgba(46,204,113,0.1);
+    border: 1px solid rgba(46,204,113,0.3);
+    border-radius: 10px;
+    padding: 15px;
+    margin: 15px 0;
+}
+
+.payment-info p {
+    color: #2ecc71;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    .container {
+        margin: 20px;
+        padding: 30px 20px;
+    }
+    
+    h1 {
+        font-size: 28px;
+    }
+    
+    .summary, .status {
+        padding: 20px;
+        margin: 15px auto;
+    }
+}
+</style>
+<link rel="stylesheet" href="responsive-universal.css">
+</head>
+
+<body>
+
+<!-- Social Media Icons Background -->
+<div class="social-icons-bg"></div>
+
+<div class="container">
+    <div class="logo">
+        <div class="logo-icon">✨</div>
+        <span>service galaxy</span>
+    </div>
+    <div class="logo-desc">Digital Excellence Agency</div>
+    
+    <div class="success-animation">✅</div>
+    <h1>تم استلام الدفع بنجاح!</h1>
+
+    <div class="summary" id="payment-summary">
+        <!-- ملخص الدفع سيتم تعبئته تلقائي -->
+    </div>
+
+    <div class="status">
+        🔄 حالة الطلب: قيد التنفيذ
+        <div style="font-size: 14px; margin-top: 10px; opacity: 0.8;">
+            ⏰ وقت التنفيذ المتوقع: 5-15 دقيقة
+        </div>
+    </div>
+
+    <div class="order-details">
+        <h4>📋 تفاصيل الطلب</h4>
+        <div id="order-info">
+            <!-- سيتم تعبئته تلقائيًا -->
+        </div>
+    </div>
+
+    <div class="payment-info">
+        <p>💳 تم الدفع على الرقم الرسمي: 01107201149</p>
+        <p>🔒 عملية الدفع آمنة ومشفرة</p>
+    </div>
+
+    <button onclick="goHome()">العودة للصفحة الرئيسية</button>
+</div>
+
+<script>
+// جلب بيانات الدفع من localStorage
+const paymentData = JSON.parse(localStorage.getItem("paymentData"));
+if(paymentData){
+    // التحقق من نوع الخدمة وعرض البيانات المناسبة
+    if (paymentData.service === "توثيق الحساب") {
+        document.getElementById("payment-summary").innerHTML = `
+            <h3>📋 ملخص طلب توثيق الحساب</h3>
+            <p><span>الخدمة:</span> <strong>${paymentData.service}</strong></p>
+            <p><span>الاسم:</span> <strong>${paymentData.fullName}</strong></p>
+            <p><span>المنصة:</span> <strong>${paymentData.platform}</strong></p>
+            <p><span>نوع الحساب:</span> <strong>${paymentData.accountType}</strong></p>
+            <p><span>عدد المتابعين:</span> <strong>${paymentData.followers}</strong></p>
+            <p><span>رابط الحساب:</span> <strong>${paymentData.accountLink}</strong></p>
+            <p><span>السعر:</span> <strong>${paymentData.price} جنيه</strong></p>
+            <p><span>وسيلة الدفع:</span> <strong>${paymentData.paymentMethod}</strong></p>
+            <p><span>المبلغ المدفوع:</span> <strong>${paymentData.paidAmount} جنيه</strong></p>
+            <p><span>وقت الدفع:</span> <strong>${new Date(paymentData.paymentTime).toLocaleString('ar-EG')}</strong></p>
+        `;
+        
+        document.getElementById("order-info").innerHTML = `
+            <p><span>🔍 نوع الخدمة:</span> <strong>توثيق حساب ${paymentData.platform}</strong></p>
+            <p><span>👤 العميل:</span> <strong>${paymentData.fullName}</strong></p>
+            <p><span>📊 الحالة:</span> <strong>${paymentData.accountType}</strong></p>
+            <p><span>👥 المتابعين:</span> <strong>${paymentData.followers}</strong></p>
+        `;
+    } else if (paymentData.service === "اشتراك في التطبيقات والمواقع المدفوعة") {
+        document.getElementById("payment-summary").innerHTML = `
+            <h3>📱 ملخص طلب الاشتراك</h3>
+            <p><span>الخدمة:</span> <strong>${paymentData.service}</strong></p>
+            <p><span>الاسم:</span> <strong>${paymentData.fullName}</strong></p>
+            <p><span>نوع الاشتراك:</span> <strong>${paymentData.type}</strong></p>
+            <p><span>الخطة:</span> <strong>${paymentData.plan}</strong></p>
+            <p><span>التطبيق/الموقع:</span> <strong>${paymentData.app}</strong></p>
+            <p><span>السعر:</span> <strong>${paymentData.price} جنيه</strong></p>
+            <p><span>وسيلة الدفع:</span> <strong>${paymentData.paymentMethod}</strong></p>
+            <p><span>المبلغ المدفوع:</span> <strong>${paymentData.paidAmount} جنيه</strong></p>
+            <p><span>وقت الدفع:</span> <strong>${new Date(paymentData.paymentTime).toLocaleString('ar-EG')}</strong></p>
+        `;
+        
+        document.getElementById("order-info").innerHTML = `
+            <p><span>📱 التطبيق:</span> <strong>${paymentData.app}</strong></p>
+            <p><span>👤 العميل:</span> <strong>${paymentData.fullName}</strong></p>
+            <p><span>📅 الخطة:</span> <strong>${paymentData.plan}</strong></p>
+            <p><span>💰 السعر:</span> <strong>${paymentData.price} جنيه</strong></p>
+        `;
+    } else if (paymentData.service === "الأدوات الذكية") {
+        document.getElementById("payment-summary").innerHTML = `
+            <h3>🤖 ملخص طلب الأدوات الذكية</h3>
+            <p><span>الخدمة:</span> <strong>${paymentData.service}</strong></p>
+            <p><span>الاسم:</span> <strong>${paymentData.username}</strong></p>
+            <p><span>الباقة:</span> <strong>${paymentData.package === 'monthly' ? 'شهري' : 'سنوي'}</strong></p>
+            <p><span>السعر:</span> <strong>${paymentData.price} جنيه</strong></p>
+            <p><span>وسيلة الدفع:</span> <strong>${paymentData.paymentMethod}</strong></p>
+            <p><span>المبلغ المدفوع:</span> <strong>${paymentData.paidAmount} جنيه</strong></p>
+            <p><span>وقت الدفع:</span> <strong>${new Date(paymentData.paymentTime).toLocaleString('ar-EG')}</strong></p>
+        `;
+        
+        document.getElementById("order-info").innerHTML = `
+            <p><span>🤖 الخدمة:</span> <strong>الأدوات الذكية</strong></p>
+            <p><span>👤 العميل:</span> <strong>${paymentData.username}</strong></p>
+            <p><span>📅 الباقة:</span> <strong>${paymentData.package === 'monthly' ? 'شهري' : 'سنوي'}</strong></p>
+            <p><span>💰 السعر:</span> <strong>${paymentData.price} جنيه</strong></p>
+        `;
+    } else if (paymentData.service === "أدوات تحليل وتقييم المحتوى") {
+        document.getElementById("payment-summary").innerHTML = `
+            <h3>🔍 ملخص طلب أدوات التحليل</h3>
+            <p><span>الخدمة:</span> <strong>${paymentData.service}</strong></p>
+            <p><span>الاسم:</span> <strong>${paymentData.username}</strong></p>
+            <p><span>البريد الإلكتروني:</span> <strong>${paymentData.email}</strong></p>
+            <p><span>نوع الاشتراك:</span> <strong>${paymentData.plan === 'monthly' ? 'شهري' : 'سنوي'}</strong></p>
+            <p><span>السعر:</span> <strong>${paymentData.price} جنيه</strong></p>
+            <p><span>وسيلة الدفع:</span> <strong>${paymentData.paymentMethod}</strong></p>
+            <p><span>المبلغ المدفوع:</span> <strong>${paymentData.paidAmount} جنيه</strong></p>
+            <p><span>وقت الدفع:</span> <strong>${new Date(paymentData.paymentTime).toLocaleString('ar-EG')}</strong></p>
+        `;
+        
+        document.getElementById("order-info").innerHTML = `
+            <p><span>🔍 الخدمة:</span> <strong>أدوات تحليل المحتوى</strong></p>
+            <p><span>👤 العميل:</span> <strong>${paymentData.username}</strong></p>
+            <p><span>📧 البريد:</span> <strong>${paymentData.email}</strong></p>
+            <p><span>📅 الخطة:</span> <strong>${paymentData.plan === 'monthly' ? 'شهري' : 'سنوي'}</strong></p>
+        `;
+    } else {
+        // بيانات الطلب العادي (خدمات السوشيال ميديا)
+        document.getElementById("payment-summary").innerHTML = `
+            <h3>📱 ملخص طلب الخدمة</h3>
+            <p><span>الخدمة:</span> <strong>${paymentData.service}</strong></p>
+            <p><span>الاسم:</span> <strong>${paymentData.fullName || paymentData.username}</strong></p>
+            ${paymentData.platform ? `<p><span>المنصة:</span> <strong>${paymentData.platform}</strong></p>` : ''}
+            ${paymentData.package ? `<p><span>الباقة:</span> <strong>${paymentData.package}</strong></p>` : ''}
+            <p><span>السعر:</span> <strong>${paymentData.price} جنيه</strong></p>
+            <p><span>وسيلة الدفع:</span> <strong>${paymentData.paymentMethod}</strong></p>
+            <p><span>المبلغ المدفوع:</span> <strong>${paymentData.paidAmount} جنيه</strong></p>
+            <p><span>وقت الدفع:</span> <strong>${new Date(paymentData.paymentTime).toLocaleString('ar-EG')}</strong></p>
+        `;
+        
+        document.getElementById("order-info").innerHTML = `
+            <p><span>📱 الخدمة:</span> <strong>${paymentData.service}</strong></p>
+            <p><span>👤 العميل:</span> <strong>${paymentData.fullName || paymentData.username}</strong></p>
+            ${paymentData.platform ? `<p><span>🌐 المنصة:</span> <strong>${paymentData.platform}</strong></p>` : ''}
+            ${paymentData.package ? `<p><span>📦 الباقة:</span> <strong>${paymentData.package}</strong></p>` : ''}
+            <p><span>💰 السعر:</span> <strong>${paymentData.price} جنيه</strong></p>
+        `;
+    }
+} else {
+    // التحقق من بيانات الطلب القديمة للتوافق
+    const order = JSON.parse(localStorage.getItem("order"));
+    if(order) {
+        document.getElementById("payment-summary").innerHTML = `
+            <h3>📱 ملخص طلب الخدمة</h3>
+            <p><span>المنصة:</span> <strong>${order.platform}</strong></p>
+            <p><span>الخدمة:</span> <strong>${order.service}</strong></p>
+            <p><span>الكمية:</span> <strong>${order.quantity}</strong></p>
+            <p><span>الرابط:</span> <strong>${order.serviceLink}</strong></p>
+            <p><span>السعر:</span> <strong>${order.price} جنيه</strong></p>
+        `;
+        
+        document.getElementById("order-info").innerHTML = `
+            <p><span>📱 الخدمة:</span> <strong>${order.service}</strong></p>
+            <p><span>🌐 المنصة:</span> <strong>${order.platform}</strong></p>
+            <p><span>📦 الكمية:</span> <strong>${order.quantity}</strong></p>
+            <p><span>💰 السعر:</span> <strong>${order.price} جنيه</strong></p>
+        `;
+    } else {
+        // عرض رسالة إذا لم يتم العثور على بيانات
+        document.getElementById("payment-summary").innerHTML = `
+            <p style="color: #e74c3c;">لم يتم العثور على بيانات الدفع</p>
+        `;
+        
+        document.getElementById("order-info").innerHTML = `
+            <p style="color: #e74c3c;">لا توجد تفاصيل للطلب</p>
+        `;
+    }
+}
+
+// زر العودة للصفحة الرئيسية
+function goHome(){
+    window.location.href = "index.html";
+}
+</script>
+<script src="chat-widget.js"></script>
+
+</body>
+</html>
+
+

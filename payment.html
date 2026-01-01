@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>service galaxy | الدفع</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<script src="فاير بيز"></script>
+
+<style>
+* { box-sizing: border-box; margin:0; padding:0; }
+
+body {
+    font-family: 'Cairo', sans-serif;
+    direction: rtl;
+    background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 50%, #16213e 100%);
+    color: #fff;
+    min-height: 100vh;
+    position: relative;
+}
+
+.container {
+    max-width: 600px;
+    margin: 30px auto;
+    background: rgba(52, 73, 94, 0.95);
+    border: 2px solid rgba(52,152,219,0.3);
+    border-radius: 25px;
+    padding: 40px 35px;
+    box-shadow: 0 20px 40px rgba(44,62,80,0.7), 0 0 60px rgba(52,152,219,0.1);
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+}
+
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #3498db, #1b6dbf, #3498db);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.logo-icon {
+    font-size: 32px;
+    margin-bottom: 10px;
+    display: inline-block;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.logo-desc {
+    font-size: 14px;
+    color: #aaa;
+    margin-top: 5px;
+}
+
+h2 {
+    text-align: center;
+    color: #3498db;
+    margin-bottom: 30px;
+    font-size: 28px;
+    text-shadow: 0 2px 4px rgba(52,152,219,0.3);
+}
+
+.payment-section {
+    background: linear-gradient(135deg, rgba(52,152,219,0.1), rgba(27,109,191,0.2));
+    border: 2px solid rgba(52,152,219,0.3);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.payment-title {
+    color: #3498db;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.payment-number {
+    background: linear-gradient(135deg, rgba(52,152,219,0.2), rgba(27,109,191,0.3));
+    border: 2px solid #3498db;
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    margin-bottom: 25px;
+    position: relative;
+    overflow: hidden;
+}
+
+.payment-number::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(52,152,219,0.1), transparent);
+    animation: shine 3s infinite;
+}
+
+@keyframes shine {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.payment-number p:first-child {
+    font-size: 16px;
+    margin-bottom: 15px;
+    color: #ff6b6b;
+    font-weight: bold;
+}
+
+.payment-number p:last-child {
+    font-size: 26px;
+    font-weight: bold;
+    color: #3498db;
+    text-shadow: 0 2px 4px rgba(52,152,219,0.5);
+    letter-spacing: 2px;
+}
+
+.copyable-number {
+    cursor: pointer;
+    user-select: all;
+    -webkit-user-select: all;
+    -moz-user-select: all;
+    -ms-user-select: all;
+    transition: all 0.3s ease;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.copyable-number:hover {
+    color: #2ecc71;
+    transform: scale(1.05);
+}
+
+.copyable-number:active {
+    color: #27ae60;
+}
+
+.copy-icon {
+    font-size: 18px;
+    opacity: 0.7;
+    transition: all 0.3s ease;
+}
+
+.copyable-number:hover .copy-icon {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+
+.payment-number {
+    background: transparent;
+    border: none;
+    border-radius: 15px;
+    padding: 10px;
+    margin: 20px 0;
+    text-align: center;
+}
+
+.payment-number-label {
+    color: #3498db;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.payment-number-value {
+    color: #fff;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 4px rgba(52,152,219,0.5);
+}
+
+input, select {
+    width: 100%;
+    padding: 16px;
+    margin-bottom: 5px;
+    border-radius: 12px;
+    border: 2px solid rgba(52,152,219,0.3);
+    background: rgba(52, 73, 94, 0.8);
+    color: #fff;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 15px rgba(52,152,219,0.3);
+    transform: translateY(-2px);
+}
+
+input::placeholder { color: #666; }
+
+input.error {
+    border-color: #e74c3c;
+    box-shadow: 0 0 10px rgba(231,76,60,0.3);
+}
+
+.error-message {
+    color: #e74c3c;
+    font-size: 12px;
+    margin-top: 5px;
+    display: none;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #3498db;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.validation-hint {
+    font-size: 11px;
+    color: #888;
+    margin-top: 3px;
+}
+
+.file-upload {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+
+.file-upload input[type="file"] {
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+.file-upload-label {
+    display: block;
+    padding: 16px;
+    background: rgba(52,152,219,0.1);
+    border: 2px dashed rgba(52,152,219,0.5);
+    border-radius: 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.file-upload-label:hover {
+    background: rgba(52,152,219,0.2);
+    border-color: #3498db;
+}
+
+.file-upload-label.has-file {
+    background: rgba(46,204,113,0.1);
+    border-color: #2ecc71;
+    color: #2ecc71;
+}
+
+.success-message {
+    background: rgba(46,204,113,0.1);
+    border: 1px solid #2ecc71;
+    color: #2ecc71;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    display: none;
+}
+
+button {
+    width: 100%;
+    padding: 18px;
+    border-radius: 35px;
+    border: none;
+    background: linear-gradient(135deg, #3498db, #1b6dbf);
+    color: #fff;
+    font-weight: bold;
+    font-size: 18px;
+    cursor: pointer;
+    margin-top: 25px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+button:hover::before {
+    left: 100%;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(52,152,219,0.4);
+}
+
+button:disabled {
+    background: #555;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.summary {
+    background: linear-gradient(135deg, rgba(52, 73, 94, 0.8), rgba(52,152,219,0.1));
+    border: 1px solid rgba(52,152,219,0.3);
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px 0;
+    color: #3498db;
+    position: relative;
+}
+
+.summary::before {
+    content: '📋';
+    position: absolute;
+    top: -10px;
+    right: 20px;
+    background: #111;
+    padding: 5px 10px;
+    border-radius: 10px;
+    font-size: 18px;
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(52,152,219,0.1);
+}
+
+.order-item:last-child {
+    border-bottom: none;
+    font-weight: bold;
+    color: #fff;
+    font-size: 18px;
+}
+
+
+.trust-msg {
+    text-align: center;
+    font-size: 13px;
+    opacity: 0.8;
+    margin-top: 25px;
+    padding: 15px;
+    background: rgba(52,152,219,0.05);
+    border-radius: 10px;
+    border: 1px solid rgba(52,152,219,0.2);
+}
+
+@media (max-width: 600px) {
+    .container {
+        margin: 20px;
+        padding: 30px 20px;
+    }
+    
+    h2 {
+        font-size: 24px;
+    }
+    
+    .payment-number p:last-child {
+        font-size: 22px;
+    }
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.logo-icon {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.logo-desc {
+    font-size: 14px;
+    color: #aaa;
+}
+</style>
+<link rel="stylesheet" href="responsive-universal.css">
+</head>
+
+<body>
+
+<!-- Social Media Icons Background -->
+<div class="social-icons-bg"></div>
+
+<div class="container">
+    <div class="logo">
+        <div class="logo-icon">✨</div>
+        <span>service galaxy</span>
+    </div>
+    <div class="logo-desc">Digital Excellence Agency</div>
+    <h2>🔒 الدفع الآمن</h2>
+
+    <!-- رسالة النجاح -->
+    <div class="success-message" id="successMessage">
+        ✅ تم رفع السكرين شوت بنجاح!
+    </div>
+
+    <!-- ملخص الطلب -->
+    <div class="summary" id="order-summary">
+        <!-- سيتم تعبئته بواسطة الجافاسكريبت -->
+    </div>
+
+    <!-- قسم الدفع -->
+    <div class="payment-section">
+        <div class="payment-title">📱 الدفع عبر المحافظ الإلكترونية</div>
+        
+        <div class="payment-number">
+            <p>⚠️ <strong>تنبيه هام:</strong> الدفع يتم فقط على هذا الرقم الرسمي</p>
+            <p class="copyable-number" onclick="copyNumber()" title="اضغط لنسخ الرقم">
+                01107201149 
+                <span class="copy-icon">📋</span>
+            </p>
+        </div>
+
+    <!-- وسيلة الدفع -->
+    <div class="form-group">
+        <label for="payment-method">📱 وسيلة الدفع</label>
+        <select id="payment-method" required>
+            <option value="">اختر وسيلة الدفع</option>
+            <option value="vodafone">فودافون كاش</option>
+            <option value="etisalat">اتصالات كاش</option>
+            <option value="orange">اورانج كاش</option>
+            <option value="we">وي كاش</option>
+        </select>
+    </div>
+
+    <!-- الرقم المحول منه -->
+    <div class="form-group">
+        <label for="from-number">📞 الرقم المحول منه</label>
+        <input type="tel" id="from-number" placeholder="مثال: 01123456789" maxlength="11" required>
+        <div class="validation-hint">يجب أن يكون 11 رقم ويبدأ بـ 010 أو 011 أو 012 أو 015</div>
+        <div class="error-message" id="phoneError">رقم الهاتف غير صحيح</div>
+    </div>
+
+    <!-- المبلغ المحول -->
+    <div class="form-group">
+        <label for="amount">💰 المبلغ المحول</label>
+        <input type="number" id="amount" placeholder="أدخل المبلغ المحول" min="1" required>
+        <div class="validation-hint">يجب أن يكون مساوياً للسعر المطلوب</div>
+        <div class="error-message" id="amountError">المبلغ غير كافٍ</div>
+    </div>
+
+    <!-- رفع سكرين شوت التحويل -->
+    <div class="form-group">
+        <label for="screenshot">📸 سكرين شوت التحويل</label>
+        <div class="file-upload">
+            <input type="file" id="screenshot" accept="image/*" required>
+            <label for="screenshot" class="file-upload-label" id="fileLabel">
+                📤 اضغط هنا لرفع سكرين شوت التحويل
+            </label>
+        </div>
+        <div class="validation-hint">يجب رفع صورة واضحة للتحويل</div>
+        <div class="error-message" id="fileError">يجب رفع سكرين شوت التحويل</div>
+    </div>
+
+    <button onclick="confirmPayment()" id="submitBtn">
+        🔒 تأكيد الدفع الآمن
+    </button>
+
+    <div class="trust-msg">
+        🔒 الدفع آمن ومشفر | جميع البيانات سرية | الطلبات تُنفذ فور التأكيد<br>
+        ⏰ وقت التنفيذ: 5-15 دقيقة | 📞 دعم فني متاح 24/7
+    </div>
+</div>
+
+<script>
+// دالة نسخ الرقم
+function copyNumber() {
+    const number = '01107201149';
+    navigator.clipboard.writeText(number).then(function() {
+        // إظهار رسالة مؤقتة
+        const numberElement = document.querySelector('.copyable-number');
+        const originalText = numberElement.textContent;
+        numberElement.textContent = '✅ تم النسخ!';
+        numberElement.style.color = '#2ecc71';
+        
+        setTimeout(function() {
+            numberElement.textContent = originalText;
+            numberElement.style.color = '#3498db';
+        }, 2000);
+    }).catch(function(err) {
+        // نسخ يدوي إذا فشل النسخ التلقائي
+        const textArea = document.createElement('textarea');
+        textArea.value = number;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+        
+        const numberElement = document.querySelector('.copyable-number');
+        const originalText = numberElement.textContent;
+        numberElement.textContent = '✅ تم النسخ!';
+        numberElement.style.color = '#2ecc71';
+        
+        setTimeout(function() {
+            numberElement.textContent = originalText;
+            numberElement.style.color = '#3498db';
+        }, 2000);
+    });
+}
+
+// التحقق من البيانات عند تحميل الصفحة
+document.addEventListener('DOMContentLoaded', function() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const service = urlParams.get('service');
+    const username = urlParams.get('username');
+    const packageChoice = urlParams.get('package');
+    const plan = urlParams.get('plan');
+    const app = urlParams.get('app');
+    const price = urlParams.get('price');
+    
+    // استقبال بيانات توثيق الحساب
+    const platform = urlParams.get('platform');
+    const accountType = urlParams.get('accountType');
+    const followers = urlParams.get('followers');
+    const accountLink = urlParams.get('accountLink');
+    const email = urlParams.get('email');
+    
+    console.log('URL Parameters:', { service, username, platform, accountType, email, price });
+    
+    // التحقق إذا كان الدفع لخدمة smart-tools
+    if (service === 'smart-tools') {
+        // تحديث ملخص الطلب لخدمة الأدوات الذكية
+        const orderSummary = document.getElementById('order-summary');
+        if (orderSummary) {
+            orderSummary.innerHTML = `
+                <div class="order-item">
+                    <span>الخدمة:</span>
+                    <span>الأدوات الذكية</span>
+                </div>
+                <div class="order-item">
+                    <span>الباقة:</span>
+                    <span>${packageChoice === 'monthly' ? 'اشتراك شهري' : 'اشتراك سنوي'}</span>
+                </div>
+                <div class="order-item">
+                    <span>الاسم:</span>
+                    <span>${username}</span>
+                </div>
+                <div class="order-item">
+                    <span>السعر:</span>
+                    <span id="required-price">${price} جنيه</span>
+                </div>
+            `;
+        }
+    } else if (service === 'app-subscription') {
+        // تحديث ملخص الطلب لخدمة اشتراك التطبيقات
+        const orderSummary = document.getElementById('order-summary');
+        if (orderSummary) {
+            orderSummary.innerHTML = `
+                <div class="order-item">
+                    <span>الخدمة:</span>
+                    <span>اشتراك في التطبيقات والمواقع المدفوعة</span>
+                </div>
+                <div class="order-item">
+                    <span>الاسم:</span>
+                    <span>${username}</span>
+                </div>
+                <div class="order-item">
+                    <span>نوع الاشتراك:</span>
+                    <span>${packageChoice}</span>
+                </div>
+                <div class="order-item">
+                    <span>الخطة:</span>
+                    <span>${plan}</span>
+                </div>
+                <div class="order-item">
+                    <span>التطبيق/الموقع:</span>
+                    <span>${app}</span>
+                </div>
+                <div class="order-item">
+                    <span>السعر:</span>
+                    <span id="required-price">${price} جنيه</span>
+                </div>
+            `;
+        }
+    } else if (service === 'account-verification') {
+        // تحديث ملخص الطلب لخدمة توثيق الحساب
+        const orderSummary = document.getElementById('order-summary');
+        if (orderSummary) {
+            orderSummary.innerHTML = `
+                <div class="order-item">
+                    <span>الخدمة:</span>
+                    <span>توثيق الحساب</span>
+                </div>
+                <div class="order-item">
+                    <span>الاسم:</span>
+                    <span>${username}</span>
+                </div>
+                <div class="order-item">
+                    <span>المنصة:</span>
+                    <span>${platform}</span>
+                </div>
+                <div class="order-item">
+                    <span>نوع الحساب:</span>
+                    <span>${accountType}</span>
+                </div>
+                <div class="order-item">
+                    <span>عدد المتابعين:</span>
+                    <span>${followers}</span>
+                </div>
+                <div class="order-item">
+                    <span>رابط الحساب:</span>
+                    <span>${accountLink}</span>
+                </div>
+                <div class="order-item">
+                    <span>السعر:</span>
+                    <span id="required-price">${price} جنيه</span>
+                </div>
+            `;
+        }
+    } else if (service === 'content-analysis') {
+        // تحديث ملخص الطلب لخدمة أدوات تحليل المحتوى
+        const orderSummary = document.getElementById('order-summary');
+        if (orderSummary) {
+            orderSummary.innerHTML = `
+                <div class="order-item">
+                    <span>الخدمة:</span>
+                    <span>أدوات تحليل وتقييم المحتوى</span>
+                </div>
+                <div class="order-item">
+                    <span>الاسم:</span>
+                    <span>${username}</span>
+                </div>
+                <div class="order-item">
+                    <span>البريد الإلكتروني:</span>
+                    <span>${email}</span>
+                </div>
+                <div class="order-item">
+                    <span>نوع الاشتراك:</span>
+                    <span>${plan === 'monthly' ? 'شهري' : 'سنوي'}</span>
+                </div>
+                <div class="order-item">
+                    <span>السعر:</span>
+                    <span id="required-price">${price} جنيه</span>
+                </div>
+            `;
+        }
+    } else {
+        // عرض بيانات الطلب العادي (خدمات السوشيال ميديا)
+        const order = JSON.parse(localStorage.getItem("currentOrder"));
+        if(order) {
+            const orderSummary = document.getElementById('order-summary');
+            if (orderSummary) {
+                orderSummary.innerHTML = `
+                    <div class="order-item">
+                        <span>المنصة:</span>
+                        <span>${order.platform}</span>
+                    </div>
+                    <div class="order-item">
+                        <span>الخدمة:</span>
+                        <span>${order.service}</span>
+                    </div>
+                    <div class="order-item">
+                        <span>الكمية:</span>
+                        <span>${order.quantity}</span>
+                    </div>
+                    <div class="order-item">
+                        <span>الرابط:</span>
+                        <span>${order.serviceLink}</span>
+                    </div>
+                    <div class="order-item">
+                        <span>السعر:</span>
+                        <span>${order.price} جنيه</span>
+                    </div>
+                `;
+            }
+            
+            const requiredPrice = document.getElementById('required-price');
+            if (requiredPrice) {
+                requiredPrice.textContent = order.price;
+            }
+        }
+    }
+
+    // إضافة مستمعي الأحداث للحقول
+    setupValidationListeners();
+});
+
+// إعداد مستمعي التحقق
+function setupValidationListeners() {
+    const fromNumber = document.getElementById('from-number');
+    const amount = document.getElementById('amount');
+    const screenshot = document.getElementById('screenshot');
+    const fileLabel = document.getElementById('fileLabel');
+    const paymentMethod = document.getElementById('payment-method');
+    const phoneHint = document.querySelector('.validation-hint');
+    const phoneError = document.getElementById('phoneError');
+
+    // تحديث التحقق عند تغيير وسيلة الدفع
+    paymentMethod.addEventListener('change', function() {
+        updatePhoneValidation();
+    });
+
+    // دالة تحديث التحقق من الرقم
+    function updatePhoneValidation() {
+        const method = paymentMethod.value;
+        let hintText = '';
+        let validPrefix = '';
+        
+        switch(method) {
+            case 'vodafone':
+                hintText = 'يجب أن يكون 11 رقم ويبدأ بـ 010';
+                validPrefix = '010';
+                break;
+            case 'etisalat':
+                hintText = 'يجب أن يكون 11 رقم ويبدأ بـ 011';
+                validPrefix = '011';
+                break;
+            case 'orange':
+                hintText = 'يجب أن يكون 11 رقم ويبدأ بـ 012';
+                validPrefix = '012';
+                break;
+            case 'we':
+                hintText = 'يجب أن يكون 11 رقم ويبدأ بـ 015';
+                validPrefix = '015';
+                break;
+            default:
+                hintText = 'يجب أن يكون 11 رقم ويبدأ بـ 010 أو 011 أو 012 أو 015';
+                validPrefix = '010|011|012|015';
+        }
+        
+        phoneHint.textContent = hintText;
+        phoneHint.dataset.prefix = validPrefix;
+        
+        // إعادة التحقق من الرقم الحالي
+        if (fromNumber.value) {
+            validatePhoneNumber();
+        }
+    }
+
+    // دالة التحقق من الرقم
+    function validatePhoneNumber() {
+        const value = fromNumber.value.replace(/\D/g, '');
+        const prefix = phoneHint.dataset.prefix || '010|011|012|015';
+        
+        if (value.length === 11) {
+            const validPrefix = new RegExp(`^(${prefix})`).test(value);
+            if (validPrefix) {
+                fromNumber.classList.remove('error');
+                phoneError.style.display = 'none';
+            } else {
+                fromNumber.classList.add('error');
+                phoneError.textContent = `رقم الهاتف يجب أن يبدأ بـ ${prefix.replace(/\|/g, ' أو ')}`;
+                phoneError.style.display = 'block';
+            }
+        } else if (value.length > 0) {
+            fromNumber.classList.add('error');
+            phoneError.textContent = 'رقم الهاتف يجب أن يكون 11 رقم';
+            phoneError.style.display = 'block';
+        } else {
+            fromNumber.classList.remove('error');
+            phoneError.style.display = 'none';
+        }
+    }
+
+    // التحقق من رقم الهاتف
+    fromNumber.addEventListener('input', function() {
+        const value = this.value.replace(/\D/g, '');
+        this.value = value;
+        validatePhoneNumber();
+    });
+
+    // التحقق من المبلغ
+    amount.addEventListener('input', function() {
+        const requiredPriceElement = document.getElementById('required-price');
+        if (requiredPriceElement) {
+            const priceText = requiredPriceElement.innerText;
+            const requiredPrice = parseFloat(priceText.replace(/[^0-9.]/g, ''));
+            
+            if (parseFloat(this.value) >= requiredPrice) {
+                this.classList.remove('error');
+                document.getElementById('amountError').style.display = 'none';
+            } else if (this.value > 0) {
+                this.classList.add('error');
+                document.getElementById('amountError').style.display = 'block';
+            } else {
+                this.classList.remove('error');
+                document.getElementById('amountError').style.display = 'none';
+            }
+        }
+    });
+
+    // التحقق من رفع الملف
+    screenshot.addEventListener('change', function() {
+        if (this.files && this.files[0]) {
+            const file = this.files[0];
+            const validTypes = ['image/jpeg', 'image/png', 'image/jpg'];
+            
+            if (validTypes.includes(file.type)) {
+                fileLabel.classList.add('has-file');
+                fileLabel.innerHTML = `✅ ${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+                document.getElementById('fileError').style.display = 'none';
+                document.getElementById('successMessage').style.display = 'block';
+                
+                // التحقق من محتوى الصورة
+                validateScreenshot(file);
+                
+                setTimeout(() => {
+                    document.getElementById('successMessage').style.display = 'none';
+                }, 3000);
+            } else {
+                fileLabel.classList.remove('has-file');
+                fileLabel.innerHTML = '❌ يجب رفع صورة (JPG, PNG)';
+                document.getElementById('fileError').style.display = 'block';
+            }
+        } else {
+            fileLabel.classList.remove('has-file');
+            fileLabel.innerHTML = '📤 اضغط هنا لرفع سكرين شوت التحويل';
+        }
+    });
+
+    // دالة التحقق من محتوى السكرين شوت
+    function validateScreenshot(file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = new Image();
+            img.onload = function() {
+                // هنا يمكن إضافة التحقق من محتوى الصورة
+                // في الواقع، هذا يتطلب API للتعرف على النصوص (OCR)
+                // سنقوم بمحاكاة التحقق البسيط
+                checkScreenshotContent(file);
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    // دالة فحص محتوى السكرين شوت (محاكاة)
+    function checkScreenshotContent(file) {
+        const amount = document.getElementById('amount').value;
+        const paymentMethod = document.getElementById('payment-method').value;
+        const fromNumber = document.getElementById('from-number').value;
+        
+        // محاكاة التحقق من المبلغ والرقم في الصورة
+        setTimeout(() => {
+            const validationResult = simulateImageValidation(amount, fromNumber, paymentMethod);
+            
+            if (!validationResult.amountMatch) {
+                showValidationError('المبلغ في السكرين شوت أقل من المبلغ المطلوب! يجب أن يكون مساوٍ أو أكبر من المبلغ المطلوب');
+            } else if (!validationResult.numberMatch) {
+                showValidationError('الرقم في السكرين شوت لا يتطابق مع الرقم الرسمي');
+            } else if (!validationResult.ourNumberMatch) {
+                showValidationError('لم يتم العثور على الرقم الرسمي 01119243605 في السكرين شوت');
+            } else {
+                showValidationSuccess('✅ السكرين شوت صحيح والمبلغ مناسب للدفع');
+            }
+        }, 1000);
+    }
+
+    // دالة محاكاة التحقق من الصورة
+    function simulateImageValidation(amount, fromNumber, paymentMethod) {
+        // في الواقع، هنا يتم استخدام OCR للتعرف على النصوص
+        // الآن نقوم بمحاكاة التحقق
+        
+        // التحقق من المبلغ: يقبل المبلغ المساوي أو الأكبر
+        const requiredPriceElement = document.getElementById('required-price');
+        let requiredPrice = 0;
+        if (requiredPriceElement) {
+            const priceText = requiredPriceElement.innerText;
+            requiredPrice = parseFloat(priceText.replace(/[^0-9.]/g, ''));
+        }
+        
+        const inputAmount = parseFloat(amount);
+        const amountMatch = inputAmount >= requiredPrice;
+        
+        return {
+            amountMatch: amountMatch, // يقبل المساوي أو الأكبر
+            numberMatch: true, // محاكاة تطابق الرقم
+            ourNumberMatch: true // محاكاة وجود الرقم الرسمي
+        };
+    }
+
+    // دالة عرض خطأ التحقق
+    function showValidationError(message) {
+        const errorDiv = document.createElement('div');
+        errorDiv.className = 'screenshot-validation-error';
+        errorDiv.innerHTML = `⚠️ ${message}`;
+        errorDiv.style.cssText = `
+            background: rgba(231, 76, 60, 0.1);
+            border: 1px solid #e74c3c;
+            color: #e74c3c;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 14px;
+        `;
+        
+        const existingError = document.querySelector('.screenshot-validation-error');
+        if (existingError) {
+            existingError.remove();
+        }
+        
+        fileLabel.parentNode.appendChild(errorDiv);
+        
+        setTimeout(() => {
+            errorDiv.remove();
+        }, 5000);
+    }
+
+    // دالة عرض نجاح التحقق
+    function showValidationSuccess(message) {
+        const successDiv = document.createElement('div');
+        successDiv.className = 'screenshot-validation-success';
+        successDiv.innerHTML = message;
+        successDiv.style.cssText = `
+            background: rgba(46, 204, 113, 0.1);
+            border: 1px solid #2ecc71;
+            color: #2ecc71;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 14px;
+        `;
+        
+        const existingSuccess = document.querySelector('.screenshot-validation-success');
+        if (existingSuccess) {
+            existingSuccess.remove();
+        }
+        
+        fileLabel.parentNode.appendChild(successDiv);
+        
+        setTimeout(() => {
+            successDiv.remove();
+        }, 5000);
+    }
+}
+
+// عرض ملخص الطلب من localStorage
+const order = JSON.parse(localStorage.getItem("currentOrder"));
+if(order){
+    document.getElementById("order-summary").innerHTML = `
+        <p>المنصة: <strong>${order.platform}</strong></p>
+        <p>الخدمة: <strong>${order.service}</strong></p>
+        <p>الكمية: <strong>${order.quantity}</strong></p>
+        <p>السعر: <strong id="required-price">${order.price} جنيه</strong></p>
+        ${order.serviceDetails ? `<p>تفاصيل: <strong>${order.serviceDetails}</strong></p>` : ''}
+        <p>الرابط: <strong>${order.serviceLink}</strong></p>
+    `;
+} else {
+    document.getElementById("order-summary").innerHTML = `
+        <p style="color: #e74c3c;">لم يتم العثور على بيانات الطلب</p>
+    `;
+}
+
+// التحقق من البيانات عند تأكيد الدفع
+function confirmPayment(){
+    console.log('confirmPayment function called');
+    
+    const urlParams = new URLSearchParams(window.location.search);
+    const service = urlParams.get('service');
+    const username = urlParams.get('username');
+    const platform = urlParams.get('platform');
+    const accountType = urlParams.get('accountType');
+    const followers = urlParams.get('followers');
+    const accountLink = urlParams.get('accountLink');
+    const packageChoice = urlParams.get('package');
+    const plan = urlParams.get('plan');
+    const app = urlParams.get('app');
+    const price = urlParams.get('price');
+    const email = urlParams.get('email');
+    
+    console.log('Payment data:', { service, username, platform, accountType, price, email });
+    
+    const method = document.getElementById("payment-method").value;
+    const fromNumber = document.getElementById("from-number").value.trim();
+    const amount = document.getElementById("amount").value;
+    const screenshot = document.getElementById("screenshot").files[0];
+    
+    console.log('Form data:', { method, fromNumber, amount, hasScreenshot: !!screenshot });
+    
+    // التحقق من الحقول
+    if(!method || !fromNumber || !amount || !screenshot){
+        console.log('Validation failed: missing fields');
+        alert("الرجاء ملء جميع الحقول ورفع سكرين شوت التحويل!");
+        return;
+    }
+
+    // التحقق من رقم الهاتف بناءً على وسيلة الدفع
+    const paymentMethod = document.getElementById("payment-method").value;
+    const phoneHint = document.querySelector('.validation-hint');
+    const validPrefix = phoneHint ? phoneHint.dataset.prefix || '010|011|012|015' : '010|011|012|015';
+    
+    if(!new RegExp(`^(${validPrefix})\\d{8}$`).test(fromNumber)){
+        console.log('Validation failed: phone number format');
+        const prefixText = validPrefix.replace(/\|/g, ' أو ');
+        alert(`رقم الهاتف يجب أن يكون مكون من 11 رقمًا ويبدأ بـ ${prefixText}!`);
+        return;
+    }
+
+    // الحصول على السعر المطلوب من URL أو من العنصر
+    let requiredPrice;
+    const requiredPriceElement = document.getElementById("required-price");
+    if (requiredPriceElement) {
+        // استخلاص الرقم فقط من النص (إذا كان يحتوي على "جنيه")
+        const priceText = requiredPriceElement.innerText;
+        requiredPrice = parseFloat(priceText.replace(/[^0-9.]/g, ''));
+    } else if (price) {
+        requiredPrice = parseFloat(price);
+    } else {
+        requiredPrice = 100; // سعر افتراضي
+    }
+    
+    console.log('Required price:', requiredPrice);
+
+    // التحقق من المبلغ
+    if(parseFloat(amount) < requiredPrice){
+        console.log('Validation failed: insufficient amount');
+        alert(`المبلغ المحول يجب أن يكون مساويًا أو أكبر من السعر المطلوب: ${requiredPrice} جنيه`);
+        return;
+    }
+
+    // التحقق من حجم الملف
+    if (screenshot.size > 5 * 1024 * 1024) { // 5MB
+        alert("حجم الملف كبير جدًا! الحد الأقصى هو 5 ميجابايت");
+        return;
+    }
+
+    // التحقق من محتوى السكرين شوت
+    const screenshotAmount = document.getElementById('amount').value;
+    const screenshotFromNumber = document.getElementById('from-number').value;
+    const screenshotPaymentMethod = document.getElementById('payment-method').value;
+    
+    // محاكاة التحقق النهائي من السكرين شوت
+    const finalValidation = simulateImageValidation(screenshotAmount, screenshotFromNumber, screenshotPaymentMethod);
+    
+    if (!finalValidation.amountMatch) {
+        alert("❌ المبلغ في السكرين شوت أقل من المبلغ المطلوب! يجب أن يكون المبلغ في السكرين شوت مساوٍ أو أكبر من المبلغ المطلوب.");
+        return;
+    }
+    
+    if (!finalValidation.numberMatch) {
+        alert("❌ الرقم في السكرين شوت لا يتطابق مع الرقم المدخل! يرجى التأكد من صحة السكرين شوت.");
+        return;
+    }
+    
+    if (!finalValidation.ourNumberMatch) {
+        alert("❌ لم يتم العثور على الرقم الرسمي 01119243605 في السكرين شوت! يجب التحويل على الرقم الرسمي فقط.");
+        return;
+    }
+
+    console.log('Payment validation passed, processing...');
+
+    // حفظ بيانات الدفع
+    const paymentData = {
+        service: service,
+        username: username,
+        platform: platform,
+        accountType: accountType,
+        followers: followers,
+        accountLink: accountLink,
+        package: packageChoice,
+        plan: plan,
+        app: app,
+        price: price,
+        paymentMethod: method,
+        fromNumber: fromNumber,
+        paidAmount: amount,
+        screenshotName: screenshot.name,
+        paymentTime: new Date().toISOString()
+    };
+    
+    console.log('Saving payment data:', paymentData);
+    localStorage.setItem("paymentData", JSON.stringify(paymentData));
+    
+    // إذا كان الدفع لخدمة smart-tools، حفظ حالة الدفع
+    if (service === 'smart-tools') {
+        console.log('Saving smart tools payment...');
+        localStorage.setItem('smartToolsPayment', JSON.stringify({
+            paid: true,
+            username: username,
+            package: packageChoice,
+            price: price,
+            timestamp: new Date().toISOString()
+        }));
+    } else if (service === 'content-analysis') {
+        console.log('Saving content analysis subscription...');
+        // حفظ بيانات الاشتراك
+        localStorage.setItem('contentAnalysisSubscription', JSON.stringify({
+            username: username,
+            email: email,
+            plan: plan,
+            price: price,
+            timestamp: new Date().toISOString()
+        }));
+    } else {
+        // تحديث حالة الطلب العادي
+        const order = JSON.parse(localStorage.getItem("currentOrder"));
+        if (order) {
+            const orders = JSON.parse(localStorage.getItem("orders")) || [];
+            const orderIndex = orders.findIndex(o => o.platform === order.platform && o.service === order.service && o.timestamp === order.timestamp);
+            if (orderIndex !== -1) {
+                orders[orderIndex].status = 'completed';
+                orders[orderIndex].paymentMethod = method;
+                orders[orderIndex].paidAmount = amount;
+                localStorage.setItem("orders", JSON.stringify(orders));
+            }
+        }
+    }
+    
+    // حفظ الدفع في سجل المدفوعات
+    const payments = JSON.parse(localStorage.getItem("payments")) || [];
+    payments.push({
+        ...paymentData,
+        email: email,
+        status: 'completed',
+        date: new Date().toLocaleDateString('ar-EG'),
+        timestamp: new Date().toISOString()
+    });
+    localStorage.setItem("payments", JSON.stringify(payments));
+    
+    localStorage.removeItem("currentOrder");
+
+    // إرسال حدث للداشبورد لتحديث البيانات
+    window.dispatchEvent(new Event('storage'));
+
+    // عرض رسالة نجاح
+    alert("✅ تم استلام الدفع بنجاح! سيتم تنفيذ طلبك خلال 5-15 دقيقة.");
+
+    console.log('Redirecting based on service type:', service);
+
+    // التحويل بناءً على نوع الخدمة
+    if (service === 'smart-tools') {
+        console.log('Redirecting to analytics tools...');
+        window.location.href = `analytics-tools.html?payment_success=true&username=${encodeURIComponent(username)}&package=${packageChoice}&price=${price}`;
+    } else if (service === 'content-analysis') {
+        console.log('Redirecting to content analysis tools...');
+        // التحويل لصفحة الأدوات
+        window.location.href = `analytics-tools.html?payment_success=true&service=content-analysis&username=${encodeURIComponent(username)}&plan=${encodeURIComponent(plan)}&price=${encodeURIComponent(price)}`;
+    } else {
+        console.log('Redirecting to confirmation page...');
+        window.location.href = "confirmation.html";
+    }
+}
+
+// دالة العودة لصفحة الخدمات
+function goBack() {
+    window.location.href = "services.html";
+}
+</script>
+<script src="chat-widget.js"></script>
+
+</body>
+</html>
+

@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Galaxy - دعم العملاء</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2ecc71;
+            --dark-bg: #1a1a2e;
+            --light-bg: #16213e;
+            --text-color: #ffffff;
+            --border-color: #34495e;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, var(--light-bg) 100%);
+            color: var(--text-color);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            display: flex;
+            height: 100vh;
+            position: relative;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 320px;
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            border-left: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            overflow: hidden;
+        }
+
+        .sidebar-header {
+            padding: 24px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            text-align: center;
+        }
+
+        .sidebar-header h1 {
+            font-size: 24px;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .sidebar-header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .user-info {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .user-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            font-size: 24px;
+            color: white;
+        }
+
+        .user-name {
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .user-status {
+            text-align: center;
+            font-size: 14px;
+            color: var(--secondary-color);
+        }
+
+        .services {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .services h3 {
+            margin-bottom: 16px;
+            font-size: 16px;
+            color: var(--primary-color);
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .service-btn {
+            padding: 16px 12px;
+            background: rgba(52, 152, 219, 0.1);
+            border: 1px solid var(--primary-color);
+            border-radius: 12px;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .service-btn:hover {
+            background: rgba(52, 152, 219, 0.3);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .service-btn i {
+            display: block;
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        /* Main Chat Area */
+        .main-chat {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: rgba(22, 33, 62, 0.95);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            padding: 20px 24px;
+            background: rgba(26, 26, 46, 0.95);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .chat-header h2 {
+            font-size: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--secondary-color);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .header-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(52, 152, 219, 0.1);
+            border: 1px solid var(--primary-color);
+            color: var(--text-color);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-btn:hover {
+            background: rgba(52, 152, 219, 0.3);
+            transform: scale(1.1);
+        }
+
+        /* Quick Questions */
+        .quick-questions {
+            padding: 16px 24px;
+            background: rgba(52, 152, 219, 0.05);
+            border-bottom: 1px solid var(--border-color);
+            flex-shrink: 0;
+        }
+
+        .quick-questions h4 {
+            font-size: 14px;
+            margin-bottom: 12px;
+            color: var(--primary-color);
+        }
+
+        .quick-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .quick-btn {
+            padding: 8px 16px;
+            background: rgba(52, 152, 219, 0.1);
+            border: 1px solid var(--primary-color);
+            border-radius: 20px;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .quick-btn:hover {
+            background: rgba(52, 152, 219, 0.3);
+            transform: translateY(-1px);
+        }
+
+        /* Messages Container */
+        .messages-container {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 24px;
+            scroll-behavior: smooth;
+            position: relative;
+        }
+
+        .messages-container::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .messages-container::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+        }
+
+        .messages-container::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 3px;
+        }
+
+        .message {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-end;
+            gap: 12px;
+            animation: messageSlideIn 0.3s ease-out;
+        }
+
+        @keyframes messageSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .message.support .message-avatar {
+            background: linear-gradient(135deg, var(--primary-color), #2980b9);
+        }
+
+        .message.user .message-avatar {
+            background: linear-gradient(135deg, var(--secondary-color), #27ae60);
+        }
+
+        .message-content {
+            max-width: 70%;
+            background: rgba(52, 152, 219, 0.1);
+            border: 1px solid var(--primary-color);
+            border-radius: 18px;
+            padding: 12px 16px;
+            position: relative;
+        }
+
+        .message.user .message-content {
+            background: rgba(46, 204, 113, 0.1);
+            border-color: var(--secondary-color);
+        }
+
+        .message-text {
+            font-size: 14px;
+            line-height: 1.4;
+            margin-bottom: 4px;
+        }
+
+        .message-time {
+            font-size: 11px;
+            opacity: 0.7;
+            text-align: left;
+        }
+
+        .message.user .message-time {
+            text-align: right;
+        }
+
+        /* Chat Info */
+        .chat-info {
+            background: rgba(52, 152, 219, 0.1);
+            border: 1px solid var(--primary-color);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .chat-info h4 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+        }
+
+        .chat-info p {
+            font-size: 13px;
+            line-height: 1.5;
+            opacity: 0.8;
+        }
+
+        /* Input Area */
+        .input-area {
+            padding: 20px 24px;
+            background: rgba(26, 26, 46, 0.95);
+            border-top: 1px solid var(--border-color);
+            flex-shrink: 0;
+        }
+
+        .input-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .input-wrapper {
+            flex: 1;
+            position: relative;
+        }
+
+        .message-input {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(52, 152, 219, 0.1);
+            border: 1px solid var(--primary-color);
+            border-radius: 24px;
+            color: var(--text-color);
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .message-input:focus {
+            outline: none;
+            background: rgba(52, 152, 219, 0.2);
+            border-color: var(--secondary-color);
+        }
+
+        .message-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .attach-btn,
+        .send-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(52, 152, 219, 0.1);
+            border: 1px solid var(--primary-color);
+            color: var(--text-color);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+        }
+
+        .attach-btn:hover {
+            background: rgba(52, 152, 219, 0.3);
+            transform: scale(1.1);
+        }
+
+        .send-btn:hover {
+            transform: scale(1.1);
+            box-shadow: var(--shadow);
+        }
+
+        /* Mobile Responsive */
+        .mobile-toggle {
+            display: none;
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+        }
+
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .app-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                position: fixed;
+                top: 0;
+                right: -320px;
+                width: 320px;
+                height: 100vh;
+                z-index: 999;
+                transition: right 0.3s ease;
+            }
+
+            .sidebar.active {
+                right: 0;
+            }
+
+            .main-chat {
+                width: 100%;
+            }
+
+            .message-content {
+                max-width: 85%;
+            }
+
+            .quick-buttons {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .chat-header {
+                padding: 16px 20px;
+            }
+
+            .chat-header h2 {
+                font-size: 18px;
+            }
+
+            .messages-container {
+                padding: 16px;
+            }
+
+            .input-area {
+                padding: 16px 20px;
+            }
+
+            .message-content {
+                max-width: 90%;
+            }
+
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="mobile-toggle" onclick="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h1>Service Galaxy</h1>
+                <p>خدمات احترافية على مدار الساعة</p>
+            </div>
+
+            <div class="user-info">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-name">ضيف</div>
+                <div class="user-status">متصل الآن</div>
+            </div>
+
+            <div class="services">
+                <h3>خدماتنا</h3>
+                <div class="service-grid">
+                    <button class="service-btn" onclick="sendQuickMessage('برمجة وتطوير')">
+                        <i class="fas fa-code"></i>
+                        برمجة
+                    </button>
+                    <button class="service-btn" onclick="sendQuickMessage('تصميم جرافيك')">
+                        <i class="fas fa-palette"></i>
+                        تصميم
+                    </button>
+                    <button class="service-btn" onclick="sendQuickMessage('تسويق رقمي')">
+                        <i class="fas fa-bullhorn"></i>
+                        تسويق
+                    </button>
+                    <button class="service-btn" onclick="sendQuickMessage('استشارات')">
+                        <i class="fas fa-lightbulb"></i>
+                        استشارات
+                    </button>
+                    <button class="service-btn" onclick="sendQuickMessage('دعم فني')">
+                        <i class="fas fa-headset"></i>
+                        دعم فني
+                    </button>
+                    <button class="service-btn" onclick="sendQuickMessage('أريد التوثيق')">
+                        <i class="fas fa-check-circle"></i>
+                        توثيق
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="main-chat">
+            <header class="chat-header">
+                <h2>
+                    <i class="fas fa-comments"></i>
+                    دعم العملاء
+                </h2>
+                <div class="status-indicator">
+                    <span class="status-dot"></span>
+                    <span>متصل الآن</span>
+                </div>
+                <div class="header-actions">
+                    <button class="header-btn" onclick="clearChat()" title="مسح المحادثة">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                    <button class="header-btn" onclick="toggleSound()" title="تفعيل الصوت">
+                        <i class="fas fa-volume-up" id="soundIcon"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="quick-questions">
+                <h4>❓ أسئلة شائعة:</h4>
+                <div class="quick-buttons">
+                    <button class="quick-btn" onclick="sendQuickMessage('كيف أطلب خدمة؟')">كيف أطلب خدمة؟</button>
+                    <button class="quick-btn" onclick="sendQuickMessage('ما هي وسائل الدفع؟')">وسائل الدفع</button>
+                    <button class="quick-btn" onclick="sendQuickMessage('كم يستغرق تنفيذ الطلب؟')">مدة التنفيذ</button>
+                    <button class="quick-btn" onclick="sendQuickMessage('هل هناك ضمان؟')">الضمان</button>
+                    <button class="quick-btn" onclick="sendQuickMessage('كيف أتواصل مع الدعم؟')">التواصل مع الدعم</button>
+                </div>
+            </div>
+
+            <div class="messages-container" id="chatMessages">
+                <div class="chat-info">
+                    <h4>ℹ️ معلومات هامة</h4>
+                    <p>
+                        • وقت الاستجابة: أقل من 5 دقائق<br>
+                        • متواصلون: 24/7<br>
+                        • الدعم المتاح مباشرة عبر الدردشة<br>
+                        • البريد الإلكتروني: support@servicegalaxy.com
+                    </p>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <div class="input-container">
+                    <div class="input-wrapper">
+                        <input 
+                            type="text" 
+                            class="message-input" 
+                            id="messageInput" 
+                            placeholder="اكتب رسالتك هنا..."
+                            onkeypress="handleKeyPress(event)"
+                        >
+                    </div>
+                    <button class="attach-btn" onclick="attachFile()" title="إرفاق ملف">
+                        <i class="fas fa-paperclip"></i>
+                    </button>
+                    <button class="send-btn" onclick="sendMessage()" title="إرسال">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let messages = [];
+        let soundEnabled = true;
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('active');
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const text = input.value.trim();
+            
+            if (text === '') return;
+            
+            addMessage(text, 'user');
+            input.value = '';
+            
+            // محاكاة رد تلقائي
+            setTimeout(() => {
+                const responses = [
+                    'شكراً لتواصلك معنا! سأقوم بمساعدتك فوراً.',
+                    'مرحباً بك في Service Galaxy! كيف يمكنني مساعدتك اليوم؟',
+                    'تم استلام رسالتك. أحد موظفينا سيقوم بالرد عليك قريباً.',
+                    'أنا هنا لمساعدتك. ما هي خدمتك المطلوبة؟'
+                ];
+                const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                addMessage(randomResponse, 'support');
+            }, 1000 + Math.random() * 2000);
+        }
+
+        function sendQuickMessage(text) {
+            addMessage(text, 'user');
+            
+            setTimeout(() => {
+                let response = '';
+                if (text.includes('برمجة')) {
+                    response = 'نقدم خدمات برمجية احترافية في جميع لغات البرمجة. هل لديك مشروع معين؟';
+                } else if (text.includes('تصميم')) {
+                    response = 'فريق التصميم لدينا متخصص في جميع أنواع التصميمات. ما هو نوع التصميم الذي تحتاجه؟';
+                } else if (text.includes('تسويق')) {
+                    response = 'نقدم حلول تسويقية متكاملة. ما هو حجم عملك الذي تريد التسويق له؟';
+                } else if (text.includes('استشارات')) {
+                    response = 'نقدم استشارات احترافية في مختلف المجالات. ما هو المجال الذي تحتاج استشارة فيه؟';
+                } else if (text.includes('دعم فني')) {
+                    response = 'فريق الدعم الفني متواصل 24/7. ما هي المشكلة التي تواجهها؟';
+                } else if (text.includes('توثيق')) {
+                    response = 'نوفر خدمات التوثيق لجميع المنصات. ما هي المنصة التي تريد التوثيق عليها؟';
+                } else if (text.includes('طلب خدمة')) {
+                    response = 'يمكنك طلب الخدمة مباشرة من هنا أو عبر موقعنا. ما هي الخدمة المطلوبة؟';
+                } else if (text.includes('دفع')) {
+                    response = 'نتقبل جميع وسائل الدفع: البطاقات البنكية، المحافظ الإلكترونية، والتحويل البنكي.';
+                } else if (text.includes('تنفيذ')) {
+                    response = 'تختلف مدة التنفيذ حسب نوع الخدمة. عادة من 24 ساعة إلى 7 أيام.';
+                } else if (text.includes('ضمان')) {
+                    response = 'نقدم ضمان على جميع خدماتنا لمدة تصل إلى 30 يوماً.';
+                } else {
+                    response = 'شكراً لسؤالك. سأقوم بتوجيهك إلى القسم المختص.';
+                }
+                addMessage(response, 'support');
+            }, 1500);
+        }
+
+        function addMessage(text, sender) {
+            const messagesContainer = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            
+            const avatarDiv = document.createElement('div');
+            avatarDiv.className = 'message-avatar';
+            
+            if (sender === 'support') {
+                avatarDiv.innerHTML = '<i class="fas fa-headset"></i>';
+            } else {
+                avatarDiv.innerHTML = '<i class="fas fa-user"></i>';
+            }
+            
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'message-content';
+            
+            const textDiv = document.createElement('div');
+            textDiv.className = 'message-text';
+            textDiv.textContent = text;
+            
+            const timeDiv = document.createElement('div');
+            timeDiv.className = 'message-time';
+            timeDiv.textContent = new Date().toLocaleTimeString('ar-EG', { 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+            
+            contentDiv.appendChild(textDiv);
+            contentDiv.appendChild(timeDiv);
+            
+            messageDiv.appendChild(avatarDiv);
+            messageDiv.appendChild(contentDiv);
+            
+            messagesContainer.appendChild(messageDiv);
+            
+            // التمرير للأسفل
+            setTimeout(() => {
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }, 100);
+            
+            messages.push({ text, sender, time: new Date().toISOString() });
+            
+            if (soundEnabled && sender === 'support') {
+                playNotificationSound();
+            }
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function clearChat() {
+            if (confirm('هل أنت متأكد من مسح المحادثة؟')) {
+                const messagesContainer = document.getElementById('chatMessages');
+                messagesContainer.innerHTML = `
+                    <div class="chat-info">
+                        <h4>ℹ️ معلومات هامة</h4>
+                        <p>
+                            • وقت الاستجابة: أقل من 5 دقائق<br>
+                            • متواصلون: 24/7<br>
+                            • الدعم المتاح مباشرة عبر الدردشة<br>
+                            • البريد الإلكتروني: support@servicegalaxy.com
+                        </p>
+                    </div>
+                `;
+                messages = [];
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const soundIcon = document.getElementById('soundIcon');
+            soundIcon.className = soundEnabled ? 'fas fa-volume-up' : 'fas fa-volume-mute';
+        }
+
+        function attachFile() {
+            alert('سيتم تفعيل خاصية إرفاق الملفات قريباً');
+        }
+
+        function playNotificationSound() {
+            // محاكاة صوت الإشعار
+            const audio = new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmFgU7k9n1unEiBC13yO/eizEIHWq+8+OWT');
+            audio.play().catch(() => {});
+        }
+
+        // تهيئة الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            // إضافة رسالة ترحيب
+            setTimeout(() => {
+                addMessage('مرحباً بك في Service Galaxy! أنا هنا لمساعدتك. كيف يمكنني خدمتك اليوم؟', 'support');
+            }, 1000);
+        });
+
+        // إغلاق السايدبار عند النقر خارجه
+        document.addEventListener('click', function(event) {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.querySelector('.mobile-toggle');
+            
+            if (window.innerWidth <= 768 && 
+                sidebar.classList.contains('active') && 
+                !sidebar.contains(event.target) && 
+                !toggle.contains(event.target)) {
+                sidebar.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

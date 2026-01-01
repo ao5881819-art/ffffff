@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="theme-color" content="#0f0f0f">
+<meta name="description" content="Service Galaxy - Digital Excellence Agency">
+<meta name="keywords" content="digital services, social media, marketing">
+<meta name="author" content="Service Galaxy">
+<title>service galaxy | تسجيل الدخول</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="responsive-universal.css">
+<link rel="stylesheet" href="mobile-optimized.css">
+<style>
+*{box-sizing:border-box}
+body{
+  font-family:'Cairo', sans-serif;
+  background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 50%, #16213e 100%);
+  color:#fff;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.auth-box{
+  width:450px;
+  background: rgba(0, 0, 0, 0.9);
+  border-radius:20px;
+  padding:40px 35px;
+  box-shadow:0 0 40px rgba(52,152,219,.35);
+}
+.logo{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  font-size:30px;
+  font-weight:700;
+  margin-bottom:10px;
+}
+.logo-icon{
+  width:44px;height:44px;
+  border-radius:50%;
+  border:2px solid #3498db;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.logo-desc{
+  text-align:center;
+  color:#ccc;
+  margin-bottom:25px;
+  font-size:14px;
+}
+.switch{
+  display:flex;
+  background:#0b0b0b;
+  border-radius:10px;
+  overflow:hidden;
+  margin-bottom:25px;
+}
+.switch button{
+  flex:1;
+  padding:12px;
+  background:none;
+  border:none;
+  color:#aaa;
+  cursor:pointer;
+}
+.switch button.active{
+  background:#3498db;
+  color:#fff;
+}
+form{display:none}
+form.active{display:block}
+input{
+  width:100%;
+  padding:13px;
+  margin-bottom:6px;
+  background:#0b0b0b;
+  border:none;
+  border-radius:8px;
+  color:#fff;
+  text-align: right;
+  direction: rtl;
+}
+input[type="email"], input[type="tel"], input[type="password"] {
+  text-align: right;
+  direction: rtl;
+}
+input::placeholder {
+  text-align: right;
+  direction: rtl;
+}
+.input-error{
+  color:#ff6b6b;
+  font-size:12px;
+  margin-bottom:10px;
+  display:none;
+}
+.submit-btn{
+  width:100%;
+  padding:14px;
+  background:#3498db;
+  border:none;
+  border-radius:10px;
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+}
+.submit-btn:hover{
+  background:#2980b9;
+  transform: translateY(-2px);
+}
+.alert{
+  margin-top:15px;
+  text-align:center;
+  font-size:14px;
+  display:none;
+}
+.alert.success{color:#6aff9c}
+.alert.error{color:#ff6b6b}
+</style>
+<link rel="stylesheet" href="responsive-universal.css">
+</head>
+
+<body>
+
+<!-- Snow Background -->
+<div id="snow-bg"></div>
+
+<div class="auth-box">
+
+<div class="logo">
+  <div class="logo-icon">✨</div>
+  <span>service galaxy</span>
+</div>
+<div class="logo-desc">Digital Excellence Agency</div>
+
+<div class="switch">
+  <button id="loginBtn" class="active">تسجيل الدخول</button>
+  <button id="registerBtn">إنشاء حساب</button>
+</div>
+
+<!-- تسجيل الدخول -->
+<form id="loginForm" class="active">
+  <input type="email" id="loginEmail" placeholder="البريد الإلكتروني">
+  <div class="input-error" id="loginEmailError"></div>
+
+  <input type="password" id="loginPass" placeholder="كلمة المرور">
+  <div class="input-error" id="loginPassError"></div>
+
+  <button type="submit" class="submit-btn">دخول</button>
+  
+  <div style="text-align: center; margin-top: 15px;">
+    <a href="#" id="forgotPasswordLink" style="color: #3498db; text-decoration: none; font-size: 14px;">
+      نسيت كلمة المرور؟
+    </a>
+  </div>
+</form>
+
+<!-- إنشاء حساب -->
+<form id="registerForm">
+  <input id="regUser" placeholder="اسم المستخدم">
+  <div class="input-error" id="regUserError"></div>
+
+  <input type="email" id="regEmail" placeholder="البريد الإلكتروني">
+  <div class="input-error" id="regEmailError"></div>
+
+  <input type="tel" id="regPhone" placeholder="رقم الهاتف (اختياري)">
+  <div class="input-error" id="regPhoneError"></div>
+
+  <input type="password" id="regPass" placeholder="كلمة المرور">
+  <div class="input-error" id="regPassError"></div>
+
+  <input type="password" id="regPass2" placeholder="تأكيد كلمة المرور">
+  <div class="input-error" id="regPass2Error"></div>
+
+  <button type="submit" class="submit-btn">إنشاء الحساب</button>
+</form>
+
+<!-- إعادة تعيين كلمة المرور -->
+<form id="resetForm">
+  <input type="email" id="resetEmail" placeholder="البريد الإلكتروني">
+  <div class="input-error" id="resetEmailError"></div>
+
+  <button type="submit" class="submit-btn">إرسال رابط إعادة التعيين</button>
+  
+  <div style="text-align: center; margin-top: 15px;">
+    <a href="#" id="backToLoginLink" style="color: #3498db; text-decoration: none; font-size: 14px;">
+      العودة لتسجيل الدخول
+    </a>
+  </div>
+</form>
+
+<div class="alert success" id="successMsg"></div>
+<div class="alert error" id="errorMsg"></div>
+
+</div>
+
+<script>
+// انتظر حتى يتم تحميل الصفحة بالكامل
+document.addEventListener('DOMContentLoaded', function() {
+  console.log('Page loaded successfully');
+  
+const loginBtn = document.getElementById("loginBtn");
+const registerBtn = document.getElementById("registerBtn");
+const loginForm = document.getElementById("loginForm");
+const registerForm = document.getElementById("registerForm");
+const resetForm = document.getElementById("resetForm");
+const successMsg = document.getElementById("successMsg");
+const errorMsg = document.getElementById("errorMsg");
+const loginEmail = document.getElementById("loginEmail");
+const loginPass = document.getElementById("loginPass");
+const regUser = document.getElementById("regUser");
+const regEmail = document.getElementById("regEmail");
+const regPhone = document.getElementById("regPhone");
+const regPass = document.getElementById("regPass");
+const regPass2 = document.getElementById("regPass2");
+const resetEmail = document.getElementById("resetEmail");
+
+const loginEmailError = document.getElementById("loginEmailError");
+const loginPassError = document.getElementById("loginPassError");
+const regUserError = document.getElementById("regUserError");
+const regEmailError = document.getElementById("regEmailError");
+const regPhoneError = document.getElementById("regPhoneError");
+const regPassError = document.getElementById("regPassError");
+const regPass2Error = document.getElementById("regPass2Error");
+const resetEmailError = document.getElementById("resetEmailError");
+
+const forgotPasswordLink = document.getElementById("forgotPasswordLink");
+const backToLoginLink = document.getElementById("backToLoginLink");
+
+// التحقق من وجود العناصر قبل إضافة الأحداث
+if (loginBtn && registerBtn && loginForm && registerForm && resetForm) {
+  console.log('جميع العناصر تم العثور عليها بنجاح');
+  loginBtn.onclick = () => { console.log('تم الضغط على زر تسجيل الدخول'); switchForm("login"); };
+  registerBtn.onclick = () => { console.log('تم الضغط على زر إنشاء حساب'); switchForm("register"); };
+  
+  // إضافة أحداث الروابط بشكل منفصل
+  if (forgotPasswordLink) {
+    forgotPasswordLink.onclick = (e) => { 
+      e.preventDefault(); 
+      console.log('تم الضغط على رابط نسيت كلمة المرور'); 
+      switchForm("reset"); 
+    };
+  }
+  
+  if (backToLoginLink) {
+    backToLoginLink.onclick = (e) => { 
+      e.preventDefault(); 
+      console.log('تم الضغط على رابط العودة لتسجيل الدخول'); 
+      switchForm("login"); 
+    };
+  }
+} else {
+  console.error('بعض العناصر غير موجودة في الصفحة');
+}
+
+function switchForm(type){
+  document.querySelectorAll("form").forEach(f=>f.classList.remove("active"));
+  document.querySelectorAll(".switch button").forEach(b=>b.classList.remove("active"));
+  clearAll();
+  if(type==="login"){loginForm.classList.add("active"); loginBtn.classList.add("active");}
+  else if(type==="register"){registerForm.classList.add("active"); registerBtn.classList.add("active");}
+  else if(type==="reset"){resetForm.classList.add("active");}
+}
+
+function clearAll(){
+  document.querySelectorAll(".input-error").forEach(e=>e.style.display="none");
+  successMsg.style.display="none";
+  errorMsg.style.display="none";
+}
+
+const validUser = u => /^[\p{L}\s]{3,}$/u.test(u); // السماح بالحروف من أي لغة والمسافات فقط
+const validEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); // التحقق من صحة البريد الإلكتروني
+const validPass = p => p.length >= 8; // 8 أحرف على الأقل فقط
+const validPhone = p => !p || /^01[0-9]{9}$/.test(p); // رقم مصري صحيح أو فارغ
+
+// إنشاء حساب
+registerForm.addEventListener('submit', function(e) {
+  console.log('تم إرسال نموذج إنشاء الحساب');
+  e.preventDefault(); clearAll();
+  if(!validUser(regUser.value)){
+    console.log('خطأ في اسم المستخدم');
+    regUserError.innerText = "الاسم يجب أن يكون مكونا من 3 أحرف على الأقل من أي لغة ويسمح بالمسافات";
+    regUserError.style.display="block";
+    return;
+  }
+  if(!validEmail(regEmail.value)){
+    console.log('خطأ في البريد الإلكتروني');
+    regEmailError.innerText = "أدخل بريد إلكتروني صحيح (example@domain.com)";
+    regEmailError.style.display="block";
+    return;
+  }
+  if(!validPass(regPass.value)){
+    console.log('خطأ في كلمة المرور');
+    regPassError.innerText = "كلمة المرور يجب أن تكون مكونة من 8 أحرف على الأقل";
+    regPassError.style.display="block";
+    return;
+  }
+  if(regPass.value !== regPass2.value){
+    console.log('خطأ في تطابق كلمة المرور');
+    regPass2Error.innerText = "كلمتا المرور غير متطابقتين";
+    regPass2Error.style.display="block";
+    return;
+  }
+  
+  console.log('جميع البيانات صحيحة، بدء تسجيل المستخدم');
+  
+  // بيانات المستخدم
+  const userData = {
+    name: regUser.value,
+    email: regEmail.value,
+    phone: regPhone.value || '',
+    password: regPass.value,
+    createdAt: new Date().toISOString()
+  };
+  
+  // حفظ في localStorage
+  localStorage.setItem("user", JSON.stringify(userData));
+  
+  const users = JSON.parse(localStorage.getItem('users') || '{}');
+  users[regEmail.value] = userData;
+  localStorage.setItem('users', JSON.stringify(users));
+  
+  console.log('تم حفظ بيانات المستخدم في localStorage');
+  successMsg.innerText = "✔ تم إنشاء الحساب بنجاح!";
+  successMsg.style.display = "block";
+  setTimeout(() => { 
+    window.location.href = "choose-services.html"; 
+  }, 1200);
+});
+
+// تسجيل الدخول
+loginForm.addEventListener('submit', function(e) {
+  console.log('تم إرسال نموذج تسجيل الدخول');
+  e.preventDefault(); clearAll();
+  if(!validEmail(loginEmail.value)){
+    console.log('خطأ في البريد الإلكتروني لتسجيل الدخول');
+    loginEmailError.innerText = "أدخل بريد إلكتروني صحيح";
+    loginEmailError.style.display="block";
+    return;
+  }
+  if(!validPass(loginPass.value)){
+    console.log('خطأ في كلمة المرور لتسجيل الدخول');
+    loginPassError.innerText = "كلمة المرور يجب أن تكون مكونة من 8 أحرف على الأقل";
+    loginPassError.style.display="block";
+    return;
+  }
+  
+  console.log('جاري التحقق من بيانات تسجيل الدخول');
+  
+  // التحقق من localStorage
+  const users = JSON.parse(localStorage.getItem('users') || '{}');
+  const existingUser = Object.values(users).find(u => 
+    u.email === loginEmail.value
+  );
+  
+  if (existingUser && loginPass.value === existingUser.password) {
+    console.log('تم العثور على المستخدم في localStorage وكلمة المرور صحيحة');
+    
+    localStorage.setItem("user", JSON.stringify(existingUser));
+    successMsg.innerText = "✔ تم تسجيل الدخول بنجاح!";
+    successMsg.style.display = "block";
+    setTimeout(() => { 
+      window.location.href = "choose-services.html"; 
+    }, 1200);
+  } else {
+    console.log('فشل تسجيل الدخول: بيانات غير صحيحة في localStorage');
+    loginPassError.innerText = "البريد الإلكتروني أو كلمة المرور غير صحيحة";
+    loginPassError.style.display="block";
+  }
+});
+
+// إعادة تعيين كلمة المرور
+resetForm.addEventListener('submit', function(e) {
+  e.preventDefault(); clearAll();
+  
+  if(!validEmail(resetEmail.value)){
+    resetEmailError.innerText = "أدخل بريد إلكتروني صحيح";
+    resetEmailError.style.display="block";
+    return;
+  }
+  
+  // محاكاة إعادة تعيين كلمة المرور
+  successMsg.innerText = "✔ تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني";
+  successMsg.style.display = "block";
+  
+  // العودة لتسجيل الدخول بعد 3 ثواني
+  setTimeout(() => {
+    switchForm("login");
+    clearAll();
+  }, 3000);
+});
+}); // إغلاق DOMContentLoaded
+</script>
+<script src="chat-widget.js"></script>
+
+</body>
+</html>
+
+

@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Service Galaxy | أدوات تحليل وتقييم المحتوى</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="responsive-universal.css">
+<link rel="stylesheet" href="mobile-optimized.css">
+<script src="فاير بيز"></script>
+
+<style>
+* { box-sizing: border-box; margin:0; padding:0; }
+
+body {
+    font-family: 'Cairo', sans-serif;
+    direction: rtl;
+    background: linear-gradient(135deg, #0b0b0b 0%, #1a1a1a 100%);
+    color: #fff;
+    min-height: 100vh;
+}
+
+.header {
+    background: rgba(52,152,219,0.1);
+    border-bottom: 1px solid rgba(52,152,219,0.3);
+    padding: 20px 0;
+    text-align: center;
+}
+
+.header h1 {
+    color: #3498db;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.header p {
+    color: #aaa;
+    font-size: 16px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.tools-section {
+    background: rgba(17,17,17,0.8);
+    border: 1px solid rgba(52,152,219,0.3);
+    border-radius: 20px;
+    padding: 40px;
+    margin-bottom: 30px;
+    backdrop-filter: blur(10px);
+}
+
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.tool-card {
+    background: rgba(26,26,26,0.9);
+    border: 1px solid rgba(52,152,219,0.2);
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.tool-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #3498db, #1b6dbf);
+}
+
+.tool-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(52,152,219,0.5);
+    box-shadow: 0 15px 30px rgba(52,152,219,0.2);
+}
+
+.tool-icon {
+    font-size: 48px;
+    color: #3498db;
+    margin-bottom: 20px;
+}
+
+.tool-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 15px;
+}
+
+.tool-description {
+    color: #aaa;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.tool-features {
+    text-align: right;
+    margin-bottom: 20px;
+}
+
+.tool-features ul {
+    list-style: none;
+    padding: 0;
+}
+
+.tool-features li {
+    color: #888;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.tool-features li::before {
+    content: '✓';
+    color: #27ae60;
+    margin-left: 8px;
+}
+
+.lock-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    backdrop-filter: blur(5px);
+}
+
+.lock-icon {
+    font-size: 48px;
+    color: #e74c3c;
+    margin-bottom: 15px;
+}
+
+.lock-text {
+    color: #fff;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.subscription-section {
+    background: rgba(52,152,219,0.1);
+    border: 1px solid rgba(52,152,219,0.3);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+}
+
+.subscription-title {
+    font-size: 24px;
+    color: #3498db;
+    margin-bottom: 30px;
+}
+
+.subscription-form {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    text-align: right;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #fff;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid rgba(52,152,219,0.3);
+    border-radius: 10px;
+    background: rgba(26,26,26,0.9);
+    color: #fff;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+.subscription-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.subscription-option {
+    background: rgba(26,26,26,0.9);
+    border: 2px solid rgba(52,152,219,0.3);
+    border-radius: 15px;
+    padding: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.subscription-option:hover {
+    border-color: rgba(52,152,219,0.6);
+    transform: translateY(-3px);
+}
+
+.subscription-option.selected {
+    border-color: #3498db;
+    background: rgba(52,152,219,0.1);
+}
+
+.subscription-option.selected::after {
+    content: '✓';
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    width: 30px;
+    height: 30px;
+    background: #3498db;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: bold;
+}
+
+.plan-name {
+    font-size: 20px;
+    font-weight: bold;
+    color: #3498db;
+    margin-bottom: 10px;
+}
+
+.plan-price {
+    font-size: 28px;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.plan-features {
+    text-align: right;
+    margin-top: 15px;
+}
+
+.plan-features ul {
+    list-style: none;
+    padding: 0;
+}
+
+.plan-features li {
+    color: #aaa;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.plan-features li::before {
+    content: '✓';
+    color: #27ae60;
+    margin-left: 8px;
+}
+
+.price-display {
+    background: rgba(52,152,219,0.1);
+    border: 1px solid rgba(52,152,219,0.3);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 30px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #3498db;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, #3498db, #1b6dbf);
+    color: #fff;
+    border: none;
+    border-radius: 35px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.submit-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(52,152,219,0.4);
+}
+
+.submit-btn:disabled {
+    background: #555;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.back-btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 25px;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+.input-error {
+    color: #ff6b6b;
+    font-size: 12px;
+    margin-top: 5px;
+    display: none;
+}
+
+.back-btn:hover {
+    background: rgba(255,255,255,0.2);
+    transform: translateX(-5px);
+}
+
+@media (max-width: 768px) {
+    .tools-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .subscription-options {
+        grid-template-columns: 1fr;
+    }
+    
+    .container {
+        padding: 0 15px;
+    }
+    
+    .tools-section,
+    .subscription-section {
+        padding: 25px;
+    }
+}
+</style>
+<link rel="stylesheet" href="responsive-universal.css">
+</head>
+
+<body>
+
+<!-- Social Media Icons Background -->
+<div class="social-icons-bg"></div>
+
+<div class="header">
+    <h1>🔍 أدوات تحليل وتقييم المحتوى</h1>
+    <p>أدوات متقدمة لتحليل وتقييم محتواك على منصات التواصل الاجتماعي</p>
+</div>
+
+<div class="container">
+    <a href="choose-services.html" class="back-btn">
+        <i class="fas fa-arrow-right"></i> العودة للخدمات
+    </a>
+
+    <div class="tools-section">
+        <h2 style="text-align: center; color: #3498db; margin-bottom: 30px;">الأدوات المتاحة</h2>
+        
+        <div class="tools-grid">
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="tool-title">تحليل جودة المحتوى</div>
+                <div class="tool-description">
+                    تقييم النصوص والكابشنات لمعرفة جاهزيتها للنشر والتفاعل المتوقع
+                </div>
+                <div class="tool-features">
+                    <ul>
+                        <li>تقييم جودة النصوص</li>
+                        <li>تحليل الكابشنات</li>
+                        <li>جاهزية النشر</li>
+                        <li>التفاعل المتوقع</li>
+                        <li>نصائح التحسين</li>
+                    </ul>
+                </div>
+                <div class="lock-overlay">
+                    <div class="lock-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="lock-text">يتطلب اشتراك</div>
+                </div>
+            </div>
+
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="tool-title">مؤشر خطر الحظر</div>
+                <div class="tool-description">
+                    تعرّف إذا كان محتواك قد يواجه خطر الحظر أو تصنيفه كمحتوى C قبل النشر
+                </div>
+                <div class="tool-features">
+                    <ul>
+                        <li>كشف خطر الحظر</li>
+                        <li>تصنيف المحتوى</li>
+                        <li>تحليل الكلمات</li>
+                        <li>تقييم المخاطر</li>
+                        <li>توصيات السلامة</li>
+                    </ul>
+                </div>
+                <div class="lock-overlay">
+                    <div class="lock-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="lock-text">يتطلب اشتراك</div>
+                </div>
+            </div>
+
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-gavel"></i>
+                </div>
+                <div class="tool-title">قرار النشر</div>
+                <div class="tool-description">
+                    نظام ذكي يقدم نصائح دقيقة حول ما إذا كان المحتوى مناسب للنشر أو يحتاج تعديل
+                </div>
+                <div class="tool-features">
+                    <ul>
+                        <li>قرار النشر الذكي</li>
+                        <li>نصائح دقيقة</li>
+                        <li>تقييم المحتوى</li>
+                        <li>اقتراحات التعديل</li>
+                        <li>تحليل الوقت</li>
+                    </ul>
+                </div>
+                <div class="lock-overlay">
+                    <div class="lock-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="lock-text">يتطلب اشتراك</div>
+                </div>
+            </div>
+
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <div class="tool-title">جاهزية المنشور</div>
+                <div class="tool-description">
+                    قياس شامل لمدى جاهزية المنشورات الخاصة بك مع نصائح لتحسين التفاعل
+                </div>
+                <div class="tool-features">
+                    <ul>
+                        <li>قياس الجاهزية</li>
+                        <li>تحليل شامل</li>
+                        <li>نصائح التفاعل</li>
+                        <li>تقييم العناصر</li>
+                        <li>تحسين الأداء</li>
+                    </ul>
+                </div>
+                <div class="lock-overlay">
+                    <div class="lock-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="lock-text">يتطلب اشتراك</div>
+                </div>
+            </div>
+
+            <div class="tool-card">
+                <div class="logo">
+                    <div class="logo-icon">✨</div>
+                    <span>service galaxy</span>
+                </div>
+                <div class="logo-desc">Digital Excellence Agency</div>
+                <div class="tool-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="tool-title">تحليل الأداء</div>
+                <div class="tool-description">
+                    تحليل شامل لأداء المحتوى والتفاعل مع الجمهور
+                </div>
+                <div class="tool-features">
+                    <ul>
+                        <li>تحليل معدلات التفاعل</li>
+                        <li>تتبع نمو المتابعين</li>
+                        <li>تقييم جودة المحتوى</li>
+                        <li>رسم بياني للأداء</li>
+                    </ul>
+                </div>
+                <div class="lock-overlay">
+                    <div class="lock-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="lock-text">يتطلب اشتراك</div>
+                </div>
+            </div>
+
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-hashtag"></i>
+                </div>
+                <div class="tool-title">تحليل الهاشتاجات</div>
+                <div class="tool-description">
+                    تحليل أداء الهاشتاجات وتحديد الأكثر فعالية
+                </div>
+                <div class="tool-features">
+                    <ul>
+                        <li>تتبع أداء الهاشتاجات</li>
+                        <li>اقتراح هاشتاجات جديدة</li>
+                        <li>تحليل المنافسين</li>
+                        <li>توقيتات النشر المثلى</li>
+                    </ul>
+                </div>
+                <div class="lock-overlay">
+                    <div class="lock-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="lock-text">يتطلب اشتراك</div>
+                </div>
+            </div>
+
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="tool-title">تحليل الجمهور</div>
+                <div class="tool-description">
+                    فهم دقيق لخصائص الجمهور وسلوكهم
+                </div>
+                <div class="tool-features">
+                    <ul>
+                        <li>تحليل ديموغرافي</li>
+                        <li>أوقات النشاط</li>
+                        <li>اهتمامات الجمهور</li>
+                        <li>خرائط التوزيع الجغرافي</li>
+                    </ul>
+                </div>
+                <div class="lock-overlay">
+                    <div class="lock-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="lock-text">يتطلب اشتراك</div>
+                </div>
+            </div>
+
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-video"></i>
+                </div>
+                <div class="tool-title">تحليل الفيديو</div>
+                <div class="tool-description">
+                    تحليل أداء الفيديوهات ومشاهداتها
+                </div>
+                <div class="tool-features">
+                    <ul>
+                        <li>تحليل نسبة المشاهدة</li>
+                        <li>توقيتات التوقف</li>
+                        <li>معدل التفاعل</li>
+                        <li>مقارنة الأداء</li>
+                    </ul>
+                </div>
+                <div class="lock-overlay">
+                    <div class="lock-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="lock-text">يتطلب اشتراك</div>
+                </div>
+            </div>
+
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-comments"></i>
+                </div>
+                <div class="tool-title">تحليل التعليقات</div>
+                <div class="tool-description">
+                    تحليل مشاعر التعليقات واستخلاص الرؤى
+                </div>
+                <div class="tool-features">
+                    <ul>
+                        <li>تحليل المشاعر</li>
+                        <li>استخراج الكلمات المفتاحية</li>
+                        <li>تحديد التعليقات السلبية</li>
+                        <li>توليد ردود تلقائية</li>
+                    </ul>
+                </div>
+                <div class="lock-overlay">
+                    <div class="lock-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="lock-text">يتطلب اشتراك</div>
+                </div>
+            </div>
+
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="tool-title">التقويم المحتوى</div>
+                <div class="tool-description">
+                    تخطيط وجدولة المحتوى بشكل احترافي
+                </div>
+                <div class="tool-features">
+                    <ul>
+                        <li>تخطيط شهري</li>
+                        <li>اقتراح مواضيع</li>
+                        <li>تحليل الأداء المتوقع</li>
+                        <li>تنبيهات النشر</li>
+                    </ul>
+                </div>
+                <div class="lock-overlay">
+                    <div class="lock-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="lock-text">يتطلب اشتراك</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="subscription-section">
+        <h2 class="subscription-title">🎯 اختر اشتراكك لفتح جميع الأدوات</h2>
+        
+        <form class="subscription-form" id="subscriptionForm">
+            <div class="form-group">
+                <label for="fullName">الاسم الكامل</label>
+                <input type="text" id="fullName" placeholder="أدخل اسمك الكامل" required>
+                <div class="input-error" id="fullNameError"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">البريد الإلكتروني</label>
+                <input type="email" id="email" placeholder="example@email.com" required>
+                <div class="input-error" id="emailError"></div>
+            </div>
+
+            <div class="subscription-options">
+                <div class="subscription-option" data-plan="monthly" data-price="100">
+                    <div class="plan-name">📅 اشتراك شهري</div>
+                    <div class="plan-price">100 جنيه</div>
+                </div>
+
+                <div class="subscription-option" data-plan="yearly" data-price="1000">
+                    <div class="plan-name">📅 اشتراك سنوي</div>
+                    <div class="plan-price">1000 جنيه</div>
+                </div>
+            </div>
+
+            <div class="price-display" id="priceDisplay">
+                اختر نوع الاشتراك لعرض السعر
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn" disabled>
+                الانتقال للدفع
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+// بيانات الأسعار
+const subscriptionPrices = {
+    monthly: 100,
+    yearly: 1000
+};
+
+// عناصر DOM
+const subscriptionOptions = document.querySelectorAll('.subscription-option');
+const priceDisplay = document.getElementById('priceDisplay');
+const submitBtn = document.getElementById('submitBtn');
+const subscriptionForm = document.getElementById('subscriptionForm');
+
+// اختيار الاشتراك
+let selectedPlan = null;
+let selectedPrice = 0;
+
+subscriptionOptions.forEach(option => {
+    option.addEventListener('click', function() {
+        // إزالة التحديد من جميع الخيارات
+        subscriptionOptions.forEach(opt => opt.classList.remove('selected'));
+        
+        // إضافة التحديد للخيار المحدد
+        this.classList.add('selected');
+        
+        // تحديث البيانات
+        selectedPlan = this.dataset.plan;
+        selectedPrice = parseInt(this.dataset.price);
+        
+        // تحديث عرض السعر
+        priceDisplay.innerHTML = `
+            <i class="fas fa-tag"></i> السعر المطلوب: <strong>${selectedPrice} جنيه</strong>
+            <br><small>(${selectedPlan === 'monthly' ? 'اشتراك شهري' : 'اشتراك سنوي'})</small>
+        `;
+        
+        // تفعيل زر الدفع
+        submitBtn.disabled = false;
+    });
+});
+
+// معالج إرسال النموذج
+subscriptionForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // إخفاء رسائل الخطأ السابقة
+    document.querySelectorAll('.input-error').forEach(error => {
+        error.style.display = 'none';
+    });
+    
+    if (!selectedPlan) {
+        alert('الرجاء اختيار نوع الاشتراك');
+        return;
+    }
+    
+    // التحقق من الاسم
+    const fullName = document.getElementById('fullName').value;
+    const validUser = u => /^[\p{L}\s]{3,}$/u.test(u); // السماح بالحروف من أي لغة والمسافات فقط
+    
+    if (!validUser(fullName)) {
+        document.getElementById('fullNameError').innerText = 'الاسم يجب أن يكون مكونا من 3 أحرف على الأقل من أي لغة ويسمح بالمسافات';
+        document.getElementById('fullNameError').style.display = 'block';
+        return;
+    }
+    
+    // التحقق من البريد الإلكتروني
+    const email = document.getElementById('email').value;
+    const validEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); // التحقق من صحة البريد الإلكتروني
+    
+    if (!validEmail(email)) {
+        document.getElementById('emailError').innerText = 'أدخل بريد إلكتروني صحيح (example@domain.com)';
+        document.getElementById('emailError').style.display = 'block';
+        return;
+    }
+    
+    // جمع البيانات
+    const formData = {
+        fullName: fullName,
+        email: email,
+        plan: selectedPlan,
+        price: selectedPrice,
+        service: 'أدوات تحليل وتقييم المحتوى'
+    };
+    
+    // حفظ البيانات في localStorage
+    localStorage.setItem('contentAnalysisData', JSON.stringify(formData));
+    
+    // التحويل لصفحة الدفع
+    const paymentUrl = `payment.html?service=content-analysis&username=${encodeURIComponent(formData.fullName)}&email=${encodeURIComponent(formData.email)}&plan=${encodeURIComponent(formData.plan)}&price=${encodeURIComponent(formData.price)}`;
+    window.location.href = paymentUrl;
+});
+
+// التحقق من حالة الاشتراك عند تحميل الصفحة
+document.addEventListener('DOMContentLoaded', function() {
+    // تعطيل التحقق من الاشتراك مؤقتاً لإظهار الحقول دائماً
+    // const subscriptionData = localStorage.getItem('contentAnalysisSubscription');
+    
+    // إزالة التحقق المؤقت لإظهار الحقول دائماً
+    return;
+    
+    if (subscriptionData) {
+        const data = JSON.parse(subscriptionData);
+        const currentTime = new Date().getTime();
+        const subscriptionTime = new Date(data.timestamp).getTime();
+        const daysPassed = (currentTime - subscriptionTime) / (1000 * 60 * 60 * 24);
+        
+        // التحقق من صلاحية الاشتراك
+        if ((data.plan === 'monthly' && daysPassed <= 30) || 
+            (data.plan === 'yearly' && daysPassed <= 365)) {
+            
+            // إزالة أقفال الأدوات
+            document.querySelectorAll('.lock-overlay').forEach(lock => {
+                lock.style.display = 'none';
+            });
+            
+            // إظهار رسالة الاشتراك النشط
+            const subscriptionSection = document.querySelector('.subscription-section');
+            subscriptionSection.innerHTML = `
+                <div style="text-align: center; padding: 40px;">
+                    <i class="fas fa-check-circle" style="font-size: 64px; color: #27ae60; margin-bottom: 20px;"></i>
+                    <h3 style="color: #27ae60; margin-bottom: 15px;">اشتراك نشط</h3>
+                    <p style="color: #aaa; margin-bottom: 10px;">لديك اشتراك ${data.plan === 'monthly' ? 'شهري' : 'سنوي'} نشط</p>
+                    <p style="color: #888; font-size: 14px;">يمكنك استخدام جميع الأدوات التحليلية</p>
+                    <button onclick="redirectToTools()" style="margin-top: 20px; padding: 12px 25px; background: #27ae60; color: white; border: none; border-radius: 25px; cursor: pointer;">
+                        الذهاب للأدوات
+                    </button>
+                </div>
+            `;
+        }
+    }
+});
+
+// دالة التحويل للأدوات
+function redirectToTools() {
+    window.location.href = 'analytics-tools.html';
+}
+</script>
+<script src="chat-widget.js"></script>
+
+</body>
+</html>
+
+

@@ -1,0 +1,3580 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>service galaxy | خدمات السوشيال ميديا</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="responsive-universal.css">
+<link rel="stylesheet" href="mobile-optimized.css">
+<script src="فاير بيز"></script>
+<style>
+* { box-sizing: border-box; margin:0; padding:0; }
+
+body {
+    font-family: 'Cairo', sans-serif;
+    direction: rtl;
+    background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 50%, #16213e 100%);
+    color: #fff;
+    min-height: 100vh;
+    position: relative;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 30px auto;
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid rgba(52,152,219,0.2);
+    border-radius: 25px;
+    padding: 40px 35px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 60px rgba(52,152,219,0.15);
+    backdrop-filter: blur(15px);
+    position: relative;
+    overflow: hidden;
+}
+
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #3498db, #1b6dbf, #3498db);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* ===== Snow Background Effect ===== */
+#snow-bg{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:0;
+  overflow:hidden;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.sidebar-logo-icon {
+    font-size: 48px;
+    margin-right: 10px;
+}
+
+h1 {
+    color: #3498db;
+    font-size: 36px;
+    margin-bottom: 15px;
+    text-shadow: 0 2px 4px rgba(52,152,219,0.3);
+}
+
+.subtitle {
+    color: #aaa;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.user-info {
+    background: linear-gradient(135deg, rgba(52,152,219,0.1), rgba(27,109,191,0.2));
+    border: 2px solid rgba(52,152,219,0.3);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 30px;
+    text-align: center;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.dashboard-link {
+    display: flex;
+    align-items: center;
+}
+
+.dashboard-btn {
+    background: linear-gradient(135deg, #3498db, #1b6dbf);
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dashboard-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(52,152,219,0.4);
+    background: linear-gradient(135deg, #2980b9, #1b6dbf);
+}
+
+.user-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3498db, #1b6dbf);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: white;
+}
+
+.user-details {
+    flex: 1;
+    margin-right: 20px;
+}
+
+.user-name {
+    font-size: 18px;
+    font-weight: bold;
+    color: #3498db;
+}
+
+.user-email {
+    font-size: 14px;
+    color: #aaa;
+}
+
+.logout-btn {
+    background: rgba(231, 76, 60, 0.1);
+    border: 1px solid rgba(231, 76, 60, 0.3);
+    color: #e74c3c;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+    background: rgba(231, 76, 60, 0.2);
+    transform: translateY(-2px);
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, rgba(52,152,219,0.1), rgba(27,109,191,0.2));
+    border: 2px solid rgba(52,152,219,0.3);
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(52,152,219,0.3);
+}
+
+.stat-icon {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.stat-number {
+    font-size: 28px;
+    font-weight: bold;
+    color: #3498db;
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    color: #aaa;
+    font-size: 14px;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.service-card {
+    background: linear-gradient(135deg, rgba(52,152,219,0.1), rgba(27,109,191,0.2));
+    border: 2px solid rgba(52,152,219,0.3);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #3498db, #1b6dbf, #3498db);
+    animation: shimmer 2s infinite;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(52,152,219,0.4);
+}
+
+.service-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.service-title {
+    font-size: 22px;
+    font-weight: bold;
+    color: #3498db;
+    margin-bottom: 15px;
+}
+
+.service-description {
+    color: #aaa;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.packages {
+    margin-top: 20px;
+}
+
+.package {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(52,152,219,0.2);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.package:hover {
+    background: rgba(52,152,219,0.1);
+    border-color: rgba(52,152,219,0.4);
+}
+
+.package-name {
+    font-weight: bold;
+    color: #fff;
+}
+
+.package-price {
+    color: #2ecc71;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.order-btn {
+    background: linear-gradient(135deg, #3498db, #1b6dbf);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    margin-top: 15px;
+    width: 100%;
+}
+
+.order-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(52,152,219,0.4);
+    background: linear-gradient(135deg, #2980b9, #1b6dbf);
+}
+
+.premium-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: linear-gradient(135deg, #f39c12, #e67e22);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.featured-section {
+    background: linear-gradient(135deg, rgba(46,204,113,0.1), rgba(39,174,96,0.2));
+    border: 2px solid rgba(46,204,113,0.3);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.featured-title {
+    color: #2ecc71;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.featured-services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.featured-service {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(46,204,113,0.3);
+    border-radius: 15px;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+.featured-service:hover {
+    transform: translateY(-3px);
+    background: rgba(46,204,113,0.1);
+}
+
+.search-section {
+    margin-bottom: 40px;
+}
+
+.search-container {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.search-input {
+    flex: 1;
+    padding: 15px 20px;
+    border: 2px solid rgba(52,152,219,0.3);
+    border-radius: 15px;
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #3498db;
+    background: rgba(52,152,219,0.1);
+}
+
+.search-btn {
+    padding: 15px 25px;
+    background: linear-gradient(135deg, #3498db, #1b6dbf);
+    border: none;
+    border-radius: 15px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.search-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(52,152,219,0.4);
+}
+
+.search-results {
+    min-height: 100px;
+    background: rgba(0,0,0,0.2);
+    border: 1px solid rgba(52,152,219,0.2);
+    border-radius: 10px;
+    padding: 15px;
+    display: none;
+}
+
+.search-results.active {
+    display: block;
+}
+
+.order-form-section {
+    margin-bottom: 40px;
+}
+
+.form-container {
+    background: linear-gradient(135deg, rgba(52,152,219,0.1), rgba(27,109,191,0.2));
+    border: 2px solid rgba(52,152,219,0.3);
+    border-radius: 20px;
+    padding: 30px;
+}
+
+.form-container h3 {
+    color: #3498db;
+    font-size: 24px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #3498db;
+    font-weight: bold;
+}
+
+.form-select, .form-input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid rgba(52,152,219,0.3);
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.form-select:focus, .form-input:focus {
+    outline: none;
+    border-color: #3498db;
+    background: rgba(52,152,219,0.1);
+}
+
+.form-select option {
+    background: #1a1a2e;
+    color: white;
+}
+
+.price-display {
+    background: rgba(46,204,113,0.1);
+    border: 2px solid rgba(46,204,113,0.3);
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    min-height: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#priceDisplay {
+    font-size: 24px;
+    font-weight: bold;
+    color: #2ecc71;
+}
+
+.price-info {
+    font-size: 12px;
+    color: #aaa;
+    margin-top: 5px;
+}
+
+.order-now-btn {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, #2ecc71, #27ae60);
+    border: none;
+    border-radius: 15px;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 20px;
+}
+
+.order-now-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(46,204,113,0.4);
+    background: linear-gradient(135deg, #27ae60, #229954);
+}
+
+.order-now-btn:disabled {
+    background: #7f8c8d;
+    cursor: not-allowed;
+    transform: none;
+}
+
+@media (max-width: 768px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .search-container {
+        flex-direction: column;
+    }
+    
+    .search-btn {
+        width: 100%;
+    }
+    
+    .user-info {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+    
+    .dashboard-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- Snow Background -->
+<div id="snow-bg"></div>
+
+<div class="container">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">✨</div>
+      <span>service galaxy</span>
+    </div>
+    <div class="subtitle">خدمات السوشيال ميديا الاحترافية</div>
+
+    <!-- معلومات المستخدم -->
+    <div class="user-info" id="userInfo">
+        <div class="user-avatar" id="userAvatar">👤</div>
+        <div class="user-details">
+            <div class="user-name" id="userName">جاري التحميل...</div>
+            <div class="user-email" id="userEmail">loading@example.com</div>
+        </div>
+        <div class="dashboard-link">
+            <a href="dashboard.html" class="dashboard-btn">
+                📊 لوحة التحكم
+            </a>
+        </div>
+    </div>
+
+    <!-- الداش بورد -->
+    <div class="dashboard">
+        <div class="stat-card">
+            <div class="stat-icon">📊</div>
+            <div class="stat-number" id="totalOrders">0</div>
+            <div class="stat-label">إجمالي الطلبات</div>
+        </div>
+    </div>
+
+    <!-- شريط البحث المتقدم -->
+    <div class="search-section">
+        <h3 style="color: #3498db; margin-bottom: 15px; text-align: center;">🔍 البحث السريع عن الخدمات</h3>
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="ابحث عن خدمة أو منصة... (مثال: متابعين انستجرام، لايكات تويتر، مشاهدات سناب)" class="search-input">
+            <button class="search-btn" onclick="searchServices()">🔍 بحث</button>
+        </div>
+        <div class="search-results" id="searchResults"></div>
+    </div>
+
+    <!-- نموذج الطلب -->
+    <div class="order-form-section">
+        <div class="form-container">
+            <h3>� طلب خدمة سريع</h3>
+            
+            <div class="form-group">
+                <label for="platform">🌐 اختر المنصة</label>
+                <select id="platform" onchange="updateServices(); updatePlaceholder();" class="form-select">
+                    <option value="">اختر المنصة...</option>
+                    <option value="instagram">انستجرام</option>
+                    <option value="facebook">فيسبوك</option>
+                    <option value="twitter">تويتر</option>
+                    <option value="youtube">يوتيوب</option>
+                    <option value="tiktok">تيك توك</option>
+                    <option value="telegram">تليجرام</option>
+                    <option value="snapchat">سناب شات</option>
+                    <option value="linkedin">لينكدان</option>
+                    <option value="whatsapp">واتساب</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="service">🎯 اختر الخدمة</label>
+                <select id="service" onchange="updatePrice()" class="form-select">
+                    <option value="">اختر الخدمة...</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="link">🔗 رابط الصفحة/البروفايل/المنشور</label>
+                <input type="url" id="link" placeholder="https://instagram.com/..." class="form-input" oninput="validateLink()">
+                <div id="linkError" style="color: #e74c3c; font-size: 12px; margin-top: 5px; display: none;"></div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="quantity">📊 الكمية</label>
+                    <input type="number" id="quantity" min="1" oninput="updatePrice()" onchange="updatePrice()" class="form-input" placeholder="1000">
+                </div>
+                
+                <div class="form-group">
+                    <label for="price">💰 السعر الإجمالي</label>
+                    <div class="price-display">
+                        <span id="priceDisplay">0 جنيه</span>
+                        <div class="price-info" id="priceInfo"></div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="order-now-btn" onclick="quickOrder()">اطلب الآن ⚡</button>
+        </div>
+    </div>
+
+    </div>
+
+<script src="chat-widget.js"></script>
+<script>
+// قاعدة بيانات الخدمات
+const servicesDatabase = {
+    instagram: {
+        name: 'انستجرام',
+        icon: '📷',
+        services: {
+            'followers-arab-24hours-guaranteed': {
+                name: 'متابعين انستجرام عرب - حقيقين | خلال 24 ساعة | ضمان 30 يوم | 220 جنية لكل 1000',
+                description: 'متابعين انستجرام عرب حقيقين خلال 24 ساعة ضمان 30 يوم',
+                pricePerThousand: 220,
+                minQuantity: 100,
+                maxQuantity: 100000,
+                features: ['متابعين انستجرام عرب', 'حقيقين', 'خلال 24 ساعة', 'ضمان 30 يوم', '220 جنية لكل 1000']
+            },
+            'followers-arab-48hours-guaranteed': {
+                name: 'متابعين انستجرام عرب - حقيقين | خلال 48 ساعة | ضمان 60 يوم | 260 جنية لكل 1000',
+                description: 'متابعين انستجرام عرب حقيقين خلال 48 ساعة ضمان 60 يوم',
+                pricePerThousand: 260,
+                minQuantity: 100,
+                maxQuantity: 100000,
+                features: ['متابعين انستجرام عرب', 'حقيقين', 'خلال 48 ساعة', 'ضمان 60 يوم', '260 جنية لكل 1000']
+            },
+            'followers-arab-48hours-lifetime': {
+                name: 'متابعين انستجرام عرب - حقيقين | خلال 48 ساعة | ضمان مدى الحياة | 300 جنية لكل 1000',
+                description: 'متابعين انستجرام عرب حقيقين خلال 48 ساعة ضمان مدى الحياة',
+                pricePerThousand: 300,
+                minQuantity: 100,
+                maxQuantity: 100000,
+                features: ['متابعين انستجرام عرب', 'حقيقين', 'خلال 48 ساعة', 'ضمان مدى الحياة', '300 جنية لكل 1000']
+            },
+            'followers-arab-bot-instant': {
+                name: 'متابعين انستجرام عرب - بوت | فوري | بدون ضمان | 50 جنية لكل 1000',
+                description: 'متابعين انستجرام عرب بوت فوري بدون ضمان',
+                pricePerThousand: 50,
+                minQuantity: 100,
+                maxQuantity: 100000,
+                features: ['متابعين انستجرام عرب', 'بوت', 'فوري', 'بدون ضمان', '50 جنية لكل 1000']
+            },
+            'followers-foreign-24hours-guaranteed': {
+                name: 'متابعين انستجرام اجانب - حقيقين | خلال 24 ساعة | ضمان 30 يوم | 150 جنية لكل 1000',
+                description: 'متابعين انستجرام اجانب حقيقين خلال 24 ساعة ضمان 30 يوم',
+                pricePerThousand: 150,
+                minQuantity: 100,
+                maxQuantity: 100000,
+                features: ['متابعين انستجرام اجانب', 'حقيقين', 'خلال 24 ساعة', 'ضمان 30 يوم', '150 جنية لكل 1000']
+            },
+            'followers-foreign-48hours-guaranteed': {
+                name: 'متابعين انستجرام اجانب - حقيقين | خلال 48 ساعة | ضمان سنة | 190 جنية لكل 1000',
+                description: 'متابعين انستجرام اجانب حقيقين خلال 48 ساعة ضمان سنة',
+                pricePerThousand: 190,
+                minQuantity: 100,
+                maxQuantity: 100000,
+                features: ['متابعين انستجرام اجانب', 'حقيقين', 'خلال 48 ساعة', 'ضمان سنة', '190 جنية لكل 1000']
+            },
+            'followers-foreign-mixed-instant': {
+                name: 'متابعين انستجرام اجانب مختلط | فوري | ضمان 30 يوم | 170 جنية لكل 1000',
+                description: 'متابعين انستجرام اجانب مختلط فوري ضمان 30 يوم',
+                pricePerThousand: 170,
+                minQuantity: 100,
+                maxQuantity: 100000,
+                features: ['متابعين انستجرام اجانب', 'مختلط', 'فوري', 'ضمان 30 يوم', '170 جنية لكل 1000']
+            },
+            'followers-foreign-bot-instant': {
+                name: 'متابعين انستجرام اجانب - بوت | فوري | بدون ضمان | 35 جنية لكل 1000',
+                description: 'متابعين انستجرام اجانب بوت فوري بدون ضمان',
+                pricePerThousand: 35,
+                minQuantity: 100,
+                maxQuantity: 100000,
+                features: ['متابعين انستجرام اجانب', 'بوت', 'فوري', 'بدون ضمان', '35 جنية لكل 1000']
+            },
+            'comments-arab-24hours-guaranteed': {
+                name: 'تعليقات انستجرام عرب - حقيقين | خلال 24 ساعة | ضمان 30 يوم | 160 جنية لكل 1000',
+                description: 'تعليقات انستجرام عرب حقيقين خلال 24 ساعة ضمان 30 يوم',
+                pricePerThousand: 160,
+                minQuantity: 10,
+                maxQuantity: 1000,
+                features: ['تعليقات انستجرام عرب', 'حقيقين', 'خلال 24 ساعة', 'ضمان 30 يوم', '160 جنية لكل 1000']
+            },
+            'comments-arab-24hours-lifetime': {
+                name: 'تعليقات انستجرام عرب - حقيقين | خلال 24 ساعة | ضمان سنة | 200 جنية لكل 1000',
+                description: 'تعليقات انستجرام عرب حقيقين خلال 24 ساعة ضمان سنة',
+                pricePerThousand: 200,
+                minQuantity: 10,
+                maxQuantity: 1000,
+                features: ['تعليقات انستجرام عرب', 'حقيقين', 'خلال 24 ساعة', 'ضمان سنة', '200 جنية لكل 1000']
+            },
+            'comments-arab-48hours-lifetime': {
+                name: 'تعليقات انستجرام عرب - حقيقين | خلال 48 ساعة | ضمان مدى الحياة | 240 جنية لكل 1000',
+                description: 'تعليقات انستجرام عرب حقيقين خلال 48 ساعة ضمان مدى الحياة',
+                pricePerThousand: 240,
+                minQuantity: 10,
+                maxQuantity: 1000,
+                features: ['تعليقات انستجرام عرب', 'حقيقين', 'خلال 48 ساعة', 'ضمان مدى الحياة', '240 جنية لكل 1000']
+            },
+            'comments-arab-custom-lifetime': {
+                name: 'تعليقات انستجرام عرب - حقيقين | مخصصة | خلال 24 ساعة | ضمان مدى الحياة | 270 جنية لكل 1000',
+                description: 'تعليقات انستجرام عرب حقيقين مخصصة خلال 24 ساعة ضمان مدى الحياة',
+                pricePerThousand: 270,
+                minQuantity: 10,
+                maxQuantity: 1000,
+                features: ['تعليقات انستجرام عرب', 'حقيقين', 'مخصصة', 'خلال 24 ساعة', 'ضمان مدى الحياة', '270 جنية لكل 1000']
+            },
+            'comments-arab-bot-instant': {
+                name: 'تعليقات انستجرام عرب - بوت | فوري | بدون ضمان | 40 جنية لكل 1000',
+                description: 'تعليقات انستجرام عرب بوت فوري بدون ضمان',
+                pricePerThousand: 40,
+                minQuantity: 10,
+                maxQuantity: 1000,
+                features: ['تعليقات انستجرام عرب', 'بوت', 'فوري', 'بدون ضمان', '40 جنية لكل 1000']
+            },
+            'comments-foreign-24hours-guaranteed': {
+                name: 'تعليقات انستجرام اجانب - حقيقين | خلال 24 ساعة | ضمان 30 يوم | 140 جنية لكل 1000',
+                description: 'تعليقات انستجرام اجانب حقيقين خلال 24 ساعة ضمان 30 يوم',
+                pricePerThousand: 140,
+                minQuantity: 10,
+                maxQuantity: 1000,
+                features: ['تعليقات انستجرام اجانب', 'حقيقين', 'خلال 24 ساعة', 'ضمان 30 يوم', '140 جنية لكل 1000']
+            },
+            'comments-foreign-24hours-lifetime': {
+                name: 'تعليقات انستجرام اجانب - حقيقين | خلال 24 ساعة | ضمان سنة | 160 جنية لكل 1000',
+                description: 'تعليقات انستجرام اجانب حقيقين خلال 24 ساعة ضمان سنة',
+                pricePerThousand: 160,
+                minQuantity: 10,
+                maxQuantity: 1000,
+                features: ['تعليقات انستجرام اجانب', 'حقيقين', 'خلال 24 ساعة', 'ضمان سنة', '160 جنية لكل 1000']
+            },
+            'comments-foreign-custom-lifetime': {
+                name: 'تعليقات انستجرام اجانب | مخصصة | خلال 24 ساعة | ضمان سنة | 190 جنية لكل 1000',
+                description: 'تعليقات انستجرام اجانب مخصصة خلال 24 ساعة ضمان سنة',
+                pricePerThousand: 190,
+                minQuantity: 10,
+                maxQuantity: 1000,
+                features: ['تعليقات انستجرام اجانب', 'مخصصة', 'خلال 24 ساعة', 'ضمان سنة', '190 جنية لكل 1000']
+            },
+            'comments-foreign-bot-instant': {
+                name: 'تعليقات انستجرام اجانب - بوت | فوري | بدون ضمان | 30 جنية لكل 1000',
+                description: 'تعليقات انستجرام اجانب بوت فوري بدون ضمان',
+                pricePerThousand: 30,
+                minQuantity: 10,
+                maxQuantity: 1000,
+                features: ['تعليقات انستجرام اجانب', 'بوت', 'فوري', 'بدون ضمان', '30 جنية لكل 1000']
+            },
+            'arab_video_views_bot': {
+                name: 'مشاهدات إنستجرام – عرب – فيديو | فوري | بدون ضمان | 40 جنيه لكل 1,000',
+                description: 'مشاهدات عرب فيديو بوت لمنشورات انستجرام - فوري - بدون ضمان',
+                pricePerThousand: 40,
+                minQuantity: 1000,
+                maxQuantity: 100000,
+                features: ['مشاهدات عرب', 'فيديو بوت', 'فوري', 'بدون ضمان', '40 جنيه لكل 1,000']
+            },
+            'arab_video_views_real_24': {
+                name: 'مشاهدات إنستجرام – عرب – فيديو | خلال 24 س | ضمان 30 يوم | 80 جنيه لكل 1,000',
+                description: 'مشاهدات عرب فيديو حقيقية لمنشورات انستجرام - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 80,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['مشاهدات عرب', 'فيديو حقيقية', 'خلال 24 ساعة', 'ضمان 30 يوم', '80 جنيه لكل 1,000']
+            },
+            'arab_video_views_real_48': {
+                name: 'مشاهدات إنستجرام – عرب – فيديو | خلال 48 س | ضمان 30 يوم | 100 جنيه لكل 1,000',
+                description: 'مشاهدات عرب فيديو حقيقية لمنشورات انستجرام - خلال 48 ساعة - ضمان 30 يوم',
+                pricePerThousand: 100,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['مشاهدات عرب', 'فيديو حقيقية', 'خلال 48 ساعة', 'ضمان 30 يوم', '100 جنيه لكل 1,000']
+            },
+            'arab_video_views_real_year': {
+                name: 'مشاهدات إنستجرام – عرب – فيديو | خلال 48 س | ضمان سنة | 160 جنيه لكل 1,000',
+                description: 'مشاهدات عرب فيديو حقيقية لمنشورات انستجرام - خلال 48 ساعة - ضمان سنة',
+                pricePerThousand: 160,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['مشاهدات عرب', 'فيديو حقيقية', 'خلال 48 ساعة', 'ضمان سنة', '160 جنيه لكل 1,000']
+            },
+            'arab_video_views_premium': {
+                name: 'مشاهدات إنستجرام – عرب – فيديو Premium | خلال 48 س | ضمان مدى الحياة | 280 جنيه لكل 1,000',
+                description: 'مشاهدات عرب فيديو مميزة لمنشورات انستجرام - خلال 48 ساعة - ضمان مدى الحياة',
+                pricePerThousand: 280,
+                minQuantity: 1000,
+                maxQuantity: 25000,
+                features: ['مشاهدات عرب', 'فيديو Premium', 'خلال 48 ساعة', 'ضمان مدى الحياة', '280 جنيه لكل 1,000']
+            },
+            'foreign_video_views_bot': {
+                name: 'مشاهدات إنستجرام – أجانب – فيديو | فوري | بدون ضمان | 35 جنيه لكل 1,000',
+                description: 'مشاهدات أجانب فيديو بوت لمنشورات انستجرام - فوري - بدون ضمان',
+                pricePerThousand: 35,
+                minQuantity: 1000,
+                maxQuantity: 100000,
+                features: ['مشاهدات أجانب', 'فيديو بوت', 'فوري', 'بدون ضمان', '35 جنيه لكل 1,000']
+            },
+            'foreign_video_views_real_24': {
+                name: 'مشاهدات إنستجرام – أجانب – فيديو | خلال 24 س | ضمان 30 يوم | 65 جنيه لكل 1,000',
+                description: 'مشاهدات أجانب فيديو حقيقية لمنشورات انستجرام - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 65,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['مشاهدات أجانب', 'فيديو حقيقية', 'خلال 24 ساعة', 'ضمان 30 يوم', '65 جنيه لكل 1,000']
+            },
+            'foreign_video_views_real_48': {
+                name: 'مشاهدات إنستجرام – أجانب – فيديو | خلال 48 س | ضمان 30 يوم | 85 جنيه لكل 1,000',
+                description: 'مشاهدات أجانب فيديو حقيقية لمنشورات انستجرام - خلال 48 ساعة - ضمان 30 يوم',
+                pricePerThousand: 85,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['مشاهدات أجانب', 'فيديو حقيقية', 'خلال 48 ساعة', 'ضمان 30 يوم', '85 جنيه لكل 1,000']
+            },
+            'foreign_video_views_real_year': {
+                name: 'مشاهدات إنستجرام – أجانب – فيديو | خلال 48 س | ضمان سنة | 140 جنيه لكل 1,000',
+                description: 'مشاهدات أجانب فيديو حقيقية لمنشورات انستجرام - خلال 48 ساعة - ضمان سنة',
+                pricePerThousand: 140,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['مشاهدات أجانب', 'فيديو حقيقية', 'خلال 48 ساعة', 'ضمان سنة', '140 جنيه لكل 1,000']
+            },
+            'foreign_video_views_premium': {
+                name: 'مشاهدات إنستجرام – أجانب – فيديو Premium | خلال 48‑72 س | ضمان مدى الحياة | 280 جنيه لكل 1,000',
+                description: 'مشاهدات أجانب فيديو مميزة لمنشورات انستجرام - خلال 48-72 ساعة - ضمان مدى الحياة',
+                pricePerThousand: 280,
+                minQuantity: 1000,
+                maxQuantity: 25000,
+                features: ['مشاهدات أجانب', 'فيديو Premium', 'خلال 48-72 ساعة', 'ضمان مدى الحياة', '280 جنيه لكل 1,000']
+            },
+            'arab_likes_bot': {
+                name: 'لايكات إنستجرام – عرب – بوت | فوري | بدون ضمان | 40 جنيه لكل 1,000',
+                description: 'لايكات عرب بوت لمنشورات انستجرام - فوري - بدون ضمان',
+                pricePerThousand: 40,
+                minQuantity: 1000,
+                maxQuantity: 100000,
+                features: ['لايكات عرب', 'بوت سريع', 'فوري', 'بدون ضمان', '40 جنيه لكل 1,000']
+            },
+            'arab_likes_real_24': {
+                name: 'لايكات إنستجرام – عرب – حقيقيين | خلال 24 س | ضمان 30 يوم | 90 جنيه لكل 1,000',
+                description: 'لايكات عرب حقيقية لمنشورات انستجرام - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 90,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['لايكات عرب', 'حقيقية', 'خلال 24 ساعة', 'ضمان 30 يوم', '90 جنيه لكل 1,000']
+            },
+            'arab_likes_real_48': {
+                name: 'لايكات إنستجرام – عرب – حقيقيين | خلال 48 س | ضمان 30 يوم | 110 جنيه لكل 1,000',
+                description: 'لايكات عرب حقيقية لمنشورات انستجرام - خلال 48 ساعة - ضمان 30 يوم',
+                pricePerThousand: 110,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['لايكات عرب', 'حقيقية', 'خلال 48 ساعة', 'ضمان 30 يوم', '110 جنيه لكل 1,000']
+            },
+            'arab_likes_real_year': {
+                name: 'لايكات إنستجرام – عرب – حقيقيين | خلال 48 س | ضمان سنة | 180 جنيه لكل 1,000',
+                description: 'لايكات عرب حقيقية لمنشورات انستجرام - خلال 48 ساعة - ضمان سنة',
+                pricePerThousand: 180,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['لايكات عرب', 'حقيقية', 'خلال 48 ساعة', 'ضمان سنة', '180 جنيه لكل 1,000']
+            },
+            'arab_likes_premium': {
+                name: 'لايكات إنستجرام – عرب – حقيقيين Premium | خلال 48 س | ضمان مدى الحياة | 300 جنيه لكل 1,000',
+                description: 'لايكات عرب حقيقيون مميزون لمنشورات انستجرام - خلال 48 ساعة - ضمان مدى الحياة',
+                pricePerThousand: 300,
+                minQuantity: 1000,
+                maxQuantity: 25000,
+                features: ['لايكات عرب', 'حقيقيون Premium', 'خلال 48 ساعة', 'ضمان مدى الحياة', '300 جنيه لكل 1,000']
+            },
+            'foreign_likes_bot': {
+                name: 'لايكات إنستجرام – أجانب – بوت | فوري | بدون ضمان | 35 جنيه لكل 1,000',
+                description: 'لايكات أجانب بوت لمنشورات انستجرام - فوري - بدون ضمان',
+                pricePerThousand: 35,
+                minQuantity: 1000,
+                maxQuantity: 100000,
+                features: ['لايكات أجانب', 'بوت سريع', 'فوري', 'بدون ضمان', '35 جنيه لكل 1,000']
+            },
+            'foreign_likes_real_24': {
+                name: 'لايكات إنستجرام – أجانب – حقيقيين | خلال 24 س | ضمان 30 يوم | 70 جنيه لكل 1,000',
+                description: 'لايكات أجانب حقيقية لمنشورات انستجرام - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 70,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['لايكات أجانب', 'حقيقية', 'خلال 24 ساعة', 'ضمان 30 يوم', '70 جنيه لكل 1,000']
+            },
+            'foreign_likes_real_48': {
+                name: 'لايكات إنستجرام – أجانب – حقيقيين | خلال 48 س | ضمان 30 يوم | 90 جنيه لكل 1,000',
+                description: 'لايكات أجانب حقيقية لمنشورات انستجرام - خلال 48 ساعة - ضمان 30 يوم',
+                pricePerThousand: 90,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['لايكات أجانب', 'حقيقية', 'خلال 48 ساعة', 'ضمان 30 يوم', '90 جنيه لكل 1,000']
+            },
+            'foreign_likes_real_year': {
+                name: 'لايكات إنستجرام – أجانب – حقيقيين | خلال 48 س | ضمان سنة | 150 جنيه لكل 1,000',
+                description: 'لايكات أجانب حقيقية لمنشورات انستجرام - خلال 48 ساعة - ضمان سنة',
+                pricePerThousand: 150,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['لايكات أجانب', 'حقيقية', 'خلال 48 ساعة', 'ضمان سنة', '150 جنيه لكل 1,000']
+            },
+            'foreign_likes_premium': {
+                name: 'لايكات إنستجرام – أجانب – حقيقيين Premium | خلال 48‑72 س | ضمان مدى الحياة | 300 جنيه لكل 1,000',
+                description: 'لايكات أجانب حقيقيون مميزون لمنشورات انستجرام - خلال 48-72 ساعة - ضمان مدى الحياة',
+                pricePerThousand: 300,
+                minQuantity: 1000,
+                maxQuantity: 25000,
+                features: ['لايكات أجانب', 'حقيقيون Premium', 'خلال 48-72 ساعة', 'ضمان مدى الحياة', '300 جنيه لكل 1,000']
+            }
+        }
+    },
+    facebook: {
+        name: 'فيسبوك',
+        icon: '👍',
+        services: {
+            'arab_group_bot': {
+                name: 'أعضاء جروب فيسبوك – عرب – بوت | فوري | بدون ضمان | 40 جنيه لكل 1,000',
+                description: 'أعضاء عرب بوت لمجموعات فيسبوك - فوري - بدون ضمان',
+                pricePerThousand: 40,
+                minQuantity: 1000,
+                maxQuantity: 100000,
+                features: ['أعضاء عرب', 'بوت سريع', 'فوري', 'بدون ضمان', '40 جنيه لكل 1,000']
+            },
+            'arab_group_real_24': {
+                name: 'أعضاء جروب فيسبوك – عرب – حقيقيين | خلال 24 س | ضمان 30 يوم | 90 جنيه لكل 1,000',
+                description: 'أعضاء عرب حقيقيين لمجموعات فيسبوك - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 90,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['أعضاء عرب', 'حقيقيون', 'خلال 24 ساعة', 'ضمان 30 يوم', '90 جنيه لكل 1,000']
+            },
+            'arab_group_real_48': {
+                name: 'أعضاء جروب فيسبوك – عرب – حقيقيين | خلال 48 س | ضمان 30 يوم | 120 جنيه لكل 1,000',
+                description: 'أعضاء عرب حقيقيين لمجموعات فيسبوك - خلال 48 ساعة - ضمان 30 يوم',
+                pricePerThousand: 120,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['أعضاء عرب', 'حقيقيون', 'خلال 48 ساعة', 'ضمان 30 يوم', '120 جنيه لكل 1,000']
+            },
+            'arab_group_real_year': {
+                name: 'أعضاء جروب فيسبوك – عرب – حقيقيين | خلال 48 س | ضمان سنة | 180 جنيه لكل 1,000',
+                description: 'أعضاء عرب حقيقيين لمجموعات فيسبوك - خلال 48 ساعة - ضمان سنة',
+                pricePerThousand: 180,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['أعضاء عرب', 'حقيقيون', 'خلال 48 ساعة', 'ضمان سنة', '180 جنيه لكل 1,000']
+            },
+            'arab_group_premium': {
+                name: 'أعضاء جروب فيسبوك – عرب – حقيقيين Premium | خلال 48 س | ضمان مدى الحياة | 300 جنيه لكل 1,000',
+                description: 'أعضاء عرب حقيقيون مميزين لمجموعات فيسبوك - خلال 48 ساعة - ضمان مدى الحياة',
+                pricePerThousand: 300,
+                minQuantity: 1000,
+                maxQuantity: 25000,
+                features: ['أعضاء عرب', 'حقيقيون Premium', 'خلال 48 ساعة', 'ضمان مدى الحياة', '300 جنيه لكل 1,000']
+            },
+            'foreign_group_bot': {
+                name: 'أعضاء جروب فيسبوك – أجانب – بوت | فوري | بدون ضمان | 35 جنيه لكل 1,000',
+                description: 'أعضاء أجانب بوت لمجموعات فيسبوك - فوري - بدون ضمان',
+                pricePerThousand: 35,
+                minQuantity: 1000,
+                maxQuantity: 100000,
+                features: ['أعضاء أجانب', 'بوت سريع', 'فوري', 'بدون ضمان', '35 جنيه لكل 1,000']
+            },
+            'foreign_group_real_24': {
+                name: 'أعضاء جروب فيسبوك – أجانب – حقيقيين | خلال 24 س | ضمان 30 يوم | 70 جنيه لكل 1,000',
+                description: 'أعضاء أجانب حقيقيون لمجموعات فيسبوك - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 70,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['أعضاء أجانب', 'حقيقيون', 'خلال 24 ساعة', 'ضمان 30 يوم', '70 جنيه لكل 1,000']
+            },
+            'foreign_group_real_48': {
+                name: 'أعضاء جروب فيسبوك – أجانب – حقيقيين | خلال 48 س | ضمان 30 يوم | 100 جنيه لكل 1,000',
+                description: 'أعضاء أجانب حقيقيون لمجموعات فيسبوك - خلال 48 ساعة - ضمان 30 يوم',
+                pricePerThousand: 100,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['أعضاء أجانب', 'حقيقيون', 'خلال 48 ساعة', 'ضمان 30 يوم', '100 جنيه لكل 1,000']
+            },
+            'foreign_group_real_year': {
+                name: 'أعضاء جروب فيسبوك – أجانب – حقيقيين | خلال 48 س | ضمان سنة | 150 جنيه لكل 1,000',
+                description: 'أعضاء أجانب حقيقيون لمجموعات فيسبوك - خلال 48 ساعة - ضمان سنة',
+                pricePerThousand: 150,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['أعضاء أجانب', 'حقيقيون', 'خلال 48 ساعة', 'ضمان سنة', '150 جنيه لكل 1,000']
+            },
+            'foreign_group_premium': {
+                name: 'أعضاء جروب فيسبوك – أجانب – حقيقيون Premium | خلال 48‑72 س | ضمان مدى الحياة | 300 جنيه لكل 1,000',
+                description: 'أعضاء أجانب حقيقيون مميزين لمجموعات فيسبوك - خلال 48-72 ساعة - ضمان مدى الحياة',
+                pricePerThousand: 300,
+                minQuantity: 1000,
+                maxQuantity: 25000,
+                features: ['أعضاء أجانب', 'حقيقيون Premium', 'خلال 48-72 ساعة', 'ضمان مدى الحياة', '300 جنيه لكل 1,000']
+            },
+            'arab_shares_bot': {
+                name: 'مشاركات فيسبوك – عرب – بوت | فوري | بدون ضمان | 35 جنيه لكل 1,000',
+                description: 'مشاركات عرب بوت لمنشورات فيسبوك - فوري - بدون ضمان',
+                pricePerThousand: 35,
+                minQuantity: 1000,
+                maxQuantity: 100000,
+                features: ['مشاركات عرب', 'بوت سريع', 'فوري', 'بدون ضمان', '35 جنيه لكل 1,000']
+            },
+            'arab_shares_real_24': {
+                name: 'مشاركات فيسبوك – عرب – حقيقيين | خلال 24 س | ضمان 30 يوم | 70 جنيه لكل 1,000',
+                description: 'مشاركات عرب حقيقية لمنشورات فيسبوك - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 70,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['مشاركات عرب', 'حقيقية', 'خلال 24 ساعة', 'ضمان 30 يوم', '70 جنيه لكل 1,000']
+            },
+            'arab_shares_real_48': {
+                name: 'مشاركات فيسبوك – عرب – حقيقيين | خلال 48 س | ضمان 30 يوم | 90 جنيه لكل 1,000',
+                description: 'مشاركات عرب حقيقية لمنشورات فيسبوك - خلال 48 ساعة - ضمان 30 يوم',
+                pricePerThousand: 90,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['مشاركات عرب', 'حقيقية', 'خلال 48 ساعة', 'ضمان 30 يوم', '90 جنيه لكل 1,000']
+            },
+            'arab_shares_real_year': {
+                name: 'مشاركات فيسبوك – عرب – حقيقيين | خلال 48 س | ضمان سنة | 140 جنيه لكل 1,000',
+                description: 'مشاركات عرب حقيقية لمنشورات فيسبوك - خلال 48 ساعة - ضمان سنة',
+                pricePerThousand: 140,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['مشاركات عرب', 'حقيقية', 'خلال 48 ساعة', 'ضمان سنة', '140 جنيه لكل 1,000']
+            },
+            'arab_shares_premium': {
+                name: 'مشاركات فيسبوك – عرب – حقيقيون Premium | خلال 48 س | ضمان مدى الحياة | 250 جنيه لكل 1,000',
+                description: 'مشاركات عرب حقيقيون مميزون لمنشورات فيسبوك - خلال 48 ساعة - ضمان مدى الحياة',
+                pricePerThousand: 250,
+                minQuantity: 1000,
+                maxQuantity: 25000,
+                features: ['مشاركات عرب', 'حقيقيون Premium', 'خلال 48 ساعة', 'ضمان مدى الحياة', '250 جنيه لكل 1,000']
+            },
+            'foreign_shares_bot': {
+                name: 'مشاركات فيسبوك – أجانب – بوت | فوري | بدون ضمان | 30 جنيه لكل 1,000',
+                description: 'مشاركات أجانب بوت لمنشورات فيسبوك - فوري - بدون ضمان',
+                pricePerThousand: 30,
+                minQuantity: 1000,
+                maxQuantity: 100000,
+                features: ['مشاركات أجانب', 'بوت سريع', 'فوري', 'بدون ضمان', '30 جنيه لكل 1,000']
+            },
+            'foreign_shares_real_24': {
+                name: 'مشاركات فيسبوك – أجانب – حقيقيين | خلال 24 س | ضمان 30 يوم | 60 جنيه لكل 1,000',
+                description: 'مشاركات أجانب حقيقية لمنشورات فيسبوك - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 60,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['مشاركات أجانب', 'حقيقية', 'خلال 24 ساعة', 'ضمان 30 يوم', '60 جنيه لكل 1,000']
+            },
+            'foreign_shares_real_48': {
+                name: 'مشاركات فيسبوك – أجانب – حقيقيين | خلال 48 س | ضمان 30 يوم | 80 جنيه لكل 1,000',
+                description: 'مشاركات أجانب حقيقية لمنشورات فيسبوك - خلال 48 ساعة - ضمان 30 يوم',
+                pricePerThousand: 80,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['مشاركات أجانب', 'حقيقية', 'خلال 48 ساعة', 'ضمان 30 يوم', '80 جنيه لكل 1,000']
+            },
+            'foreign_shares_real_year': {
+                name: 'مشاركات فيسبوك – أجانب – حقيقيين | خلال 48 س | ضمان سنة | 120 جنيه لكل 1,000',
+                description: 'مشاركات أجانب حقيقية لمنشورات فيسبوك - خلال 48 ساعة - ضمان سنة',
+                pricePerThousand: 120,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['مشاركات أجانب', 'حقيقية', 'خلال 48 ساعة', 'ضمان سنة', '120 جنيه لكل 1,000']
+            },
+            'foreign_shares_premium': {
+                name: 'مشاركات فيسبوك – أجانب – حقيقيون Premium | خلال 48‑72 س | ضمان مدى الحياة | 250 جنيه لكل 1,000',
+                description: 'مشاركات أجانب حقيقيون مميزون لمنشورات فيسبوك - خلال 48-72 ساعة - ضمان مدى الحياة',
+                pricePerThousand: 250,
+                minQuantity: 1000,
+                maxQuantity: 25000,
+                features: ['مشاركات أجانب', 'حقيقيون Premium', 'خلال 48-72 ساعة', 'ضمان مدى الحياة', '250 جنيه لكل 1,000']
+            },
+            'arab_views_bot': {
+                name: 'مشاهدات فيسبوك – عرب – بوت | فوري | بدون ضمان | 35 جنيه لكل 1,000',
+                description: 'مشاهدات عرب بوت لمنشورات فيسبوك - فوري - بدون ضمان',
+                pricePerThousand: 35,
+                minQuantity: 1000,
+                maxQuantity: 100000,
+                features: ['مشاهدات عرب', 'بوت سريع', 'فوري', 'بدون ضمان', '35 جنيه لكل 1,000']
+            },
+            'arab_views_real_24': {
+                name: 'مشاهدات فيسبوك – عرب – حقيقيين | خلال 24 س | ضمان 30 يوم | 70 جنيه لكل 1,000',
+                description: 'مشاهدات عرب حقيقية لمنشورات فيسبوك - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 70,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['مشاهدات عرب', 'حقيقية', 'خلال 24 ساعة', 'ضمان 30 يوم', '70 جنيه لكل 1,000']
+            },
+            'arab_views_real_48': {
+                name: 'مشاهدات فيسبوك – عرب – حقيقيين | خلال 48 س | ضمان 30 يوم | 90 جنيه لكل 1,000',
+                description: 'مشاهدات عرب حقيقية لمنشورات فيسبوك - خلال 48 ساعة - ضمان 30 يوم',
+                pricePerThousand: 90,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['مشاهدات عرب', 'حقيقية', 'خلال 48 ساعة', 'ضمان 30 يوم', '90 جنيه لكل 1,000']
+            },
+            'arab_views_real_year': {
+                name: 'مشاهدات فيسبوك – عرب – حقيقيين | خلال 48 س | ضمان سنة | 140 جنيه لكل 1,000',
+                description: 'مشاهدات عرب حقيقية لمنشورات فيسبوك - خلال 48 ساعة - ضمان سنة',
+                pricePerThousand: 140,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['مشاهدات عرب', 'حقيقية', 'خلال 48 ساعة', 'ضمان سنة', '140 جنيه لكل 1,000']
+            },
+            'arab_views_premium': {
+                name: 'مشاهدات فيسبوك – عرب – حقيقيون Premium | خلال 48 س | ضمان مدى الحياة | 250 جنيه لكل 1,000',
+                description: 'مشاهدات عرب حقيقيون مميزون لمنشورات فيسبوك - خلال 48 ساعة - ضمان مدى الحياة',
+                pricePerThousand: 250,
+                minQuantity: 1000,
+                maxQuantity: 25000,
+                features: ['مشاهدات عرب', 'حقيقيون Premium', 'خلال 48 ساعة', 'ضمان مدى الحياة', '250 جنيه لكل 1,000']
+            },
+            'foreign_views_bot': {
+                name: 'مشاهدات فيسبوك – أجانب – بوت | فوري | بدون ضمان | 30 جنيه لكل 1,000',
+                description: 'مشاهدات أجانب بوت لمنشورات فيسبوك - فوري - بدون ضمان',
+                pricePerThousand: 30,
+                minQuantity: 1000,
+                maxQuantity: 100000,
+                features: ['مشاهدات أجانب', 'بوت سريع', 'فوري', 'بدون ضمان', '30 جنيه لكل 1,000']
+            },
+            'foreign_views_real_24': {
+                name: 'مشاهدات فيسبوك – أجانب – حقيقيين | خلال 24 س | ضمان 30 يوم | 60 جنيه لكل 1,000',
+                description: 'مشاهدات أجانب حقيقية لمنشورات فيسبوك - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 60,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['مشاهدات أجانب', 'حقيقية', 'خلال 24 ساعة', 'ضمان 30 يوم', '60 جنيه لكل 1,000']
+            },
+            'foreign_views_real_48': {
+                name: 'مشاهدات فيسبوك – أجانب – حقيقيين | خلال 48 س | ضمان 30 يوم | 80 جنيه لكل 1,000',
+                description: 'مشاهدات أجانب حقيقية لمنشورات فيسبوك - خلال 48 ساعة - ضمان 30 يوم',
+                pricePerThousand: 80,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['مشاهدات أجانب', 'حقيقية', 'خلال 48 ساعة', 'ضمان 30 يوم', '80 جنيه لكل 1,000']
+            },
+            'foreign_views_real_year': {
+                name: 'مشاهدات فيسبوك – أجانب – حقيقيين | خلال 48 س | ضمان سنة | 120 جنيه لكل 1,000',
+                description: 'مشاهدات أجانب حقيقية لمنشورات فيسبوك - خلال 48 ساعة - ضمان سنة',
+                pricePerThousand: 120,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['مشاهدات أجانب', 'حقيقية', 'خلال 48 ساعة', 'ضمان سنة', '120 جنيه لكل 1,000']
+            },
+            'foreign_views_premium': {
+                name: 'مشاهدات فيسبوك – أجانب – حقيقيون Premium | خلال 48‑72 س | ضمان مدى الحياة | 250 جنيه لكل 1,000',
+                description: 'مشاهدات أجانب حقيقيون مميزون لمنشورات فيسبوك - خلال 48-72 ساعة - ضمان مدى الحياة',
+                pricePerThousand: 250,
+                minQuantity: 1000,
+                maxQuantity: 25000,
+                features: ['مشاهدات أجانب', 'حقيقيون Premium', 'خلال 48-72 ساعة', 'ضمان مدى الحياة', '250 جنيه لكل 1,000']
+            },
+            'love_likes_bot': {
+                name: 'لايكات فيسبوك – أحببته – بوت | فوري | بدون ضمان | 40 جنيه لكل 1,000',
+                description: 'لايكات أحببته بوت لمنشورات فيسبوك - فوري - بدون ضمان',
+                pricePerThousand: 40,
+                minQuantity: 1000,
+                maxQuantity: 100000,
+                features: ['لايكات أحببته', 'بوت سريع', 'فوري', 'بدون ضمان', '40 جنيه لكل 1,000']
+            },
+            'love_likes_real_24': {
+                name: 'لايكات فيسبوك – أحببته – حقيقيين | خلال 24 س | ضمان 30 يوم | 90 جنيه لكل 1,000',
+                description: 'لايكات أحببته حقيقية لمنشورات فيسبوك - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 90,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['لايكات أحببته', 'حقيقية', 'خلال 24 ساعة', 'ضمان 30 يوم', '90 جنيه لكل 1,000']
+            },
+            'love_likes_real_48': {
+                name: 'لايكات فيسبوك – أحببته – حقيقيين | خلال 48 س | ضمان 30 يوم | 120 جنيه لكل 1,000',
+                description: 'لايكات أحببته حقيقية لمنشورات فيسبوك - خلال 48 ساعة - ضمان 30 يوم',
+                pricePerThousand: 120,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['لايكات أحببته', 'حقيقية', 'خلال 48 ساعة', 'ضمان 30 يوم', '120 جنيه لكل 1,000']
+            },
+            'wow_likes_bot': {
+                name: 'لايكات فيسبوك – واضحكني – بوت | فوري | بدون ضمان | 35 جنيه لكل 1,000',
+                description: 'لايكات واضحكني بوت لمنشورات فيسبوك - فوري - بدون ضمان',
+                pricePerThousand: 35,
+                minQuantity: 1000,
+                maxQuantity: 100000,
+                features: ['لايكات واضحكني', 'بوت سريع', 'فوري', 'بدون ضمان', '35 جنيه لكل 1,000']
+            },
+            'wow_likes_real_24': {
+                name: 'لايكات فيسبوك – واضحكني – حقيقيين | خلال 24 س | ضمان 30 يوم | 80 جنيه لكل 1,000',
+                description: 'لايكات واضحكني حقيقية لمنشورات فيسبوك - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 80,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['لايكات واضحكني', 'حقيقية', 'خلال 24 ساعة', 'ضمان 30 يوم', '80 جنيه لكل 1,000']
+            },
+            'wow_likes_real_48': {
+                name: 'لايكات فيسبوك – واضحكني – حقيقيين | خلال 48 س | ضمان 30 يوم | 110 جنيه لكل 1,000',
+                description: 'لايكات واضحكني حقيقية لمنشورات فيسبوك - خلال 48 ساعة - ضمان 30 يوم',
+                pricePerThousand: 110,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['لايكات واضحكني', 'حقيقية', 'خلال 48 ساعة', 'ضمان 30 يوم', '110 جنيه لكل 1,000']
+            },
+            'angry_likes_bot': {
+                name: 'لايكات فيسبوك – أغضبني – بوت | فوري | بدون ضمان | 35 جنيه لكل 1,000',
+                description: 'لايكات أغضبني بوت لمنشورات فيسبوك - فوري - بدون ضمان',
+                pricePerThousand: 35,
+                minQuantity: 1000,
+                maxQuantity: 100000,
+                features: ['لايكات أغضبني', 'بوت سريع', 'فوري', 'بدون ضمان', '35 جنيه لكل 1,000']
+            },
+            'angry_likes_real_24': {
+                name: 'لايكات فيسبوك – أغضبني – حقيقيين | خلال 24 س | ضمان 30 يوم | 80 جنيه لكل 1,000',
+                description: 'لايكات أغضبني حقيقية لمنشورات فيسبوك - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 80,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['لايكات أغضبني', 'حقيقية', 'خلال 24 ساعة', 'ضمان 30 يوم', '80 جنيه لكل 1,000']
+            },
+            'angry_likes_real_48': {
+                name: 'لايكات فيسبوك – أغضبني – حقيقيين | خلال 48 س | ضمان 30 يوم | 110 جنيه لكل 1,000',
+                description: 'لايكات أغضبني حقيقية لمنشورات فيسبوك - خلال 48 ساعة - ضمان 30 يوم',
+                pricePerThousand: 110,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['لايكات أغضبني', 'حقيقية', 'خلال 48 ساعة', 'ضمان 30 يوم', '110 جنيه لكل 1,000']
+            },
+            'normal_likes_bot': {
+                name: 'لايكات فيسبوك – لايكات عادية – بوت | فوري | بدون ضمان | 30 جنيه لكل 1,000',
+                description: 'لايكات عادية بوت لمنشورات فيسبوك - فوري - بدون ضمان',
+                pricePerThousand: 30,
+                minQuantity: 1000,
+                maxQuantity: 100000,
+                features: ['لايكات عادية', 'بوت سريع', 'فوري', 'بدون ضمان', '30 جنيه لكل 1,000']
+            },
+            'normal_likes_real_24': {
+                name: 'لايكات فيسبوك – لايكات عادية – حقيقيين | خلال 24 س | ضمان 30 يوم | 70 جنيه لكل 1,000',
+                description: 'لايكات عادية حقيقية لمنشورات فيسبوك - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 70,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['لايكات عادية', 'حقيقية', 'خلال 24 ساعة', 'ضمان 30 يوم', '70 جنيه لكل 1,000']
+            },
+            'normal_likes_real_48': {
+                name: 'لايكات فيسبوك – لايكات عادية – حقيقيين | خلال 48 س | ضمان 30 يوم | 100 جنيه لكل 1,000',
+                description: 'لايكات عادية حقيقية لمنشورات فيسبوك - خلال 48 ساعة - ضمان 30 يوم',
+                pricePerThousand: 100,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['لايكات عادية', 'حقيقية', 'خلال 48 ساعة', 'ضمان 30 يوم', '100 جنيه لكل 1,000']
+            },
+            'support_likes_bot': {
+                name: 'لايكات فيسبوك – يدعمني – بوت | فوري | بدون ضمان | 35 جنيه لكل 1,000',
+                description: 'لايكات يدعمني بوت لمنشورات فيسبوك - فوري - بدون ضمان',
+                pricePerThousand: 35,
+                minQuantity: 1000,
+                maxQuantity: 100000,
+                features: ['لايكات يدعمني', 'بوت سريع', 'فوري', 'بدون ضمان', '35 جنيه لكل 1,000']
+            },
+            'support_likes_real_24': {
+                name: 'لايكات فيسبوك – يدعمني – حقيقيين | خلال 24 س | ضمان 30 يوم | 80 جنيه لكل 1,000',
+                description: 'لايكات يدعمني حقيقية لمنشورات فيسبوك - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 80,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['لايكات يدعمني', 'حقيقية', 'خلال 24 ساعة', 'ضمان 30 يوم', '80 جنيه لكل 1,000']
+            },
+            'support_likes_real_48': {
+                name: 'لايكات فيسبوك – يدعمني – حقيقيين | خلال 48 س | ضمان 30 يوم | 110 جنيه لكل 1,000',
+                description: 'لايكات يدعمني حقيقية لمنشورات فيسبوك - خلال 48 ساعة - ضمان 30 يوم',
+                pricePerThousand: 110,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['لايكات يدعمني', 'حقيقية', 'خلال 48 ساعة', 'ضمان 30 يوم', '110 جنيه لكل 1,000']
+            },
+            'arab_comments_bot': {
+                name: 'تعليقات فيسبوك – عرب – بوت | فوري | بدون ضمان | 35 جنيه لكل 1,000',
+                description: 'تعليقات عرب بوت لمنشورات فيسبوك - فوري - بدون ضمان',
+                pricePerThousand: 35,
+                minQuantity: 1000,
+                maxQuantity: 100000,
+                features: ['تعليقات عرب', 'بوت سريع', 'فوري', 'بدون ضمان', '35 جنيه لكل 1,000']
+            },
+            'arab_comments_real_24': {
+                name: 'تعليقات فيسبوك – عرب – حقيقيين | خلال 24 س | ضمان 30 يوم | 100 جنيه لكل 1,000',
+                description: 'تعليقات عرب حقيقية لمنشورات فيسبوك - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 100,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['تعليقات عرب', 'حقيقية', 'خلال 24 ساعة', 'ضمان 30 يوم', '100 جنيه لكل 1,000']
+            },
+            'arab_comments_real_48': {
+                name: 'تعليقات فيسبوك – عرب – حقيقيين | خلال 48 س | ضمان 30 يوم | 130 جنيه لكل 1,000',
+                description: 'تعليقات عرب حقيقية لمنشورات فيسبوك - خلال 48 ساعة - ضمان 30 يوم',
+                pricePerThousand: 130,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['تعليقات عرب', 'حقيقية', 'خلال 48 ساعة', 'ضمان 30 يوم', '130 جنيه لكل 1,000']
+            },
+            'arab_comments_real_year': {
+                name: 'تعليقات فيسبوك – عرب – حقيقيين | خلال 48 س | ضمان سنة | 200 جنيه لكل 1,000',
+                description: 'تعليقات عرب حقيقية لمنشورات فيسبوك - خلال 48 ساعة - ضمان سنة',
+                pricePerThousand: 200,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['تعليقات عرب', 'حقيقية', 'خلال 48 ساعة', 'ضمان سنة', '200 جنيه لكل 1,000']
+            },
+            'arab_comments_premium': {
+                name: 'تعليقات فيسبوك – عرب – حقيقيون Premium | خلال 48 س | ضمان مدى الحياة | 350 جنيه لكل 1,000',
+                description: 'تعليقات عرب حقيقيون مميزون لمنشورات فيسبوك - خلال 48 ساعة - ضمان مدى الحياة',
+                pricePerThousand: 350,
+                minQuantity: 1000,
+                maxQuantity: 25000,
+                features: ['تعليقات عرب', 'حقيقيون Premium', 'خلال 48 ساعة', 'ضمان مدى الحياة', '350 جنيه لكل 1,000']
+            },
+            'foreign_comments_bot': {
+                name: 'تعليقات فيسبوك – أجانب – بوت | فوري | بدون ضمان | 30 جنيه لكل 1,000',
+                description: 'تعليقات أجانب بوت لمنشورات فيسبوك - فوري - بدون ضمان',
+                pricePerThousand: 30,
+                minQuantity: 1000,
+                maxQuantity: 100000,
+                features: ['تعليقات أجانب', 'بوت سريع', 'فوري', 'بدون ضمان', '30 جنيه لكل 1,000']
+            },
+            'foreign_comments_real_24': {
+                name: 'تعليقات فيسبوك – أجانب – حقيقيين | خلال 24 س | ضمان 30 يوم | 80 جنيه لكل 1,000',
+                description: 'تعليقات أجانب حقيقية لمنشورات فيسبوك - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 80,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['تعليقات أجانب', 'حقيقية', 'خلال 24 ساعة', 'ضمان 30 يوم', '80 جنيه لكل 1,000']
+            },
+            'foreign_comments_real_48': {
+                name: 'تعليقات فيسبوك – أجانب – حقيقيين | خلال 48 س | ضمان 30 يوم | 120 جنيه لكل 1,000',
+                description: 'تعليقات أجانب حقيقية لمنشورات فيسبوك - خلال 48 ساعة - ضمان 30 يوم',
+                pricePerThousand: 120,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['تعليقات أجانب', 'حقيقية', 'خلال 48 ساعة', 'ضمان 30 يوم', '120 جنيه لكل 1,000']
+            },
+            'foreign_comments_real_year': {
+                name: 'تعليقات فيسبوك – أجانب – حقيقيين | خلال 48 س | ضمان سنة | 180 جنيه لكل 1,000',
+                description: 'تعليقات أجانب حقيقية لمنشورات فيسبوك - خلال 48 ساعة - ضمان سنة',
+                pricePerThousand: 180,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['تعليقات أجانب', 'حقيقية', 'خلال 48 ساعة', 'ضمان سنة', '180 جنيه لكل 1,000']
+            },
+            'foreign_comments_premium': {
+                name: 'تعليقات فيسبوك – أجانب – حقيقيون Premium | خلال 48‑72 س | ضمان مدى الحياة | 300 جنيه لكل 1,000',
+                description: 'تعليقات أجانب حقيقيون مميزون لمنشورات فيسبوك - خلال 48-72 ساعة - ضمان مدى الحياة',
+                pricePerThousand: 300,
+                minQuantity: 1000,
+                maxQuantity: 25000,
+                features: ['تعليقات أجانب', 'حقيقيون Premium', 'خلال 48-72 ساعة', 'ضمان مدى الحياة', '300 جنيه لكل 1,000']
+            },
+            'arab_followers_bot': {
+                name: 'متابعين فيسبوك – عرب – بوت | فوري | بدون ضمان | 40 جنيه لكل 1,000',
+                description: 'متابعين عرب بوت لبروفايل فيسبوك - فوري - بدون ضمان',
+                pricePerThousand: 40,
+                minQuantity: 1000,
+                maxQuantity: 100000,
+                features: ['متابعين عرب', 'بوت سريع', 'فوري', 'بدون ضمان', '40 جنيه لكل 1,000']
+            },
+            'foreign_followers_bot': {
+                name: 'متابعين فيسبوك – أجانب – بوت | فوري | بدون ضمان | 35 جنيه لكل 1,000',
+                description: 'متابعين أجانب بوت لبروفايل فيسبوك - فوري - بدون ضمان',
+                pricePerThousand: 35,
+                minQuantity: 1000,
+                maxQuantity: 100000,
+                features: ['متابعين أجانب', 'بوت سريع', 'فوري', 'بدون ضمان', '35 جنيه لكل 1,000']
+            },
+            'arab_followers_real_instant': {
+                name: 'متابعين فيسبوك – عرب – حقيقيين | فوري | بدون ضمان | 60 جنيه لكل 1,000',
+                description: 'متابعين عرب حقيقيون لبروفايل فيسبوك - فوري - بدون ضمان',
+                pricePerThousand: 60,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['متابعين عرب', 'حقيقيون', 'فوري', 'بدون ضمان', '60 جنيه لكل 1,000']
+            },
+            'arab_followers_real_24': {
+                name: 'متابعين فيسبوك – عرب – حقيقيين | خلال 24 س | ضمان 30 يوم | 110 جنيه لكل 1,000',
+                description: 'متابعين عرب حقيقيون لبروفايل فيسبوك - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 110,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['متابعين عرب', 'حقيقيون', 'خلال 24 ساعة', 'ضمان 30 يوم', '110 جنيه لكل 1,000']
+            },
+            'arab_followers_real_48': {
+                name: 'متابعين فيسبوك – عرب – حقيقيين | خلال 48 س | ضمان 30 يوم | 130 جنيه لكل 1,000',
+                description: 'متابعين عرب حقيقيون لبروفايل فيسبوك - خلال 48 ساعة - ضمان 30 يوم',
+                pricePerThousand: 130,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['متابعين عرب', 'حقيقيون', 'خلال 48 ساعة', 'ضمان 30 يوم', '130 جنيه لكل 1,000']
+            },
+            'arab_followers_real_year': {
+                name: 'متابعين فيسبوك – عرب – حقيقيين | خلال 48 س | ضمان سنة | 220 جنيه لكل 1,000',
+                description: 'متابعين عرب حقيقيون لبروفايل فيسبوك - خلال 48 ساعة - ضمان سنة',
+                pricePerThousand: 220,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['متابعين عرب', 'حقيقيون', 'خلال 48 ساعة', 'ضمان سنة', '220 جنيه لكل 1,000']
+            },
+            'arab_followers_premium': {
+                name: 'متابعين فيسبوك – عرب – حقيقيون Premium | خلال 48 س | ضمان مدى الحياة | 450 جنيه لكل 1,000',
+                description: 'متابعين عرب حقيقيون مميزون لبروفايل فيسبوك - خلال 48 ساعة - ضمان مدى الحياة',
+                pricePerThousand: 450,
+                minQuantity: 1000,
+                maxQuantity: 25000,
+                features: ['متابعين عرب', 'حقيقيون Premium', 'خلال 48 ساعة', 'ضمان مدى الحياة', '450 جنيه لكل 1,000']
+            },
+            'foreign_followers_real_instant': {
+                name: 'متابعين فيسبوك – أجانب – حقيقيين | فوري | بدون ضمان | 50 جنيه لكل 1,000',
+                description: 'متابعين أجانب حقيقيون لبروفايل فيسبوك - فوري - بدون ضمان',
+                pricePerThousand: 50,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['متابعين أجانب', 'حقيقيون', 'فوري', 'بدون ضمان', '50 جنيه لكل 1,000']
+            },
+            'foreign_followers_real_24': {
+                name: 'متابعين فيسبوك – أجانب – حقيقيين | خلال 24 س | ضمان 30 يوم | 70 جنيه لكل 1,000',
+                description: 'متابعين أجانب حقيقيون لبروفايل فيسبوك - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 70,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['متابعين أجانب', 'حقيقيون', 'خلال 24 ساعة', 'ضمان 30 يوم', '70 جنيه لكل 1,000']
+            },
+            'foreign_followers_real_48': {
+                name: 'متابعين فيسبوك – أجانب – حقيقيين | خلال 48 س | ضمان 30 يوم | 100 جنيه لكل 1,000',
+                description: 'متابعين أجانب حقيقيون لبروفايل فيسبوك - خلال 48 ساعة - ضمان 30 يوم',
+                pricePerThousand: 100,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['متابعين أجانب', 'حقيقيون', 'خلال 48 ساعة', 'ضمان 30 يوم', '100 جنيه لكل 1,000']
+            },
+            'foreign_followers_real_year': {
+                name: 'متابعين فيسبوك – أجانب – حقيقيين | خلال 48 س | ضمان سنة | 200 جنيه لكل 1,000',
+                description: 'متابعين أجانب حقيقيون لبروفايل فيسبوك - خلال 48 ساعة - ضمان سنة',
+                pricePerThousand: 200,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['متابعين أجانب', 'حقيقيون', 'خلال 48 ساعة', 'ضمان سنة', '200 جنيه لكل 1,000']
+            },
+            'foreign_followers_premium': {
+                name: 'متابعين فيسبوك – أجانب – حقيقيون Premium | خلال 48‑72 س | ضمان مدى الحياة | 450 جنيه لكل 1,000',
+                description: 'متابعين أجانب حقيقيون مميزون لبروفايل فيسبوك - خلال 48-72 ساعة - ضمان مدى الحياة',
+                pricePerThousand: 450,
+                minQuantity: 1000,
+                maxQuantity: 25000,
+                features: ['متابعين أجانب', 'حقيقيون Premium', 'خلال 48-72 ساعة', 'ضمان مدى الحياة', '450 جنيه لكل 1,000']
+            }
+        }
+    },
+    twitter: {
+        name: 'تويتر',
+        icon: '🐦',
+        services: {
+            'arab_followers_bot': {
+                name: 'متابعين تويتر – عرب – بوت | فوري | بدون ضمان | 30 جنيه لكل 1,000',
+                description: 'متابعين عرب بوت لحسابات تويتر - فوري - بدون ضمان',
+                pricePerThousand: 30,
+                minQuantity: 100,
+                maxQuantity: 100000,
+                features: ['متابعين عرب', 'بوت سريع', 'فوري', 'بدون ضمان', '30 جنيه لكل 1,000']
+            },
+            'arab_followers_real_24': {
+                name: 'متابعين تويتر – عرب – حقيقيين | خلال 24 س | ضمان 30 يوم | 110 جنيه لكل 1,000',
+                description: 'متابعين عرب حقيقيون لحسابات تويتر - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 110,
+                minQuantity: 100,
+                maxQuantity: 50000,
+                features: ['متابعين عرب', 'حقيقيون', 'خلال 24 ساعة', 'ضمان 30 يوم', '110 جنيه لكل 1,000']
+            },
+            'arab_followers_premium': {
+                name: 'متابعين تويتر – عرب – حقيقيين Premium | خلال 48 س | ضمان 90 يوم | 230 جنيه لكل 1,000',
+                description: 'متابعين عرب حقيقيون مميزون لحسابات تويتر - خلال 48 ساعة - ضمان 90 يوم',
+                pricePerThousand: 230,
+                minQuantity: 100,
+                maxQuantity: 25000,
+                features: ['متابعين عرب', 'حقيقيون Premium', 'خلال 48 ساعة', 'ضمان 90 يوم', '230 جنيه لكل 1,000']
+            },
+            'foreign_followers_bot': {
+                name: 'متابعين تويتر – أجانب – بوت | فوري | بدون ضمان | 25 جنيه لكل 1,000',
+                description: 'متابعين أجانب بوت لحسابات تويتر - فوري - بدون ضمان',
+                pricePerThousand: 25,
+                minQuantity: 100,
+                maxQuantity: 100000,
+                features: ['متابعين أجانب', 'بوت سريع', 'فوري', 'بدون ضمان', '25 جنيه لكل 1,000']
+            },
+            'foreign_followers_real_24': {
+                name: 'متابعين تويتر – أجانب – حقيقيين | خلال 24 س | ضمان 30 يوم | 90 جنيه لكل 1,000',
+                description: 'متابعين أجانب حقيقيون لحسابات تويتر - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 90,
+                minQuantity: 100,
+                maxQuantity: 50000,
+                features: ['متابعين أجانب', 'حقيقيون', 'خلال 24 ساعة', 'ضمان 30 يوم', '90 جنيه لكل 1,000']
+            },
+            'foreign_followers_premium': {
+                name: 'متابعين تويتر – أجانب – حقيقيين Premium | خلال 48-72 س | ضمان 90 يوم | 210 جنيه لكل 1,000',
+                description: 'متابعين أجانب حقيقيون مميزون لحسابات تويتر - خلال 48-72 ساعة - ضمان 90 يوم',
+                pricePerThousand: 210,
+                minQuantity: 100,
+                maxQuantity: 25000,
+                features: ['متابعين أجانب', 'حقيقيون Premium', 'خلال 48-72 ساعة', 'ضمان 90 يوم', '210 جنيه لكل 1,000']
+            },
+            'arab_likes_bot': {
+                name: 'لايكات تويتر – عرب – بوت | فوري | بدون ضمان | 35 جنيه لكل 1,000',
+                description: 'لايكات عرب بوت لتغريدات تويتر - فوري - بدون ضمان',
+                pricePerThousand: 35,
+                minQuantity: 50,
+                maxQuantity: 100000,
+                features: ['لايكات عرب', 'بوت سريع', 'فوري', 'بدون ضمان', '35 جنيه لكل 1,000']
+            },
+            'arab_likes_real_24': {
+                name: 'لايكات تويتر – عرب – حقيقيين | خلال 24 س | ضمان 30 يوم | 100 جنيه لكل 1,000',
+                description: 'لايكات عرب حقيقية لتغريدات تويتر - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 100,
+                minQuantity: 50,
+                maxQuantity: 50000,
+                features: ['لايكات عرب', 'حقيقية', 'خلال 24 ساعة', 'ضمان 30 يوم', '100 جنيه لكل 1,000']
+            },
+            'arab_likes_premium': {
+                name: 'لايكات تويتر – عرب – حقيقيين Premium | خلال 48 س | ضمان 90 يوم | 210 جنيه لكل 1,000',
+                description: 'لايكات عرب حقيقيون مميزون لتغريدات تويتر - خلال 48 ساعة - ضمان 90 يوم',
+                pricePerThousand: 210,
+                minQuantity: 50,
+                maxQuantity: 25000,
+                features: ['لايكات عرب', 'حقيقيون Premium', 'خلال 48 ساعة', 'ضمان 90 يوم', '210 جنيه لكل 1,000']
+            },
+            'foreign_likes_bot': {
+                name: 'لايكات تويتر – أجانب – بوت | فوري | بدون ضمان | 30 جنيه لكل 1,000',
+                description: 'لايكات أجانب بوت لتغريدات تويتر - فوري - بدون ضمان',
+                pricePerThousand: 30,
+                minQuantity: 50,
+                maxQuantity: 100000,
+                features: ['لايكات أجانب', 'بوت سريع', 'فوري', 'بدون ضمان', '30 جنيه لكل 1,000']
+            },
+            'foreign_likes_real_24': {
+                name: 'لايكات تويتر – أجانب – حقيقيين | خلال 24 س | ضمان 30 يوم | 85 جنيه لكل 1,000',
+                description: 'لايكات أجانب حقيقية لتغريدات تويتر - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 85,
+                minQuantity: 50,
+                maxQuantity: 50000,
+                features: ['لايكات أجانب', 'حقيقية', 'خلال 24 ساعة', 'ضمان 30 يوم', '85 جنيه لكل 1,000']
+            },
+            'foreign_likes_premium': {
+                name: 'لايكات تويتر – أجانب – حقيقيين Premium | خلال 48-72 س | ضمان 90 يوم | 190 جنيه لكل 1,000',
+                description: 'لايكات أجانب حقيقيون مميزون لتغريدات تويتر - خلال 48-72 ساعة - ضمان 90 يوم',
+                pricePerThousand: 190,
+                minQuantity: 50,
+                maxQuantity: 25000,
+                features: ['لايكات أجانب', 'حقيقيون Premium', 'خلال 48-72 ساعة', 'ضمان 90 يوم', '190 جنيه لكل 1,000']
+            },
+            'arab_views_bot': {
+                name: 'مشاهدات تويتر – عرب – بوت | فوري | بدون ضمان | 25 جنيه لكل 1,000',
+                description: 'مشاهدات عرب بوت لتغريدات تويتر - فوري - بدون ضمان',
+                pricePerThousand: 25,
+                minQuantity: 1000,
+                maxQuantity: 1000000,
+                features: ['مشاهدات عرب', 'بوت سريع', 'فوري', 'بدون ضمان', '25 جنيه لكل 1,000']
+            },
+            'arab_views_real_24': {
+                name: 'مشاهدات تويتر – عرب – حقيقيين | خلال 24 س | ضمان 30 يوم | 70 جنيه لكل 1,000',
+                description: 'مشاهدات عرب حقيقية لتغريدات تويتر - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 70,
+                minQuantity: 1000,
+                maxQuantity: 500000,
+                features: ['مشاهدات عرب', 'حقيقية', 'خلال 24 ساعة', 'ضمان 30 يوم', '70 جنيه لكل 1,000']
+            },
+            'arab_views_premium': {
+                name: 'مشاهدات تويتر – عرب – حقيقيين Premium | خلال 48 س | ضمان 90 يوم | 140 جنيه لكل 1,000',
+                description: 'مشاهدات عرب حقيقيون مميزون لتغريدات تويتر - خلال 48 ساعة - ضمان 90 يوم',
+                pricePerThousand: 140,
+                minQuantity: 1000,
+                maxQuantity: 250000,
+                features: ['مشاهدات عرب', 'حقيقيون Premium', 'خلال 48 ساعة', 'ضمان 90 يوم', '140 جنيه لكل 1,000']
+            },
+            'foreign_views_bot': {
+                name: 'مشاهدات تويتر – أجانب – بوت | فوري | بدون ضمان | 20 جنيه لكل 1,000',
+                description: 'مشاهدات أجانب بوت لتغريدات تويتر - فوري - بدون ضمان',
+                pricePerThousand: 20,
+                minQuantity: 1000,
+                maxQuantity: 1000000,
+                features: ['مشاهدات أجانب', 'بوت سريع', 'فوري', 'بدون ضمان', '20 جنيه لكل 1,000']
+            },
+            'foreign_views_real_24': {
+                name: 'مشاهدات تويتر – أجانب – حقيقيين | خلال 24 س | ضمان 30 يوم | 60 جنيه لكل 1,000',
+                description: 'مشاهدات أجانب حقيقية لتغريدات تويتر - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 60,
+                minQuantity: 1000,
+                maxQuantity: 500000,
+                features: ['مشاهدات أجانب', 'حقيقية', 'خلال 24 ساعة', 'ضمان 30 يوم', '60 جنيه لكل 1,000']
+            },
+            'foreign_views_premium': {
+                name: 'مشاهدات تويتر – أجانب – حقيقيين Premium | خلال 48-72 س | ضمان 90 يوم | 130 جنيه لكل 1,000',
+                description: 'مشاهدات أجانب حقيقيون مميزون لتغريدات تويتر - خلال 48-72 ساعة - ضمان 90 يوم',
+                pricePerThousand: 130,
+                minQuantity: 1000,
+                maxQuantity: 250000,
+                features: ['مشاهدات أجانب', 'حقيقيون Premium', 'خلال 48-72 ساعة', 'ضمان 90 يوم', '130 جنيه لكل 1,000']
+            },
+            'retweets_bot': {
+                name: 'ريتويت تويتر – بوت | فوري | بدون ضمان | 40 جنيه لكل 1,000',
+                description: 'ريتويتات بوت لتغريدات تويتر - فوري - بدون ضمان',
+                pricePerThousand: 40,
+                minQuantity: 50,
+                maxQuantity: 100000,
+                features: ['ريتويتات بوت', 'فوري', 'بدون ضمان', '40 جنيه لكل 1,000']
+            },
+            'retweets_real_24': {
+                name: 'ريتويت تويتر – حقيقيين | خلال 24 س | ضمان 30 يوم | 120 جنيه لكل 1,000',
+                description: 'ريتويتات حقيقية لتغريدات تويتر - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 120,
+                minQuantity: 50,
+                maxQuantity: 50000,
+                features: ['ريتويتات حقيقية', 'خلال 24 ساعة', 'ضمان 30 يوم', '120 جنيه لكل 1,000']
+            },
+            'retweets_premium': {
+                name: 'ريتويت تويتر – حقيقيين Premium | خلال 48-72 س | ضمان 90 يوم | 240 جنيه لكل 1,000',
+                description: 'ريتويتات حقيقية مميزة لتغريدات تويتر - خلال 48-72 ساعة - ضمان 90 يوم',
+                pricePerThousand: 240,
+                minQuantity: 50,
+                maxQuantity: 25000,
+                features: ['ريتويتات حقيقية Premium', 'خلال 48-72 ساعة', 'ضمان 90 يوم', '240 جنيه لكل 1,000']
+            },
+            'arab_comments_bot': {
+                name: 'تعليقات تويتر – عرب – بوت | فوري | بدون ضمان | 60 جنيه لكل 1,000',
+                description: 'تعليقات عرب بوت لتغريدات تويتر - فوري - بدون ضمان',
+                pricePerThousand: 60,
+                minQuantity: 50,
+                maxQuantity: 10000,
+                features: ['تعليقات عرب', 'بوت سريع', 'فوري', 'بدون ضمان', '60 جنيه لكل 1,000']
+            },
+            'arab_comments_real_24_48': {
+                name: 'تعليقات تويتر – عرب – حقيقيين | خلال 24-48 س | ضمان 30 يوم | 180 جنيه لكل 1,000',
+                description: 'تعليقات عرب حقيقية لتغريدات تويتر - خلال 24-48 ساعة - ضمان 30 يوم',
+                pricePerThousand: 180,
+                minQuantity: 50,
+                maxQuantity: 5000,
+                features: ['تعليقات عرب', 'حقيقية', 'خلال 24-48 ساعة', 'ضمان 30 يوم', '180 جنيه لكل 1,000']
+            },
+            'arab_comments_custom': {
+                name: 'تعليقات تويتر – عرب – حقيقيين مخصصة | محتوى محدد | 300 جنيه لكل 1,000',
+                description: 'تعليقات عرب حقيقية مخصصة لتغريدات تويتر - محتوى محدد',
+                pricePerThousand: 300,
+                minQuantity: 50,
+                maxQuantity: 2500,
+                features: ['تعليقات عرب', 'حقيقية مخصصة', 'محتوى محدد', '300 جنيه لكل 1,000']
+            },
+            'foreign_comments_bot': {
+                name: 'تعليقات تويتر – أجانب – بوت | فوري | بدون ضمان | 55 جنيه لكل 1,000',
+                description: 'تعليقات أجانب بوت لتغريدات تويتر - فوري - بدون ضمان',
+                pricePerThousand: 55,
+                minQuantity: 50,
+                maxQuantity: 10000,
+                features: ['تعليقات أجانب', 'بوت سريع', 'فوري', 'بدون ضمان', '55 جنيه لكل 1,000']
+            },
+            'foreign_comments_real_24_48': {
+                name: 'تعليقات تويتر – أجانب – حقيقيين | خلال 24-48 س | ضمان 30 يوم | 160 جنيه لكل 1,000',
+                description: 'تعليقات أجانب حقيقية لتغريدات تويتر - خلال 24-48 ساعة - ضمان 30 يوم',
+                pricePerThousand: 160,
+                minQuantity: 50,
+                maxQuantity: 5000,
+                features: ['تعليقات أجانب', 'حقيقية', 'خلال 24-48 ساعة', 'ضمان 30 يوم', '160 جنيه لكل 1,000']
+            },
+            'impressions_bot': {
+                name: 'انطباعات تويتر – بوت | فوري | بدون ضمان | 30 جنيه لكل 1,000',
+                description: 'انطباعات بوت لتغريدات تويتر - فوري - بدون ضمان',
+                pricePerThousand: 30,
+                minQuantity: 1000,
+                maxQuantity: 1000000,
+                features: ['انطباعات بوت', 'فوري', 'بدون ضمان', '30 جنيه لكل 1,000']
+            },
+            'impressions_real_24': {
+                name: 'انطباعات تويتر – حقيقيين | خلال 24 س | ضمان 30 يوم | 90 جنيه لكل 1,000',
+                description: 'انطباعات حقيقية لتغريدات تويتر - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 90,
+                minQuantity: 1000,
+                maxQuantity: 500000,
+                features: ['انطباعات حقيقية', 'خلال 24 ساعة', 'ضمان 30 يوم', '90 جنيه لكل 1,000']
+            },
+            'mentions_bot': {
+                name: 'منشن تويتر – بوت | فوري | بدون ضمان | 50 جنيه لكل 1,000',
+                description: 'منشنات بوت لتغريدات تويتر - فوري - بدون ضمان',
+                pricePerThousand: 50,
+                minQuantity: 50,
+                maxQuantity: 10000,
+                features: ['منشنات بوت', 'فوري', 'بدون ضمان', '50 جنيه لكل 1,000']
+            },
+            'mentions_real_24': {
+                name: 'منشن تويتر – حقيقيين | خلال 24 س | ضمان 30 يوم | 140 جنيه لكل 1,000',
+                description: 'منشنات حقيقية لتغريدات تويتر - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 140,
+                minQuantity: 50,
+                maxQuantity: 5000,
+                features: ['منشنات حقيقية', 'خلال 24 ساعة', 'ضمان 30 يوم', '140 جنيه لكل 1,000']
+            }
+        }
+    },
+    youtube: {
+        name: 'يوتيوب',
+        icon: '📺',
+        services: {
+            'arab_subscribers_bot': {
+                name: 'مشتركين يوتيوب – عرب – بوت | فوري | بدون ضمان | 55 جنيه لكل 1,000',
+                description: 'مشتركين عرب بوت لقنوات يوتيوب - فوري - بدون ضمان',
+                pricePerThousand: 55,
+                minQuantity: 1000,
+                maxQuantity: 100000,
+                features: ['مشتركين عرب', 'بوت سريع', 'فوري', 'بدون ضمان', '55 جنيه لكل 1,000']
+            },
+            'arab_subscribers_real_24': {
+                name: 'مشتركين يوتيوب – عرب – حقيقيين | خلال 24 س | ضمان 30 يوم | 150 جنيه لكل 1,000',
+                description: 'مشتركين عرب حقيقيين لقنوات يوتيوب - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 150,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['مشتركين عرب', 'حقيقيون', 'خلال 24 ساعة', 'ضمان 30 يوم', '150 جنيه لكل 1,000']
+            },
+            'arab_subscribers_real_48': {
+                name: 'مشتركين يوتيوب – عرب – حقيقيين | خلال 48 س | ضمان 90 يوم | 220 جنيه لكل 1,000',
+                description: 'مشتركين عرب حقيقيين لقنوات يوتيوب - خلال 48 ساعة - ضمان 90 يوم',
+                pricePerThousand: 220,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['مشتركين عرب', 'حقيقيون', 'خلال 48 ساعة', 'ضمان 90 يوم', '220 جنيه لكل 1,000']
+            },
+            'arab_subscribers_premium': {
+                name: 'مشتركين يوتيوب – عرب – حقيقيين Premium | خلال 48-72 س | ضمان سنة | 400 جنيه لكل 1,000',
+                description: 'مشتركين عرب حقيقيون مميزون لقنوات يوتيوب - خلال 48-72 ساعة - ضمان سنة',
+                pricePerThousand: 400,
+                minQuantity: 1000,
+                maxQuantity: 25000,
+                features: ['مشتركين عرب', 'حقيقيون Premium', 'خلال 48-72 ساعة', 'ضمان سنة', '400 جنيه لكل 1,000']
+            },
+            'foreign_subscribers_bot': {
+                name: 'مشتركين يوتيوب – أجانب – بوت | فوري | بدون ضمان | 45 جنيه لكل 1,000',
+                description: 'مشتركين أجانب بوت لقنوات يوتيوب - فوري - بدون ضمان',
+                pricePerThousand: 45,
+                minQuantity: 1000,
+                maxQuantity: 100000,
+                features: ['مشتركين أجانب', 'بوت سريع', 'فوري', 'بدون ضمان', '45 جنيه لكل 1,000']
+            },
+            'foreign_subscribers_real_24': {
+                name: 'مشتركين يوتيوب – أجانب – حقيقيين | خلال 24 س | ضمان 30 يوم | 120 جنيه لكل 1,000',
+                description: 'مشتركين أجانب حقيقيون لقنوات يوتيوب - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 120,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['مشتركين أجانب', 'حقيقيون', 'خلال 24 ساعة', 'ضمان 30 يوم', '120 جنيه لكل 1,000']
+            },
+            'foreign_subscribers_premium': {
+                name: 'مشتركين يوتيوب – أجانب – حقيقيين Premium | خلال 48-72 س | ضمان سنة | 350 جنيه لكل 1,000',
+                description: 'مشتركين أجانب حقيقيون مميزون لقنوات يوتيوب - خلال 48-72 ساعة - ضمان سنة',
+                pricePerThousand: 350,
+                minQuantity: 1000,
+                maxQuantity: 25000,
+                features: ['مشتركين أجانب', 'حقيقيون Premium', 'خلال 48-72 ساعة', 'ضمان سنة', '350 جنيه لكل 1,000']
+            },
+            'arab_views_bot': {
+                name: 'مشاهدات يوتيوب – عرب – بوت | فوري | بدون ضمان | 25 جنيه لكل 1,000',
+                description: 'مشاهدات عرب بوت لفيديوهات يوتيوب - فوري - بدون ضمان',
+                pricePerThousand: 25,
+                minQuantity: 1000,
+                maxQuantity: 1000000,
+                features: ['مشاهدات عرب', 'بوت سريع', 'فوري', 'بدون ضمان', '25 جنيه لكل 1,000']
+            },
+            'arab_views_real_24': {
+                name: 'مشاهدات يوتيوب – عرب – حقيقيين | خلال 24 س | ضمان 30 يوم | 60 جنيه لكل 1,000',
+                description: 'مشاهدات عرب حقيقية لفيديوهات يوتيوب - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 60,
+                minQuantity: 1000,
+                maxQuantity: 500000,
+                features: ['مشاهدات عرب', 'حقيقية', 'خلال 24 ساعة', 'ضمان 30 يوم', '60 جنيه لكل 1,000']
+            },
+            'arab_views_real_48': {
+                name: 'مشاهدات يوتيوب – عرب – حقيقيين | خلال 48 س | ضمان 90 يوم | 90 جنيه لكل 1,000',
+                description: 'مشاهدات عرب حقيقية لفيديوهات يوتيوب - خلال 48 ساعة - ضمان 90 يوم',
+                pricePerThousand: 90,
+                minQuantity: 1000,
+                maxQuantity: 500000,
+                features: ['مشاهدات عرب', 'حقيقية', 'خلال 48 ساعة', 'ضمان 90 يوم', '90 جنيه لكل 1,000']
+            },
+            'arab_views_premium': {
+                name: 'مشاهدات يوتيوب – عرب – حقيقيين Premium | مدة مشاهدة عالية | 160 جنيه لكل 1,000',
+                description: 'مشاهدات عرب حقيقية مميزة لفيديوهات يوتيوب - مدة مشاهدة عالية',
+                pricePerThousand: 160,
+                minQuantity: 1000,
+                maxQuantity: 250000,
+                features: ['مشاهدات عرب', 'حقيقية Premium', 'مدة مشاهدة عالية', '160 جنيه لكل 1,000']
+            },
+            'foreign_views_bot': {
+                name: 'مشاهدات يوتيوب – أجانب – بوت | فوري | بدون ضمان | 20 جنيه لكل 1,000',
+                description: 'مشاهدات أجانب بوت لفيديوهات يوتيوب - فوري - بدون ضمان',
+                pricePerThousand: 20,
+                minQuantity: 1000,
+                maxQuantity: 1000000,
+                features: ['مشاهدات أجانب', 'بوت سريع', 'فوري', 'بدون ضمان', '20 جنيه لكل 1,000']
+            },
+            'foreign_views_real_24': {
+                name: 'مشاهدات يوتيوب – أجانب – حقيقيين | خلال 24 س | ضمان 30 يوم | 50 جنيه لكل 1,000',
+                description: 'مشاهدات أجانب حقيقية لفيديوهات يوتيوب - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 50,
+                minQuantity: 1000,
+                maxQuantity: 500000,
+                features: ['مشاهدات أجانب', 'حقيقية', 'خلال 24 ساعة', 'ضمان 30 يوم', '50 جنيه لكل 1,000']
+            },
+            'foreign_views_premium': {
+                name: 'مشاهدات يوتيوب – أجانب – حقيقيين Premium | مدة مشاهدة عالية | 140 جنيه لكل 1,000',
+                description: 'مشاهدات أجانب حقيقية مميزة لفيديوهات يوتيوب - مدة مشاهدة عالية',
+                pricePerThousand: 140,
+                minQuantity: 1000,
+                maxQuantity: 250000,
+                features: ['مشاهدات أجانب', 'حقيقية Premium', 'مدة مشاهدة عالية', '140 جنيه لكل 1,000']
+            },
+            'arab_likes_bot': {
+                name: 'لايكات يوتيوب – عرب – بوت | فوري | بدون ضمان | 40 جنيه لكل 1,000',
+                description: 'لايكات عرب بوت لفيديوهات يوتيوب - فوري - بدون ضمان',
+                pricePerThousand: 40,
+                minQuantity: 1000,
+                maxQuantity: 100000,
+                features: ['لايكات عرب', 'بوت سريع', 'فوري', 'بدون ضمان', '40 جنيه لكل 1,000']
+            },
+            'arab_likes_real_24': {
+                name: 'لايكات يوتيوب – عرب – حقيقيين | خلال 24 س | ضمان 30 يوم | 110 جنيه لكل 1,000',
+                description: 'لايكات عرب حقيقية لفيديوهات يوتيوب - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 110,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['لايكات عرب', 'حقيقية', 'خلال 24 ساعة', 'ضمان 30 يوم', '110 جنيه لكل 1,000']
+            },
+            'arab_likes_premium': {
+                name: 'لايكات يوتيوب – عرب – حقيقيين Premium | خلال 48 س | ضمان 90 يوم | 220 جنيه لكل 1,000',
+                description: 'لايكات عرب حقيقيون مميزون لفيديوهات يوتيوب - خلال 48 ساعة - ضمان 90 يوم',
+                pricePerThousand: 220,
+                minQuantity: 1000,
+                maxQuantity: 25000,
+                features: ['لايكات عرب', 'حقيقيون Premium', 'خلال 48 ساعة', 'ضمان 90 يوم', '220 جنيه لكل 1,000']
+            },
+            'foreign_likes_bot': {
+                name: 'لايكات يوتيوب – أجانب – بوت | فوري | بدون ضمان | 35 جنيه لكل 1,000',
+                description: 'لايكات أجانب بوت لفيديوهات يوتيوب - فوري - بدون ضمان',
+                pricePerThousand: 35,
+                minQuantity: 1000,
+                maxQuantity: 100000,
+                features: ['لايكات أجانب', 'بوت سريع', 'فوري', 'بدون ضمان', '35 جنيه لكل 1,000']
+            },
+            'foreign_likes_real_24': {
+                name: 'لايكات يوتيوب – أجانب – حقيقيين | خلال 24 س | ضمان 30 يوم | 95 جنيه لكل 1,000',
+                description: 'لايكات أجانب حقيقية لفيديوهات يوتيوب - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 95,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['لايكات أجانب', 'حقيقية', 'خلال 24 ساعة', 'ضمان 30 يوم', '95 جنيه لكل 1,000']
+            },
+            'foreign_likes_premium': {
+                name: 'لايكات يوتيوب – أجانب – حقيقيين Premium | خلال 48-72 س | ضمان 90 يوم | 200 جنيه لكل 1,000',
+                description: 'لايكات أجانب حقيقيون مميزون لفيديوهات يوتيوب - خلال 48-72 ساعة - ضمان 90 يوم',
+                pricePerThousand: 200,
+                minQuantity: 1000,
+                maxQuantity: 25000,
+                features: ['لايكات أجانب', 'حقيقيون Premium', 'خلال 48-72 ساعة', 'ضمان 90 يوم', '200 جنيه لكل 1,000']
+            },
+            'arab_comments_bot': {
+                name: 'تعليقات يوتيوب – عرب – بوت | فوري | بدون ضمان | 70 جنيه لكل 1,000',
+                description: 'تعليقات عرب بوت لفيديوهات يوتيوب - فوري - بدون ضمان',
+                pricePerThousand: 70,
+                minQuantity: 100,
+                maxQuantity: 10000,
+                features: ['تعليقات عرب', 'بوت سريع', 'فوري', 'بدون ضمان', '70 جنيه لكل 1,000']
+            },
+            'arab_comments_real_24': {
+                name: 'تعليقات يوتيوب – عرب – حقيقيين | خلال 24 س | ضمان 30 يوم | 200 جنيه لكل 1,000',
+                description: 'تعليقات عرب حقيقية لفيديوهات يوتيوب - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 200,
+                minQuantity: 100,
+                maxQuantity: 5000,
+                features: ['تعليقات عرب', 'حقيقية', 'خلال 24 ساعة', 'ضمان 30 يوم', '200 جنيه لكل 1,000']
+            },
+            'arab_comments_custom': {
+                name: 'تعليقات يوتيوب – عرب – حقيقيين مخصصة | محتوى مخصص | 350 جنيه لكل 1,000',
+                description: 'تعليقات عرب حقيقية مخصصة لفيديوهات يوتيوب - محتوى مخصص',
+                pricePerThousand: 350,
+                minQuantity: 100,
+                maxQuantity: 2500,
+                features: ['تعليقات عرب', 'حقيقية مخصصة', 'محتوى مخصص', '350 جنيه لكل 1,000']
+            },
+            'foreign_comments_bot': {
+                name: 'تعليقات يوتيوب – أجانب – بوت | فوري | بدون ضمان | 60 جنيه لكل 1,000',
+                description: 'تعليقات أجانب بوت لفيديوهات يوتيوب - فوري - بدون ضمان',
+                pricePerThousand: 60,
+                minQuantity: 100,
+                maxQuantity: 10000,
+                features: ['تعليقات أجانب', 'بوت سريع', 'فوري', 'بدون ضمان', '60 جنيه لكل 1,000']
+            },
+            'foreign_comments_real_24': {
+                name: 'تعليقات يوتيوب – أجانب – حقيقيين | خلال 24-48 س | ضمان 30 يوم | 180 جنيه لكل 1,000',
+                description: 'تعليقات أجانب حقيقية لفيديوهات يوتيوب - خلال 24-48 ساعة - ضمان 30 يوم',
+                pricePerThousand: 180,
+                minQuantity: 100,
+                maxQuantity: 5000,
+                features: ['تعليقات أجانب', 'حقيقية', 'خلال 24-48 ساعة', 'ضمان 30 يوم', '180 جنيه لكل 1,000']
+            },
+            'watch_hours_real': {
+                name: 'ساعات مشاهدة يوتيوب – حقيقيين | تنفيذ تدريجي | ضمان القبول | 1,200 جنيه لكل 1,000 ساعة',
+                description: 'ساعات مشاهدة حقيقية لفيديوهات يوتيوب - تنفيذ تدريجي - ضمان القبول',
+                pricePerThousand: 1200,
+                minQuantity: 100,
+                maxQuantity: 10000,
+                features: ['ساعات مشاهدة حقيقية', 'تنفيذ تدريجي', 'ضمان القبول', '1,200 جنيه لكل 1,000 ساعة']
+            },
+            'watch_hours_premium': {
+                name: 'ساعات مشاهدة يوتيوب Premium | حسابات قوية | ضمان عدم الخصم | 2,000 جنيه لكل 1,000 ساعة',
+                description: 'ساعات مشاهدة مميزة لفيديوهات يوتيوب - حسابات قوية - ضمان عدم الخصم',
+                pricePerThousand: 2000,
+                minQuantity: 100,
+                maxQuantity: 5000,
+                features: ['ساعات مشاهدة Premium', 'حسابات قوية', 'ضمان عدم الخصم', '2,000 جنيه لكل 1,000 ساعة']
+            },
+            'shares_bot': {
+                name: 'مشاركات يوتيوب – بوت | فوري | بدون ضمان | 35 جنيه لكل 1,000',
+                description: 'مشاركات بوت لفيديوهات يوتيوب - فوري - بدون ضمان',
+                pricePerThousand: 35,
+                minQuantity: 1000,
+                maxQuantity: 100000,
+                features: ['مشاركات بوت', 'فوري', 'بدون ضمان', '35 جنيه لكل 1,000']
+            },
+            'shares_real': {
+                name: 'مشاركات يوتيوب – حقيقيين | خلال 24 س | ضمان 30 يوم | 100 جنيه لكل 1,000',
+                description: 'مشاركات حقيقية لفيديوهات يوتيوب - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 100,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['مشاركات حقيقية', 'خلال 24 ساعة', 'ضمان 30 يوم', '100 جنيه لكل 1,000']
+            }
+        }
+    },
+    tiktok: {
+        name: 'تيك توك',
+        icon: '🎵',
+        services: {
+            'followers-arab-instant': {
+                name: 'متابعين عرب تيكتوك - حقيقين | فوري | بدون ضمان | 60 جنية لكل 1000',
+                description: 'متابعين عرب تيكتوك حقيقين فوري بدون ضمان',
+                pricePerThousand: 60,
+                minQuantity: 100,
+                maxQuantity: 50000,
+                features: ['متابعين عرب', 'حقيقين', 'فوري', 'بدون ضمان', '60 جنية لكل 1000']
+            },
+            'followers-arab-guaranteed': {
+                name: 'متابعين عرب تيكتوك - حقيقين | خلال 24 ساعة | ضمان 30 يوم | 110 جنية لكل 1000',
+                description: 'متابعين عرب تيكتوك حقيقين خلال 24 ساعة ضمان 30 يوم',
+                pricePerThousand: 110,
+                minQuantity: 100,
+                maxQuantity: 100000,
+                features: ['متابعين عرب', 'حقيقين', 'خلال 24 ساعة', 'ضمان 30 يوم', '110 جنية لكل 1000']
+            },
+            'followers-arab-48hours': {
+                name: 'متابعين عرب تيكتوك - حقيقين | خلال 48 ساعة | ضمان 30 يوم | 130 جنية لكل 1000',
+                description: 'متابعين عرب تيكتوك حقيقين خلال 48 ساعة ضمان 30 يوم',
+                pricePerThousand: 130,
+                minQuantity: 100,
+                maxQuantity: 100000,
+                features: ['متابعين عرب', 'حقيقين', 'خلال 48 ساعة', 'ضمان 30 يوم', '130 جنية لكل 1000']
+            },
+            'followers-arab-48hours-year': {
+                name: 'متابعين عرب تيكتوك - حقيقين | خلال 48 ساعة | ضمان سنة | 220 جنية لكل 1000',
+                description: 'متابعين عرب تيكتوك حقيقين خلال 48 ساعة ضمان سنة',
+                pricePerThousand: 220,
+                minQuantity: 100,
+                maxQuantity: 100000,
+                features: ['متابعين عرب', 'حقيقين', 'خلال 48 ساعة', 'ضمان سنة', '220 جنية لكل 1000']
+            },
+            'followers-arab-premium': {
+                name: 'متابعين عرب تيكتوك - حقيقين Premium | خلال 48 ساعة | ضمان مدى الحياة | 450 جنية لكل 1000',
+                description: 'متابعين عرب تيكتوك حقيقين Premium خلال 48 ساعة ضمان مدى الحياة',
+                pricePerThousand: 450,
+                minQuantity: 100,
+                maxQuantity: 100000,
+                features: ['متابعين عرب', 'حقيقين Premium', 'خلال 48 ساعة', 'ضمان مدى الحياة', '450 جنية لكل 1000']
+            },
+            'followers-foreign-instant': {
+                name: 'متابعين اجانب تيكتوك - حقيقين | فوري | بدون ضمان | 50 جنية لكل 1000',
+                description: 'متابعين اجانب تيكتوك حقيقين فوري بدون ضمان',
+                pricePerThousand: 50,
+                minQuantity: 100,
+                maxQuantity: 50000,
+                features: ['متابعين اجانب', 'حقيقين', 'فوري', 'بدون ضمان', '50 جنية لكل 1000']
+            },
+            'followers-foreign-24hours': {
+                name: 'متابعين اجانب تيكتوك - حقيقين | خلال 24 ساعة | ضمان 30 يوم | 70 جنية لكل 1000',
+                description: 'متابعين اجانب تيكتوك حقيقين خلال 24 ساعة ضمان 30 يوم',
+                pricePerThousand: 70,
+                minQuantity: 100,
+                maxQuantity: 100000,
+                features: ['متابعين اجانب', 'حقيقين', 'خلال 24 ساعة', 'ضمان 30 يوم', '70 جنية لكل 1000']
+            },
+            'followers-foreign-48hours': {
+                name: 'متابعين اجانب تيكتوك - حقيقين | خلال 48 ساعة | ضمان 30 يوم | 100 جنية لكل 1000',
+                description: 'متابعين اجانب تيكتوك حقيقين خلال 48 ساعة ضمان 30 يوم',
+                pricePerThousand: 100,
+                minQuantity: 100,
+                maxQuantity: 100000,
+                features: ['متابعين اجانب', 'حقيقين', 'خلال 48 ساعة', 'ضمان 30 يوم', '100 جنية لكل 1000']
+            },
+            'followers-foreign-48hours-year': {
+                name: 'متابعين اجانب تيكتوك - حقيقين | خلال 48 ساعة | ضمان سنة | 200 جنية لكل 1000',
+                description: 'متابعين اجانب تيكتوك حقيقين خلال 48 ساعة ضمان سنة',
+                pricePerThousand: 200,
+                minQuantity: 100,
+                maxQuantity: 100000,
+                features: ['متابعين اجانب', 'حقيقين', 'خلال 48 ساعة', 'ضمان سنة', '200 جنية لكل 1000']
+            },
+            'followers-foreign-premium': {
+                name: 'متابعين اجانب تيكتوك - حقيقين premium | خلال 48 ساعة | ضمان مدى الحياة | 450 جنية لكل 1000',
+                description: 'متابعين اجانب تيكتوك حقيقين premium خلال 48 ساعة ضمان مدى الحياة',
+                pricePerThousand: 450,
+                minQuantity: 100,
+                maxQuantity: 100000,
+                features: ['متابعين اجانب', 'حقيقين premium', 'خلال 48 ساعة', 'ضمان مدى الحياة', '450 جنية لكل 1000']
+            },
+            'followers-bot-instant': {
+                name: 'متابعين عرب تيكتوك - بوت | فوري | بدون ضمان | 20 جنية لكل 1000',
+                description: 'متابعين عرب تيكتوك بوت فوري بدون ضمان',
+                pricePerThousand: 20,
+                minQuantity: 100,
+                maxQuantity: 100000,
+                features: ['متابعين عرب', 'بوت', 'فوري', 'بدون ضمان', '20 جنية لكل 1000']
+            },
+            'followers-bot-24hours': {
+                name: 'متابعين عرب تيكتوك - بوت | خلال 24 ساعة | بدون ضمان | 25 جنية لكل 1000',
+                description: 'متابعين عرب تيكتوك بوت خلال 24 ساعة بدون ضمان',
+                pricePerThousand: 25,
+                minQuantity: 100,
+                maxQuantity: 100000,
+                features: ['متابعين عرب', 'بوت', 'خلال 24 ساعة', 'بدون ضمان', '25 جنية لكل 1000']
+            },
+            'followers-bot-48hours': {
+                name: 'متابعين عرب تيكتوك - بوت | خلال 48 ساعة | ضمان 7 ايام | 35 جنية لكل 1000',
+                description: 'متابعين عرب تيكتوك بوت خلال 48 ساعة ضمان 7 ايام',
+                pricePerThousand: 35,
+                minQuantity: 100,
+                maxQuantity: 100000,
+                features: ['متابعين عرب', 'بوت', 'خلال 48 ساعة', 'ضمان 7 ايام', '35 جنية لكل 1000']
+            },
+            'followers-bot-48hours-30days': {
+                name: 'متابعين عرب تيكتوك - بوت | خلال 48 ساعة | ضمان 30 يوم | 50 جنية لكل 1000',
+                description: 'متابعين عرب تيكتوك بوت خلال 48 ساعة ضمان 30 يوم',
+                pricePerThousand: 50,
+                minQuantity: 100,
+                maxQuantity: 100000,
+                features: ['متابعين عرب', 'بوت', 'خلال 48 ساعة', 'ضمان 30 يوم', '50 جنية لكل 1000']
+            },
+            'followers-foreign-bot-instant': {
+                name: 'متابعين اجانب تيكتوك - بوت | فوري | بدون ضمان | 15 جنية لكل 1000',
+                description: 'متابعين اجانب تيكتوك بوت فوري بدون ضمان',
+                pricePerThousand: 15,
+                minQuantity: 100,
+                maxQuantity: 100000,
+                features: ['متابعين اجانب', 'بوت', 'فوري', 'بدون ضمان', '15 جنية لكل 1000']
+            },
+            'followers-foreign-bot-24hours': {
+                name: 'متابعين اجانب تيكتوك - بوت | خلال 24 ساعة | بدون ضمان | 20 جنية لكل 1000',
+                description: 'متابعين اجانب تيكتوك بوت خلال 24 ساعة بدون ضمان',
+                pricePerThousand: 20,
+                minQuantity: 100,
+                maxQuantity: 100000,
+                features: ['متابعين اجانب', 'بوت', 'خلال 24 ساعة', 'بدون ضمان', '20 جنية لكل 1000']
+            },
+            'followers-foreign-bot-48hours': {
+                name: 'متابعين اجانب تيكتوك - بوت | خلال 48 ساعة | ضمان 7 ايام | 30 جنية لكل 1000',
+                description: 'متابعين اجانب تيكتوك بوت خلال 48 ساعة ضمان 7 ايام',
+                pricePerThousand: 30,
+                minQuantity: 100,
+                maxQuantity: 100000,
+                features: ['متابعين اجانب', 'بوت', 'خلال 48 ساعة', 'ضمان 7 ايام', '30 جنية لكل 1000']
+            },
+            'followers-foreign-bot-48hours-30days': {
+                name: 'متابعين اجانب تيكتوك - بوت | خلال 48 ساعة | ضمان 30 يوم | 40 جنية لكل 1000',
+                description: 'متابعين اجانب تيكتوك بوت خلال 48 ساعة ضمان 30 يوم',
+                pricePerThousand: 40,
+                minQuantity: 100,
+                maxQuantity: 100000,
+                features: ['متابعين اجانب', 'بوت', 'خلال 48 ساعة', 'ضمان 30 يوم', '40 جنية لكل 1000']
+            },
+            'followers-foreign-bot-premium': {
+                name: 'متابعين اجانب تيكتوك - بوت premium | خلال 48 ساعة | ضمان 30 يوم | 60 جنية لكل 1000',
+                description: 'متابعين اجانب تيكتوك بوت premium خلال 48 ساعة ضمان 30 يوم',
+                pricePerThousand: 60,
+                minQuantity: 100,
+                maxQuantity: 100000,
+                features: ['متابعين اجانب', 'بوت premium', 'خلال 48 ساعة', 'ضمان 30 يوم', '60 جنية لكل 1000']
+            },
+            'views-arab-instant': {
+                name: 'مشاهدات عرب تيكتوك - حقيقين | فوري | بدون ضمان | 4 جنية لكل 1000',
+                description: 'مشاهدات عرب تيكتوك حقيقين فوري بدون ضمان',
+                pricePerThousand: 4,
+                minQuantity: 1000,
+                maxQuantity: 1000000,
+                features: ['مشاهدات عرب', 'حقيقين', 'فوري', 'بدون ضمان', '4 جنية لكل 1000']
+            },
+            'views-arab-24hours': {
+                name: 'مشاهدات عرب تيكتوك - حقيقين | خلال 24 ساعة | ضمان 30 يوم | 6 جنية لكل 1000',
+                description: 'مشاهدات عرب تيكتوك حقيقين خلال 24 ساعة ضمان 30 يوم',
+                pricePerThousand: 6,
+                minQuantity: 1000,
+                maxQuantity: 1000000,
+                features: ['مشاهدات عرب', 'حقيقين', 'خلال 24 ساعة', 'ضمان 30 يوم', '6 جنية لكل 1000']
+            },
+            'views-arab-48hours': {
+                name: 'مشاهدات عرب تيكتوك - حقيقين | خلال 48 ساعة | ضمان 30 يوم | 8 جنية لكل 1000',
+                description: 'مشاهدات عرب تيكتوك حقيقين خلال 48 ساعة ضمان 30 يوم',
+                pricePerThousand: 8,
+                minQuantity: 1000,
+                maxQuantity: 1000000,
+                features: ['مشاهدات عرب', 'حقيقين', 'خلال 48 ساعة', 'ضمان 30 يوم', '8 جنية لكل 1000']
+            },
+            'views-arab-48hours-year': {
+                name: 'مشاهدات عرب تيكتوك - حقيقين | خلال 48 ساعة | ضمان سنة | 10 جنية لكل 1000',
+                description: 'مشاهدات عرب تيكتوك حقيقين خلال 48 ساعة ضمان سنة',
+                pricePerThousand: 10,
+                minQuantity: 1000,
+                maxQuantity: 1000000,
+                features: ['مشاهدات عرب', 'حقيقين', 'خلال 48 ساعة', 'ضمان سنة', '10 جنية لكل 1000']
+            },
+            'views-foreign-24hours': {
+                name: 'مشاهدات اجانب تيكتوك - حقيقين | خلال 24 ساعة | ضمان 30 يوم | 2 جنية لكل 1000',
+                description: 'مشاهدات اجانب تيكتوك حقيقين خلال 24 ساعة ضمان 30 يوم',
+                pricePerThousand: 2,
+                minQuantity: 1000,
+                maxQuantity: 1000000,
+                features: ['مشاهدات اجانب', 'حقيقين', 'خلال 24 ساعة', 'ضمان 30 يوم', '2 جنية لكل 1000']
+            },
+            'views-foreign-instant': {
+                name: 'مشاهدات اجانب تيكتوك - حقيقين | فوري | بدون ضمان | 1.5 جنية لكل 1000',
+                description: 'مشاهدات اجانب تيكتوك حقيقين فوري بدون ضمان',
+                pricePerThousand: 1.5,
+                minQuantity: 1000,
+                maxQuantity: 1000000,
+                features: ['مشاهدات اجانب', 'حقيقين', 'فوري', 'بدون ضمان', '1.5 جنية لكل 1000']
+            },
+            'views-foreign-48hours': {
+                name: 'مشاهدات اجانب تيكتوك - حقيقين | خلال 48 ساعة | ضمان 30 يوم | 3 جنية لكل 1000',
+                description: 'مشاهدات اجانب تيكتوك حقيقين خلال 48 ساعة ضمان 30 يوم',
+                pricePerThousand: 3,
+                minQuantity: 1000,
+                maxQuantity: 1000000,
+                features: ['مشاهدات اجانب', 'حقيقين', 'خلال 48 ساعة', 'ضمان 30 يوم', '3 جنية لكل 1000']
+            },
+            'views-foreign-48hours-year': {
+                name: 'مشاهدات اجانب تيكتوك - حقيقين | خلال 48 ساعة | ضمان سنة | 6 جنية لكل 1000',
+                description: 'مشاهدات اجانب تيكتوك حقيقين خلال 48 ساعة ضمان سنة',
+                pricePerThousand: 6,
+                minQuantity: 1000,
+                maxQuantity: 1000000,
+                features: ['مشاهدات اجانب', 'حقيقين', 'خلال 48 ساعة', 'ضمان سنة', '6 جنية لكل 1000']
+            },
+            'views-bot-instant': {
+                name: 'مشاهدات عرب تيكتوك - بوت | فوري | بدون ضمان | 1 جنية لكل 1000',
+                description: 'مشاهدات عرب تيكتوك بوت فوري بدون ضمان',
+                pricePerThousand: 1,
+                minQuantity: 1000,
+                maxQuantity: 1000000,
+                features: ['مشاهدات عرب', 'بوت', 'فوري', 'بدون ضمان', '1 جنية لكل 1000']
+            },
+            'views-bot-24hours': {
+                name: 'مشاهدات عرب تيكتوك - بوت | خلال 24 ساعة | بدون ضمان | 1.5 جنية لكل 1000',
+                description: 'مشاهدات عرب تيكتوك بوت خلال 24 ساعة بدون ضمان',
+                pricePerThousand: 1.5,
+                minQuantity: 1000,
+                maxQuantity: 1000000,
+                features: ['مشاهدات عرب', 'بوت', 'خلال 24 ساعة', 'بدون ضمان', '1.5 جنية لكل 1000']
+            },
+            'views-bot-48hours': {
+                name: 'مشاهدات عرب تيكتوك - بوت | خلال 48 ساعة | بدون ضمان | 2 جنية لكل 1000',
+                description: 'مشاهدات عرب تيكتوك بوت خلال 48 ساعة بدون ضمان',
+                pricePerThousand: 2,
+                minQuantity: 1000,
+                maxQuantity: 1000000,
+                features: ['مشاهدات عرب', 'بوت', 'خلال 48 ساعة', 'بدون ضمان', '2 جنية لكل 1000']
+            },
+            'views-foreign-bot-instant': {
+                name: 'مشاهدات اجانب تيكتوك - بوت | فوري | بدون ضمان | 1.5 جنية لكل 1000',
+                description: 'مشاهدات اجانب تيكتوك بوت فوري بدون ضمان',
+                pricePerThousand: 1.5,
+                minQuantity: 1000,
+                maxQuantity: 1000000,
+                features: ['مشاهدات اجانب', 'بوت', 'فوري', 'بدون ضمان', '1.5 جنية لكل 1000']
+            },
+            'views-foreign-bot-24hours': {
+                name: 'مشاهدات اجانب تيكتوك - بوت | خلال 24 ساعة | بدون ضمان | 1 جنية لكل 1000',
+                description: 'مشاهدات اجانب تيكتوك بوت خلال 24 ساعة بدون ضمان',
+                pricePerThousand: 1,
+                minQuantity: 1000,
+                maxQuantity: 1000000,
+                features: ['مشاهدات اجانب', 'بوت', 'خلال 24 ساعة', 'بدون ضمان', '1 جنية لكل 1000']
+            },
+            'views-foreign-bot-48hours': {
+                name: 'مشاهدات اجانب تيكتوك - بوت | خلال 48 ساعة | بدون ضمان | 75 قرش لكل 1000',
+                description: 'مشاهدات اجانب تيكتوك بوت خلال 48 ساعة بدون ضمان',
+                pricePerThousand: 0.75,
+                minQuantity: 1000,
+                maxQuantity: 1000000,
+                features: ['مشاهدات اجانب', 'بوت', 'خلال 48 ساعة', 'بدون ضمان', '75 قرش لكل 1000']
+            },
+            'likes-arab-instant': {
+                name: 'لايكات عرب تيكتوك - حقيقين | فوري | بدون ضمان | 20 جنية لكل 1000',
+                description: 'لايكات عرب تيكتوك حقيقين فوري بدون ضمان',
+                pricePerThousand: 20,
+                minQuantity: 100,
+                maxQuantity: 50000,
+                features: ['لايكات عرب', 'حقيقين', 'فوري', 'بدون ضمان', '20 جنية لكل 1000']
+            },
+            'likes-arab-instant-guarantee': {
+                name: 'لايكات تيكتوك عرب - حقيقين | فوري | ضمان سنة | 35 جنية لكل 1000',
+                description: 'لايكات تيكتوك عرب حقيقين فوري ضمان سنة',
+                pricePerThousand: 35,
+                minQuantity: 100,
+                maxQuantity: 50000,
+                features: ['لايكات تيكتوك عرب', 'حقيقين', 'فوري', 'ضمان سنة', '35 جنية لكل 1000']
+            },
+            'likes-foreign-instant': {
+                name: 'لايكات تيكتوك اجانب - حقيقين | فوري | بدون ضمان | 18 جنية لكل 1000',
+                description: 'لايكات تيكتوك اجانب حقيقين فوري بدون ضمان',
+                pricePerThousand: 18,
+                minQuantity: 100,
+                maxQuantity: 50000,
+                features: ['لايكات تيكتوك اجانب', 'حقيقين', 'فوري', 'بدون ضمان', '18 جنية لكل 1000']
+            },
+            'likes-foreign-24hours-guarantee': {
+                name: 'لايكات تيكتوك اجانب - حقيقين | خلال 24 ساعة | ضمان سنة | 22 جنية لكل 1000',
+                description: 'لايكات تيكتوك اجانب حقيقين خلال 24 ساعة ضمان سنة',
+                pricePerThousand: 22,
+                minQuantity: 100,
+                maxQuantity: 50000,
+                features: ['لايكات تيكتوك اجانب', 'حقيقين', 'خلال 24 ساعة', 'ضمان سنة', '22 جنية لكل 1000']
+            },
+            'likes-bot-instant': {
+                name: 'لايكات تيكتوك عرب - بوت | فوري | بدون ضمان | 12 جنية لكل 1000',
+                description: 'لايكات تيكتوك عرب بوت فوري بدون ضمان',
+                pricePerThousand: 12,
+                minQuantity: 100,
+                maxQuantity: 50000,
+                features: ['لايكات تيكتوك عرب', 'بوت', 'فوري', 'بدون ضمان', '12 جنية لكل 1000']
+            },
+            'likes-foreign-bot-instant': {
+                name: 'لايكات تيكتوك اجانب - بوت | فوري | بدون ضمان | 10 جنية لكل 1000',
+                description: 'لايكات تيكتوك اجانب بوت فوري بدون ضمان',
+                pricePerThousand: 10,
+                minQuantity: 100,
+                maxQuantity: 50000,
+                features: ['لايكات تيكتوك اجانب', 'بوت', 'فوري', 'بدون ضمان', '10 جنية لكل 1000']
+            },
+            'comments-arab-instant': {
+                name: 'تعليقات تيكتوك عرب - حقيقين | فوري | بدون ضمان | 30 جنية لكل 1000',
+                description: 'تعليقات تيكتوك عرب حقيقين فوري بدون ضمان',
+                pricePerThousand: 30,
+                minQuantity: 50,
+                maxQuantity: 10000,
+                features: ['تعليقات تيكتوك عرب', 'حقيقين', 'فوري', 'بدون ضمان', '30 جنية لكل 1000']
+            },
+            'comments-arab-24hours': {
+                name: 'تعليقات تيكتوك عرب - حقيقين | خلال 24 ساعة | بدون ضمان | 40 جنية لكل 1000',
+                description: 'تعليقات تيكتوك عرب حقيقين خلال 24 ساعة بدون ضمان',
+                pricePerThousand: 40,
+                minQuantity: 50,
+                maxQuantity: 10000,
+                features: ['تعليقات تيكتوك عرب', 'حقيقين', 'خلال 24 ساعة', 'بدون ضمان', '40 جنية لكل 1000']
+            },
+            'comments-arab-48hours': {
+                name: 'تعليقات تيكتوك عرب - حقيقين | خلال 48 ساعة | بدون ضمان | 50 جنية لكل 1000',
+                description: 'تعليقات تيكتوك عرب حقيقين خلال 48 ساعة بدون ضمان',
+                pricePerThousand: 50,
+                minQuantity: 50,
+                maxQuantity: 10000,
+                features: ['تعليقات تيكتوك عرب', 'حقيقين', 'خلال 48 ساعة', 'بدون ضمان', '50 جنية لكل 1000']
+            },
+            'comments-foreign-instant': {
+                name: 'تعليقات تيكتوك اجانب - حقيقين | فوري | بدون ضمان | 20 جنية لكل 1000',
+                description: 'تعليقات تيكتوك اجانب حقيقين فوري بدون ضمان',
+                pricePerThousand: 20,
+                minQuantity: 50,
+                maxQuantity: 10000,
+                features: ['تعليقات تيكتوك اجانب', 'حقيقين', 'فوري', 'بدون ضمان', '20 جنية لكل 1000']
+            },
+            'comments-foreign-24hours': {
+                name: 'تعليقات تيكتوك اجانب - حقيقين | خلال 24 ساعة | بدون ضمان | 30 جنية لكل 1000',
+                description: 'تعليقات تيكتوك اجانب حقيقين خلال 24 ساعة بدون ضمان',
+                pricePerThousand: 30,
+                minQuantity: 50,
+                maxQuantity: 10000,
+                features: ['تعليقات تيكتوك اجانب', 'حقيقين', 'خلال 24 ساعة', 'بدون ضمان', '30 جنية لكل 1000']
+            },
+            'comments-foreign-48hours': {
+                name: 'تعليقات تيكتوك اجانب - حقيقين | خلال 48 ساعة | بدون ضمان | 40 جنية لكل 1000',
+                description: 'تعليقات تيكتوك اجانب حقيقين خلال 48 ساعة بدون ضمان',
+                pricePerThousand: 40,
+                minQuantity: 50,
+                maxQuantity: 10000,
+                features: ['تعليقات تيكتوك اجانب', 'حقيقين', 'خلال 48 ساعة', 'بدون ضمان', '40 جنية لكل 1000']
+            },
+            'comments-bot-instant': {
+                name: 'تعليقات تيكتوك عرب - بوت | فوري | بدون ضمان | 15 جنية لكل 1000',
+                description: 'تعليقات تيكتوك عرب بوت فوري بدون ضمان',
+                pricePerThousand: 15,
+                minQuantity: 50,
+                maxQuantity: 10000,
+                features: ['تعليقات تيكتوك عرب', 'بوت', 'فوري', 'بدون ضمان', '15 جنية لكل 1000']
+            },
+            'comments-bot-24hours': {
+                name: 'تعليقات تيكتوك عرب - بوت | خلال 24 ساعة | بدون ضمان | 16 جنية لكل 1000',
+                description: 'تعليقات تيكتوك عرب بوت خلال 24 ساعة بدون ضمان',
+                pricePerThousand: 16,
+                minQuantity: 50,
+                maxQuantity: 10000,
+                features: ['تعليقات تيكتوك عرب', 'بوت', 'خلال 24 ساعة', 'بدون ضمان', '16 جنية لكل 1000']
+            },
+            'comments-bot-48hours': {
+                name: 'تعليقات تيكتوك عرب - بوت | خلال 48 ساعة | بدون ضمان | 18 جنية لكل 1000',
+                description: 'تعليقات تيكتوك عرب بوت خلال 48 ساعة بدون ضمان',
+                pricePerThousand: 18,
+                minQuantity: 50,
+                maxQuantity: 10000,
+                features: ['تعليقات تيكتوك عرب', 'بوت', 'خلال 48 ساعة', 'بدون ضمان', '18 جنية لكل 1000']
+            },
+            'comments-foreign-bot-24hours': {
+                name: 'تعليقات تيكتوك اجانب - بوت | خلال 24 ساعة | بدون ضمان | 10 جنية لكل 1000',
+                description: 'تعليقات تيكتوك اجانب بوت خلال 24 ساعة بدون ضمان',
+                pricePerThousand: 10,
+                minQuantity: 50,
+                maxQuantity: 10000,
+                features: ['تعليقات تيكتوك اجانب', 'بوت', 'خلال 24 ساعة', 'بدون ضمان', '10 جنية لكل 1000']
+            },
+            'comments-foreign-bot-48hours': {
+                name: 'تعليقات تيكتوك اجانب - بوت | خلال 48 ساعة | بدون ضمان | 15 جنية لكل 1000',
+                description: 'تعليقات تيكتوك اجانب بوت خلال 48 ساعة بدون ضمان',
+                pricePerThousand: 15,
+                minQuantity: 50,
+                maxQuantity: 10000,
+                features: ['تعليقات تيكتوك اجانب', 'بوت', 'خلال 48 ساعة', 'بدون ضمان', '15 جنية لكل 1000']
+            },
+            'likes-live-arab-instant': {
+                name: 'لايكات لايف تيكتوك عرب - حقيقين | فوري | اثناء البث فقط | 17 جنية لكل 1000',
+                description: 'لايكات لايف تيكتوك عرب حقيقين فوري اثناء البث فقط',
+                pricePerThousand: 17,
+                minQuantity: 100,
+                maxQuantity: 50000,
+                features: ['لايكات لايف تيكتوك عرب', 'حقيقين', 'فوري', 'اثناء البث فقط', '17 جنية لكل 1000']
+            },
+            'likes-live-foreign-instant': {
+                name: 'لايكات لايف تيكتوك اجانب - حقيقين | فوري | اثناء البث فقط | 12 جنية لكل 1000',
+                description: 'لايكات لايف تيكتوك اجانب حقيقين فوري اثناء البث فقط',
+                pricePerThousand: 12,
+                minQuantity: 100,
+                maxQuantity: 50000,
+                features: ['لايكات لايف تيكتوك اجانب', 'حقيقين', 'فوري', 'اثناء البث فقط', '12 جنية لكل 1000']
+            },
+            'likes-live-bot-instant': {
+                name: 'لايكات لايف تيكتوك عرب - بوت | فوري | اثناء البث فقط | 8 جنية لكل 1000',
+                description: 'لايكات لايف تيكتوك عرب بوت فوري اثناء البث فقط',
+                pricePerThousand: 8,
+                minQuantity: 100,
+                maxQuantity: 50000,
+                features: ['لايكات لايف تيكتوك عرب', 'بوت', 'فوري', 'اثناء البث فقط', '8 جنية لكل 1000']
+            },
+            'likes-live-foreign-bot-instant': {
+                name: 'لايكات لايف تيتوك اجانب - بوت | فوري | اثناء البث فقط | 6 جنية لكل 1000',
+                description: 'لايكات لايف تيكتوك اجانب بوت فوري اثناء البث فقط',
+                pricePerThousand: 6,
+                minQuantity: 100,
+                maxQuantity: 50000,
+                features: ['لايكات لايف تيكتوك اجانب', 'بوت', 'فوري', 'اثناء البث فقط', '6 جنية لكل 1000']
+            }
+        }
+    },
+    linkedin: {
+        name: 'لينكدان',
+        icon: '💼',
+        services: {
+            'arab_followers_bot': {
+                name: 'متابعين لينكدإن – عرب – بوت | فوري | بدون ضمان | 60 جنيه لكل 1,000',
+                description: 'متابعين عرب بوت لحسابات لينكدإن - فوري - بدون ضمان',
+                pricePerThousand: 60,
+                minQuantity: 100,
+                maxQuantity: 100000,
+                features: ['متابعين عرب', 'بوت سريع', 'فوري', 'بدون ضمان', '60 جنيه لكل 1,000']
+            },
+            'arab_followers_real_24': {
+                name: 'متابعين لينكدإن – عرب – حقيقيين | خلال 24 س | ضمان 30 يوم | 180 جنيه لكل 1,000',
+                description: 'متابعين عرب حقيقيون لحسابات لينكدإن - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 180,
+                minQuantity: 100,
+                maxQuantity: 50000,
+                features: ['متابعين عرب', 'حقيقيون', 'خلال 24 ساعة', 'ضمان 30 يوم', '180 جنيه لكل 1,000']
+            },
+            'arab_followers_premium': {
+                name: 'متابعين لينكدإن – عرب – حقيقيين Premium | خلال 48-72 س | ضمان 90 يوم | 380 جنيه لكل 1,000',
+                description: 'متابعين عرب حقيقيون مميزون لحسابات لينكدإن - خلال 48-72 ساعة - ضمان 90 يوم',
+                pricePerThousand: 380,
+                minQuantity: 100,
+                maxQuantity: 25000,
+                features: ['متابعين عرب', 'حقيقيون Premium', 'خلال 48-72 ساعة', 'ضمان 90 يوم', '380 جنيه لكل 1,000']
+            },
+            'foreign_followers_bot': {
+                name: 'متابعين لينكدإن – أجانب – بوت | فوري | بدون ضمان | 50 جنيه لكل 1,000',
+                description: 'متابعين أجانب بوت لحسابات لينكدإن - فوري - بدون ضمان',
+                pricePerThousand: 50,
+                minQuantity: 100,
+                maxQuantity: 100000,
+                features: ['متابعين أجانب', 'بوت سريع', 'فوري', 'بدون ضمان', '50 جنيه لكل 1,000']
+            },
+            'foreign_followers_real_24': {
+                name: 'متابعين لينكدإن – أجانب – حقيقيين | خلال 24 س | ضمان 30 يوم | 150 جنيه لكل 1,000',
+                description: 'متابعين أجانب حقيقيون لحسابات لينكدإن - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 150,
+                minQuantity: 100,
+                maxQuantity: 50000,
+                features: ['متابعين أجانب', 'حقيقيون', 'خلال 24 ساعة', 'ضمان 30 يوم', '150 جنيه لكل 1,000']
+            },
+            'foreign_followers_premium': {
+                name: 'متابعين لينكدإن – أجانب – حقيقيين Premium | خلال 48-72 س | ضمان 90 يوم | 340 جنيه لكل 1,000',
+                description: 'متابعين أجانب حقيقيون مميزون لحسابات لينكدإن - خلال 48-72 ساعة - ضمان 90 يوم',
+                pricePerThousand: 340,
+                minQuantity: 100,
+                maxQuantity: 25000,
+                features: ['متابعين أجانب', 'حقيقيون Premium', 'خلال 48-72 ساعة', 'ضمان 90 يوم', '340 جنيه لكل 1,000']
+            },
+            'arab_connections_real': {
+                name: 'Connections لينكدإن – عرب – حقيقيين | تدريجي | بدون ضمان | 240 جنيه لكل 1,000',
+                description: 'Connections عرب حقيقيون لحسابات لينكدإن - تدريجي - بدون ضمان',
+                pricePerThousand: 240,
+                minQuantity: 100,
+                maxQuantity: 50000,
+                features: ['Connections عرب', 'حقيقيون', 'تدريجي', 'بدون ضمان', '240 جنيه لكل 1,000']
+            },
+            'arab_connections_premium': {
+                name: 'Connections لينكدإن – عرب – حقيقيين Premium | حسابات نشطة | 450 جنيه لكل 1,000',
+                description: 'Connections عرب حقيقيون مميزون لحسابات لينكدإن - حسابات نشطة',
+                pricePerThousand: 450,
+                minQuantity: 100,
+                maxQuantity: 25000,
+                features: ['Connections عرب', 'حقيقيون Premium', 'حسابات نشطة', '450 جنيه لكل 1,000']
+            },
+            'foreign_connections_real': {
+                name: 'Connections لينكدإن – أجانب – حقيقيين | تدريجي | بدون ضمان | 200 جنيه لكل 1,000',
+                description: 'Connections أجانب حقيقيون لحسابات لينكدإن - تدريجي - بدون ضمان',
+                pricePerThousand: 200,
+                minQuantity: 100,
+                maxQuantity: 50000,
+                features: ['Connections أجانب', 'حقيقيون', 'تدريجي', 'بدون ضمان', '200 جنيه لكل 1,000']
+            },
+            'foreign_connections_premium': {
+                name: 'Connections لينكدإن – أجانب – حقيقيين Premium | حسابات قوية | 420 جنيه لكل 1,000',
+                description: 'Connections أجانب حقيقيون مميزون لحسابات لينكدإن - حسابات قوية',
+                pricePerThousand: 420,
+                minQuantity: 100,
+                maxQuantity: 25000,
+                features: ['Connections أجانب', 'حقيقيون Premium', 'حسابات قوية', '420 جنيه لكل 1,000']
+            },
+            'arab_likes_bot': {
+                name: 'لايكات لينكدإن – عرب – بوت | فوري | بدون ضمان | 50 جنيه لكل 1,000',
+                description: 'لايكات عرب بوت لمنشورات لينكدإن - فوري - بدون ضمان',
+                pricePerThousand: 50,
+                minQuantity: 100,
+                maxQuantity: 100000,
+                features: ['لايكات عرب', 'بوت سريع', 'فوري', 'بدون ضمان', '50 جنيه لكل 1,000']
+            },
+            'arab_likes_real_24': {
+                name: 'لايكات لينكدإن – عرب – حقيقيين | خلال 24 س | ضمان 30 يوم | 130 جنيه لكل 1,000',
+                description: 'لايكات عرب حقيقية لمنشورات لينكدإن - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 130,
+                minQuantity: 100,
+                maxQuantity: 50000,
+                features: ['لايكات عرب', 'حقيقية', 'خلال 24 ساعة', 'ضمان 30 يوم', '130 جنيه لكل 1,000']
+            },
+            'arab_likes_premium': {
+                name: 'لايكات لينكدإن – عرب – حقيقيين Premium | خلال 48 س | ضمان 90 يوم | 260 جنيه لكل 1,000',
+                description: 'لايكات عرب حقيقيون مميزون لمنشورات لينكدإن - خلال 48 ساعة - ضمان 90 يوم',
+                pricePerThousand: 260,
+                minQuantity: 100,
+                maxQuantity: 25000,
+                features: ['لايكات عرب', 'حقيقيون Premium', 'خلال 48 ساعة', 'ضمان 90 يوم', '260 جنيه لكل 1,000']
+            },
+            'foreign_likes_bot': {
+                name: 'لايكات لينكدإن – أجانب – بوت | فوري | بدون ضمان | 45 جنيه لكل 1,000',
+                description: 'لايكات أجانب بوت لمنشورات لينكدإن - فوري - بدون ضمان',
+                pricePerThousand: 45,
+                minQuantity: 100,
+                maxQuantity: 100000,
+                features: ['لايكات أجانب', 'بوت سريع', 'فوري', 'بدون ضمان', '45 جنيه لكل 1,000']
+            },
+            'foreign_likes_real_24': {
+                name: 'لايكات لينكدإن – أجانب – حقيقيين | خلال 24 س | ضمان 30 يوم | 115 جنيه لكل 1,000',
+                description: 'لايكات أجانب حقيقية لمنشورات لينكدإن - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 115,
+                minQuantity: 100,
+                maxQuantity: 50000,
+                features: ['لايكات أجانب', 'حقيقية', 'خلال 24 ساعة', 'ضمان 30 يوم', '115 جنيه لكل 1,000']
+            },
+            'foreign_likes_premium': {
+                name: 'لايكات لينكدإن – أجانب – حقيقيين Premium | خلال 48-72 س | ضمان 90 يوم | 240 جنيه لكل 1,000',
+                description: 'لايكات أجانب حقيقيون مميزون لمنشورات لينكدإن - خلال 48-72 ساعة - ضمان 90 يوم',
+                pricePerThousand: 240,
+                minQuantity: 100,
+                maxQuantity: 25000,
+                features: ['لايكات أجانب', 'حقيقيون Premium', 'خلال 48-72 ساعة', 'ضمان 90 يوم', '240 جنيه لكل 1,000']
+            },
+            'arab_comments_bot': {
+                name: 'تعليقات لينكدإن – عرب – بوت | فوري | بدون ضمان | 80 جنيه لكل 1,000',
+                description: 'تعليقات عرب بوت لمنشورات لينكدإن - فوري - بدون ضمان',
+                pricePerThousand: 80,
+                minQuantity: 50,
+                maxQuantity: 10000,
+                features: ['تعليقات عرب', 'بوت سريع', 'فوري', 'بدون ضمان', '80 جنيه لكل 1,000']
+            },
+            'arab_comments_real_24': {
+                name: 'تعليقات لينكدإن – عرب – حقيقيين | خلال 24-48 س | ضمان 30 يوم | 260 جنيه لكل 1,000',
+                description: 'تعليقات عرب حقيقية لمنشورات لينكدإن - خلال 24-48 ساعة - ضمان 30 يوم',
+                pricePerThousand: 260,
+                minQuantity: 50,
+                maxQuantity: 5000,
+                features: ['تعليقات عرب', 'حقيقية', 'خلال 24-48 ساعة', 'ضمان 30 يوم', '260 جنيه لكل 1,000']
+            },
+            'arab_comments_custom': {
+                name: 'تعليقات لينكدإن – عرب – حقيقيين مخصصة | محتوى احترافي | 480 جنيه لكل 1,000',
+                description: 'تعليقات عرب حقيقية مخصصة لمنشورات لينكدإن - محتوى احترافي',
+                pricePerThousand: 480,
+                minQuantity: 50,
+                maxQuantity: 2500,
+                features: ['تعليقات عرب', 'حقيقية مخصصة', 'محتوى احترافي', '480 جنيه لكل 1,000']
+            },
+            'foreign_comments_bot': {
+                name: 'تعليقات لينكدإن – أجانب – بوت | فوري | بدون ضمان | 70 جنيه لكل 1,000',
+                description: 'تعليقات أجانب بوت لمنشورات لينكدإن - فوري - بدون ضمان',
+                pricePerThousand: 70,
+                minQuantity: 50,
+                maxQuantity: 10000,
+                features: ['تعليقات أجانب', 'بوت سريع', 'فوري', 'بدون ضمان', '70 جنيه لكل 1,000']
+            },
+            'foreign_comments_real_24': {
+                name: 'تعليقات لينكدإن – أجانب – حقيقيين | خلال 24-48 س | ضمان 30 يوم | 230 جنيه لكل 1,000',
+                description: 'تعليقات أجانب حقيقية لمنشورات لينكدإن - خلال 24-48 ساعة - ضمان 30 يوم',
+                pricePerThousand: 230,
+                minQuantity: 50,
+                maxQuantity: 5000,
+                features: ['تعليقات أجانب', 'حقيقية', 'خلال 24-48 ساعة', 'ضمان 30 يوم', '230 جنيه لكل 1,000']
+            },
+            'shares_bot': {
+                name: 'مشاركات لينكدإن – بوت | فوري | بدون ضمان | 45 جنيه لكل 1,000',
+                description: 'مشاركات بوت لمنشورات لينكدإن - فوري - بدون ضمان',
+                pricePerThousand: 45,
+                minQuantity: 100,
+                maxQuantity: 100000,
+                features: ['مشاركات بوت', 'فوري', 'بدون ضمان', '45 جنيه لكل 1,000']
+            },
+            'shares_real': {
+                name: 'مشاركات لينكدإن – حقيقيين | خلال 24 س | ضمان 30 يوم | 140 جنيه لكل 1,000',
+                description: 'مشاركات حقيقية لمنشورات لينكدإن - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 140,
+                minQuantity: 100,
+                maxQuantity: 50000,
+                features: ['مشاركات حقيقية', 'خلال 24 ساعة', 'ضمان 30 يوم', '140 جنيه لكل 1,000']
+            },
+            'profile_views_bot': {
+                name: 'مشاهدات بروفايل لينكدإن – بوت | فوري | بدون ضمان | 35 جنيه لكل 1,000',
+                description: 'مشاهدات بروفايل بوت لحسابات لينكدإن - فوري - بدون ضمان',
+                pricePerThousand: 35,
+                minQuantity: 100,
+                maxQuantity: 100000,
+                features: ['مشاهدات بروفايل', 'بوت سريع', 'فوري', 'بدون ضمان', '35 جنيه لكل 1,000']
+            },
+            'profile_views_real': {
+                name: 'مشاهدات بروفايل لينكدإن – حقيقيين | خلال 24 س | ضمان 30 يوم | 100 جنيه لكل 1,000',
+                description: 'مشاهدات بروفايل حقيقية لحسابات لينكدإن - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 100,
+                minQuantity: 100,
+                maxQuantity: 50000,
+                features: ['مشاهدات بروفايل', 'حقيقية', 'خلال 24 ساعة', 'ضمان 30 يوم', '100 جنيه لكل 1,000']
+            }
+        }
+    },
+    telegram: {
+        name: 'تليجرام',
+        icon: '💬',
+        services: {
+            'arab_group_bot': {
+                name: 'أعضاء جروب تيليجرام – عرب – بوت | فوري | بدون ضمان | 20 جنيه لكل 1,000',
+                description: 'أعضاء عرب بوت لمجموعات تيليجرام - فوري - بدون ضمان',
+                pricePerThousand: 20,
+                minQuantity: 1000,
+                maxQuantity: 100000,
+                features: ['أعضاء عرب', 'بوت سريع', 'فوري', 'بدون ضمان', '20 جنيه لكل 1,000']
+            },
+            'arab_group_real': {
+                name: 'أعضاء جروب تيليجرام – عرب – حقيقيين | خلال 24 س | ضمان 30 يوم | 65 جنيه لكل 1,000',
+                description: 'أعضاء عرب حقيقيين لمجموعات تيليجرام - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 65,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['أعضاء عرب', 'حقيقيون', 'خلال 24 ساعة', 'ضمان 30 يوم', '65 جنيه لكل 1,000']
+            },
+            'arab_group_premium': {
+                name: 'أعضاء جروب تيليجرام – عرب – حقيقيين Premium | خلال 48 س | ضمان مدى الحياة | 150 جنيه لكل 1,000',
+                description: 'أعضاء عرب حقيقيين مميزين لمجموعات تيليجرام - خلال 48 ساعة - ضمان مدى الحياة',
+                pricePerThousand: 150,
+                minQuantity: 1000,
+                maxQuantity: 25000,
+                features: ['أعضاء عرب', 'حقيقيون Premium', 'خلال 48 ساعة', 'ضمان مدى الحياة', '150 جنيه لكل 1,000']
+            },
+            'foreign_group_bot': {
+                name: 'أعضاء جروب تيليجرام – أجانب – بوت | فوري | بدون ضمان | 15 جنيه لكل 1,000',
+                description: 'أعضاء أجانب بوت لمجموعات تيليجرام - فوري - بدون ضمان',
+                pricePerThousand: 15,
+                minQuantity: 1000,
+                maxQuantity: 100000,
+                features: ['أعضاء أجانب', 'بوت سريع', 'فوري', 'بدون ضمان', '15 جنيه لكل 1,000']
+            },
+            'foreign_group_real': {
+                name: 'أعضاء جروب تيليجرام – أجانب – حقيقيين | خلال 24 س | ضمان 30 يوم | 50 جنيه لكل 1,000',
+                description: 'أعضاء أجانب حقيقيين لمجموعات تيليجرام - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 50,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['أعضاء أجانب', 'حقيقيون', 'خلال 24 ساعة', 'ضمان 30 يوم', '50 جنيه لكل 1,000']
+            },
+            'foreign_group_premium': {
+                name: 'أعضاء جروب تيليجرام – أجانب – حقيقيين Premium | خلال 48‑72 س | ضمان مدى الحياة | 130 جنيه لكل 1,000',
+                description: 'أعضاء أجانب حقيقيون مميزين لمجموعات تيليجرام - خلال 48-72 ساعة - ضمان مدى الحياة',
+                pricePerThousand: 130,
+                minQuantity: 1000,
+                maxQuantity: 25000,
+                features: ['أعضاء أجانب', 'حقيقيون Premium', 'خلال 48-72 ساعة', 'ضمان مدى الحياة', '130 جنيه لكل 1,000']
+            },
+            'arab_channel_bot': {
+                name: 'أعضاء قناة تيليجرام – عرب – بوت | فوري | بدون ضمان | 30 جنيه لكل 1,000',
+                description: 'أعضاء عرب بوت لقنوات تيليجرام - فوري - بدون ضمان',
+                pricePerThousand: 30,
+                minQuantity: 1000,
+                maxQuantity: 100000,
+                features: ['أعضاء عرب', 'بوت سريع', 'فوري', 'بدون ضمان', '30 جنيه لكل 1,000']
+            },
+            'arab_channel_real': {
+                name: 'أعضاء قناة تيليجرام – عرب – حقيقيين | خلال 24 س | ضمان 30 يوم | 80 جنيه لكل 1,000',
+                description: 'أعضاء عرب حقيقيون لقنوات تيليجرام - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 80,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['أعضاء عرب', 'حقيقيون', 'خلال 24 ساعة', 'ضمان 30 يوم', '80 جنيه لكل 1,000']
+            },
+            'arab_channel_premium': {
+                name: 'أعضاء قناة تيليجرام – عرب – حقيقيين Premium | خلال 48 س | ضمان مدى الحياة | 200 جنيه لكل 1,000',
+                description: 'أعضاء عرب حقيقيون مميزين لقنوات تيليجرام - خلال 48 ساعة - ضمان مدى الحياة',
+                pricePerThousand: 200,
+                minQuantity: 1000,
+                maxQuantity: 25000,
+                features: ['أعضاء عرب', 'حقيقيون Premium', 'خلال 48 ساعة', 'ضمان مدى الحياة', '200 جنيه لكل 1,000']
+            },
+            'foreign_channel_bot': {
+                name: 'أعضاء قناة تيليجرام – أجانب – بوت | فوري | بدون ضمان | 25 جنيه لكل 1,000',
+                description: 'أعضاء أجانب بوت لقنوات تيليجرام - فوري - بدون ضمان',
+                pricePerThousand: 25,
+                minQuantity: 1000,
+                maxQuantity: 100000,
+                features: ['أعضاء أجانب', 'بوت سريع', 'فوري', 'بدون ضمان', '25 جنيه لكل 1,000']
+            },
+            'foreign_channel_real': {
+                name: 'أعضاء قناة تيليجرام – أجانب – حقيقيين | خلال 24 س | ضمان 30 يوم | 60 جنيه لكل 1,000',
+                description: 'أعضاء أجانب حقيقيون لقنوات تيليجرام - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 60,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['أعضاء أجانب', 'حقيقيون', 'خلال 24 ساعة', 'ضمان 30 يوم', '60 جنيه لكل 1,000']
+            },
+            'foreign_channel_premium': {
+                name: 'أعضاء قناة تيليجرام – أجانب – حقيقيين Premium | خلال 48‑72 س | ضمان مدى الحياة | 180 جنيه لكل 1,000',
+                description: 'أعضاء أجانب حقيقيون مميزين لقنوات تيليجرام - خلال 48-72 ساعة - ضمان مدى الحياة',
+                pricePerThousand: 180,
+                minQuantity: 1000,
+                maxQuantity: 25000,
+                features: ['أعضاء أجانب', 'حقيقيون Premium', 'خلال 48-72 ساعة', 'ضمان مدى الحياة', '180 جنيه لكل 1,000']
+            }
+        }
+    },
+    snapchat: {
+        name: 'سناب شات',
+        icon: '👻',
+        services: {
+            'arab_followers_bot': {
+                name: 'متابعين سناب شات – عرب – بوت | فوري | بدون ضمان | 80 جنيه لكل 1,000',
+                description: 'متابعين عرب بوت لحسابات سناب شات - فوري - بدون ضمان',
+                pricePerThousand: 80,
+                minQuantity: 100,
+                maxQuantity: 100000,
+                features: ['متابعين عرب', 'بوت سريع', 'فوري', 'بدون ضمان', '80 جنيه لكل 1,000']
+            },
+            'arab_followers_real_24_48': {
+                name: 'متابعين سناب شات – عرب – حقيقيين | خلال 24-48 س | ضمان 30 يوم | 260 جنيه لكل 1,000',
+                description: 'متابعين عرب حقيقيون لحسابات سناب شات - خلال 24-48 ساعة - ضمان 30 يوم',
+                pricePerThousand: 260,
+                minQuantity: 100,
+                maxQuantity: 50000,
+                features: ['متابعين عرب', 'حقيقيون', 'خلال 24-48 ساعة', 'ضمان 30 يوم', '260 جنيه لكل 1,000']
+            },
+            'arab_followers_premium': {
+                name: 'متابعين سناب شات – عرب – حقيقيين Premium | خلال 48-72 س | ضمان 90 يوم | 520 جنيه لكل 1,000',
+                description: 'متابعين عرب حقيقيون مميزون لحسابات سناب شات - خلال 48-72 ساعة - ضمان 90 يوم',
+                pricePerThousand: 520,
+                minQuantity: 100,
+                maxQuantity: 25000,
+                features: ['متابعين عرب', 'حقيقيون Premium', 'خلال 48-72 ساعة', 'ضمان 90 يوم', '520 جنيه لكل 1,000']
+            },
+            'foreign_followers_bot': {
+                name: 'متابعين سناب شات – أجانب – بوت | فوري | بدون ضمان | 70 جنيه لكل 1,000',
+                description: 'متابعين أجانب بوت لحسابات سناب شات - فوري - بدون ضمان',
+                pricePerThousand: 70,
+                minQuantity: 100,
+                maxQuantity: 100000,
+                features: ['متابعين أجانب', 'بوت سريع', 'فوري', 'بدون ضمان', '70 جنيه لكل 1,000']
+            },
+            'foreign_followers_real_24_48': {
+                name: 'متابعين سناب شات – أجانب – حقيقيين | خلال 24-48 س | ضمان 30 يوم | 220 جنيه لكل 1,000',
+                description: 'متابعين أجانب حقيقيون لحسابات سناب شات - خلال 24-48 ساعة - ضمان 30 يوم',
+                pricePerThousand: 220,
+                minQuantity: 100,
+                maxQuantity: 50000,
+                features: ['متابعين أجانب', 'حقيقيون', 'خلال 24-48 ساعة', 'ضمان 30 يوم', '220 جنيه لكل 1,000']
+            },
+            'foreign_followers_premium': {
+                name: 'متابعين سناب شات – أجانب – حقيقيين Premium | خلال 48-72 س | ضمان 90 يوم | 480 جنيه لكل 1,000',
+                description: 'متابعين أجانب حقيقيون مميزون لحسابات سناب شات - خلال 48-72 ساعة - ضمان 90 يوم',
+                pricePerThousand: 480,
+                minQuantity: 100,
+                maxQuantity: 25000,
+                features: ['متابعين أجانب', 'حقيقيون Premium', 'خلال 48-72 ساعة', 'ضمان 90 يوم', '480 جنيه لكل 1,000']
+            },
+            'arab_story_views_bot': {
+                name: 'مشاهدات ستوري سناب شات – عرب – بوت | فوري | بدون ضمان | 45 جنيه لكل 1,000',
+                description: 'مشاهدات عرب بوت لستوري سناب شات - فوري - بدون ضمان',
+                pricePerThousand: 45,
+                minQuantity: 1000,
+                maxQuantity: 1000000,
+                features: ['مشاهدات عرب', 'بوت سريع', 'فوري', 'بدون ضمان', '45 جنيه لكل 1,000']
+            },
+            'arab_story_views_real_24': {
+                name: 'مشاهدات ستوري سناب شات – عرب – حقيقيين | خلال 24 س | ضمان 30 يوم | 120 جنيه لكل 1,000',
+                description: 'مشاهدات عرب حقيقية لستوري سناب شات - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 120,
+                minQuantity: 1000,
+                maxQuantity: 500000,
+                features: ['مشاهدات عرب', 'حقيقية', 'خلال 24 ساعة', 'ضمان 30 يوم', '120 جنيه لكل 1,000']
+            },
+            'arab_story_views_premium': {
+                name: 'مشاهدات ستوري سناب شات – عرب – حقيقيين Premium | مشاهدات كاملة | 220 جنيه لكل 1,000',
+                description: 'مشاهدات عرب حقيقية مميزة لستوري سناب شات - مشاهدات كاملة',
+                pricePerThousand: 220,
+                minQuantity: 1000,
+                maxQuantity: 250000,
+                features: ['مشاهدات عرب', 'حقيقية Premium', 'مشاهدات كاملة', '220 جنيه لكل 1,000']
+            },
+            'foreign_story_views_bot': {
+                name: 'مشاهدات ستوري سناب شات – أجانب – بوت | فوري | بدون ضمان | 40 جنيه لكل 1,000',
+                description: 'مشاهدات أجانب بوت لستوري سناب شات - فوري - بدون ضمان',
+                pricePerThousand: 40,
+                minQuantity: 1000,
+                maxQuantity: 1000000,
+                features: ['مشاهدات أجانب', 'بوت سريع', 'فوري', 'بدون ضمان', '40 جنيه لكل 1,000']
+            },
+            'foreign_story_views_real_24': {
+                name: 'مشاهدات ستوري سناب شات – أجانب – حقيقيين | خلال 24 س | ضمان 30 يوم | 100 جنيه لكل 1,000',
+                description: 'مشاهدات أجانب حقيقية لستوري سناب شات - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 100,
+                minQuantity: 1000,
+                maxQuantity: 500000,
+                features: ['مشاهدات أجانب', 'حقيقية', 'خلال 24 ساعة', 'ضمان 30 يوم', '100 جنيه لكل 1,000']
+            },
+            'foreign_story_views_premium': {
+                name: 'مشاهدات ستوري سناب شات – أجانب – حقيقيين Premium | مشاهدات كاملة | 200 جنيه لكل 1,000',
+                description: 'مشاهدات أجانب حقيقية مميزة لستوري سناب شات - مشاهدات كاملة',
+                pricePerThousand: 200,
+                minQuantity: 1000,
+                maxQuantity: 250000,
+                features: ['مشاهدات أجانب', 'حقيقية Premium', 'مشاهدات كاملة', '200 جنيه لكل 1,000']
+            },
+            'spotlight_interaction_bot': {
+                name: 'تفاعل سناب شات Spotlight – بوت | فوري | بدون ضمان | 90 جنيه لكل 1,000',
+                description: 'تفاعل بوت لـ Spotlight سناب شات - فوري - بدون ضمان',
+                pricePerThousand: 90,
+                minQuantity: 100,
+                maxQuantity: 100000,
+                features: ['تفاعل بوت', 'Spotlight', 'فوري', 'بدون ضمان', '90 جنيه لكل 1,000']
+            },
+            'spotlight_interaction_real_24_48': {
+                name: 'تفاعل سناب شات Spotlight – حقيقيين | خلال 24-48 س | ضمان 30 يوم | 260 جنيه لكل 1,000',
+                description: 'تفاعل حقيقي لـ Spotlight سناب شات - خلال 24-48 ساعة - ضمان 30 يوم',
+                pricePerThousand: 260,
+                minQuantity: 100,
+                maxQuantity: 50000,
+                features: ['تفاعل حقيقي', 'Spotlight', 'خلال 24-48 ساعة', 'ضمان 30 يوم', '260 جنيه لكل 1,000']
+            },
+            'arab_friends_addition': {
+                name: 'إضافات أصدقاء سناب شات – عرب – حقيقيين | تدريجي | بدون ضمان | 300 جنيه لكل 1,000',
+                description: 'إضافات أصدقاء عرب حقيقية لسناب شات - تدريجي - بدون ضمان',
+                pricePerThousand: 300,
+                minQuantity: 100,
+                maxQuantity: 10000,
+                features: ['إضافات أصدقاء عرب', 'حقيقية', 'تدريجي', 'بدون ضمان', '300 جنيه لكل 1,000']
+            },
+            'foreign_friends_addition': {
+                name: 'إضافات أصدقاء سناب شات – أجانب – حقيقيين | تدريجي | بدون ضمان | 260 جنيه لكل 1,000',
+                description: 'إضافات أصدقاء أجانب حقيقية لسناب شات - تدريجي - بدون ضمان',
+                pricePerThousand: 260,
+                minQuantity: 100,
+                maxQuantity: 10000,
+                features: ['إضافات أصدقاء أجانب', 'حقيقية', 'تدريجي', 'بدون ضمان', '260 جنيه لكل 1,000']
+            },
+            'story_shares_bot': {
+                name: 'مشاركات ستوري سناب شات – بوت | فوري | بدون ضمان | 60 جنيه لكل 1,000',
+                description: 'مشاركات بوت لستوري سناب شات - فوري - بدون ضمان',
+                pricePerThousand: 60,
+                minQuantity: 100,
+                maxQuantity: 100000,
+                features: ['مشاركات بوت', 'ستوري', 'فوري', 'بدون ضمان', '60 جنيه لكل 1,000']
+            },
+            'story_shares_real': {
+                name: 'مشاركات ستوري سناب شات – حقيقيين | خلال 24 س | ضمان 30 يوم | 180 جنيه لكل 1,000',
+                description: 'مشاركات حقيقية لستوري سناب شات - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 180,
+                minQuantity: 100,
+                maxQuantity: 50000,
+                features: ['مشاركات حقيقية', 'ستوري', 'خلال 24 ساعة', 'ضمان 30 يوم', '180 جنيه لكل 1,000']
+            }
+        }
+    },
+    whatsapp: {
+        name: 'واتساب',
+        icon: '',
+        services: {
+            'arab_group_bot': {
+                name: 'أعضاء جروب واتساب – عرب – بوت | فوري | بدون ضمان | 50 جنيه لكل 1,000',
+                description: 'أعضاء عرب بوت لمجموعات الواتساب - فوري - بدون ضمان',
+                pricePerThousand: 50,
+                minQuantity: 1000,
+                maxQuantity: 100000,
+                features: ['أعضاء عرب', 'بوت سريع', 'فوري', 'بدون ضمان', '50 جنيه لكل 1,000']
+            },
+            'arab_group_real': {
+                name: 'أعضاء جروب واتساب – عرب – حقيقيين | خلال 24 س | ضمان 30 يوم | 130 جنيه لكل 1,000',
+                description: 'أعضاء عرب حقيقيين لمجموعات الواتساب - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 130,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['أعضاء عرب', 'حقيقيين', 'خلال 24 ساعة', 'ضمان 30 يوم', '130 جنيه لكل 1,000']
+            },
+            'arab_group_premium': {
+                name: 'أعضاء جروب واتساب – عرب – حقيقيين Premium | خلال 48 س | ضمان مدى الحياة | 270 جنيه لكل 1,000',
+                description: 'أعضاء عرب حقيقيين مميزين لمجموعات الواتساب - خلال 48 ساعة - ضمان مدى الحياة',
+                pricePerThousand: 270,
+                minQuantity: 1000,
+                maxQuantity: 25000,
+                features: ['أعضاء عرب', 'حقيقيين Premium', 'خلال 48 ساعة', 'ضمان مدى الحياة', '270 جنيه لكل 1,000']
+            },
+            'foreign_group_bot': {
+                name: 'أعضاء جروب واتساب – أجانب – بوت | فوري | بدون ضمان | 45 جنيه لكل 1,000',
+                description: 'أعضاء أجانب بوت لمجموعات الواتساب - فوري - بدون ضمان',
+                pricePerThousand: 45,
+                minQuantity: 1000,
+                maxQuantity: 100000,
+                features: ['أعضاء أجانب', 'بوت سريع', 'فوري', 'بدون ضمان', '45 جنيه لكل 1,000']
+            },
+            'foreign_group_real': {
+                name: 'أعضاء جروب واتساب – أجانب – حقيقيين | خلال 24 س | ضمان 30 يوم | 110 جنيه لكل 1,000',
+                description: 'أعضاء أجانب حقيقيين لمجموعات الواتساب - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 110,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['أعضاء أجانب', 'حقيقيين', 'خلال 24 ساعة', 'ضمان 30 يوم', '110 جنيه لكل 1,000']
+            },
+            'foreign_group_premium': {
+                name: 'أعضاء جروب واتساب – أجانب – حقيقيين Premium | خلال 48‑72 س | ضمان مدى الحياة | 240 جنيه لكل 1,000',
+                description: 'أعضاء أجانب حقيقيين مميزين لمجموعات الواتساب - خلال 48-72 ساعة - ضمان مدى الحياة',
+                pricePerThousand: 240,
+                minQuantity: 1000,
+                maxQuantity: 25000,
+                features: ['أعضاء أجانب', 'حقيقيين Premium', 'خلال 48-72 ساعة', 'ضمان مدى الحياة', '240 جنيه لكل 1,000']
+            },
+            'arab_channel_bot': {
+                name: 'أعضاء قناة واتساب – عرب – بوت | فوري | بدون ضمان | 45 جنيه لكل 1,000',
+                description: 'أعضاء عرب بوت لقنوات الواتساب - فوري - بدون ضمان',
+                pricePerThousand: 45,
+                minQuantity: 1000,
+                maxQuantity: 100000,
+                features: ['أعضاء عرب', 'بوت سريع', 'فوري', 'بدون ضمان', '45 جنيه لكل 1,000']
+            },
+            'arab_channel_real': {
+                name: 'أعضاء قناة واتساب – عرب – حقيقيين | خلال 24 س | ضمان 30 يوم | 120 جنيه لكل 1,000',
+                description: 'أعضاء عرب حقيقيين لقنوات الواتساب - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 120,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['أعضاء عرب', 'حقيقيين', 'خلال 24 ساعة', 'ضمان 30 يوم', '120 جنيه لكل 1,000']
+            },
+            'arab_channel_premium': {
+                name: 'أعضاء قناة واتساب – عرب – حقيقيين Premium | خلال 48 س | ضمان مدى الحياة | 250 جنيه لكل 1,000',
+                description: 'أعضاء عرب حقيقيين مميزين لقنوات الواتساب - خلال 48 ساعة - ضمان مدى الحياة',
+                pricePerThousand: 250,
+                minQuantity: 1000,
+                maxQuantity: 25000,
+                features: ['أعضاء عرب', 'حقيقيين Premium', 'خلال 48 ساعة', 'ضمان مدى الحياة', '250 جنيه لكل 1,000']
+            },
+            'foreign_channel_bot': {
+                name: 'أعضاء قناة واتساب – أجانب – بوت | فوري | بدون ضمان | 40 جنيه لكل 1,000',
+                description: 'أعضاء أجانب بوت لقنوات الواتساب - فوري - بدون ضمان',
+                pricePerThousand: 40,
+                minQuantity: 1000,
+                maxQuantity: 100000,
+                features: ['أعضاء أجانب', 'بوت سريع', 'فوري', 'بدون ضمان', '40 جنيه لكل 1,000']
+            },
+            'foreign_channel_real': {
+                name: 'أعضاء قناة واتساب – أجانب – حقيقيين | خلال 24 س | ضمان 30 يوم | 100 جنيه لكل 1,000',
+                description: 'أعضاء أجانب حقيقيين لقنوات الواتساب - خلال 24 ساعة - ضمان 30 يوم',
+                pricePerThousand: 100,
+                minQuantity: 1000,
+                maxQuantity: 50000,
+                features: ['أعضاء أجانب', 'حقيقيين', 'خلال 24 ساعة', 'ضمان 30 يوم', '100 جنيه لكل 1,000']
+            },
+            'foreign_channel_premium': {
+                name: 'أعضاء قناة واتساب – أجانب – حقيقيين Premium | خلال 48‑72 س | ضمان مدى الحياة | 220 جنيه لكل 1,000',
+                description: 'أعضاء أجانب حقيقيين مميزين لقنوات الواتساب - خلال 48-72 ساعة - ضمان مدى الحياة',
+                pricePerThousand: 220,
+                minQuantity: 1000,
+                maxQuantity: 25000,
+                features: ['أعضاء أجانب', 'حقيقيين Premium', 'خلال 48-72 ساعة', 'ضمان مدى الحياة', '220 جنيه لكل 1,000']
+            }
+        }
+    },
+};
+
+// تحميل بيانات المستخدم
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('DOM Content Loaded');
+    
+    // تحقق من وجود العناصر
+    const platformSelect = document.getElementById('platform');
+    const serviceSelect = document.getElementById('service');
+    
+    console.log('Platform select element:', platformSelect);
+    console.log('Service select element:', serviceSelect);
+    
+    // تحميل البيانات فوراً
+    loadUserData();
+    loadDashboardStats();
+    setupSearchInput();
+    
+    // التحقق من تحميل الإحصائيات بعد ثانية
+    setTimeout(() => {
+        console.log('Checking stats after load...');
+        const totalOrders = document.getElementById('totalOrders').textContent;
+        
+        console.log('Current stats:', {
+            totalOrders: totalOrders
+        });
+        
+        // إذا كانت الإحصائيات لا تزال 0، قم بتحميلها مرة أخرى
+        if (totalOrders === '0') {
+            console.log('Stats are still 0, reloading...');
+            loadDashboardStats();
+        }
+    }, 2000);
+    
+    // اختبار تحديث الخدمات
+    setTimeout(() => {
+        console.log('Testing updateServices...');
+        updateServices();
+    }, 1000);
+});
+
+function loadUserData() {
+    const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+    if (currentUser) {
+        document.getElementById('userName').textContent = currentUser.username || currentUser.fullName || 'مستخدم';
+        document.getElementById('userEmail').textContent = currentUser.email || 'user@example.com';
+        
+        const firstLetter = (currentUser.username || currentUser.fullName || 'U').charAt(0).toUpperCase();
+        document.getElementById('userAvatar').textContent = firstLetter;
+    } else {
+        document.getElementById('userName').textContent = 'ضيف';
+        document.getElementById('userEmail').textContent = 'guest@galaxypro.com';
+        document.getElementById('userAvatar').textContent = 'ز';
+    }
+}
+
+function loadDashboardStats() {
+    console.log('Loading dashboard stats...');
+    
+    // جلب الإحصائيات من globalStats (نفسها المستخدمة في الصفحة الرئيسية)
+    let globalStats = JSON.parse(localStorage.getItem('globalStats'));
+    
+    console.log('Global stats from localStorage:', globalStats);
+    
+    if (!globalStats) {
+        // إذا لم توجد، أنشئ إحصائيات واقعية ومتغيرة
+        globalStats = {
+            completedOrders: 2847,
+            totalSpent: 156780,
+            happyClients: 1923,
+            activeServices: 28,
+            lastUpdate: new Date().toISOString()
+        };
+        localStorage.setItem('globalStats', JSON.stringify(globalStats));
+        console.log('Created new global stats:', globalStats);
+    }
+    
+    // تحديث الإحصائيات المعروضة (إجمالي الطلبات فقط)
+    const totalOrdersEl = document.getElementById('totalOrders');
+    
+    console.log('Total orders element:', totalOrdersEl);
+    
+    if (totalOrdersEl) {
+        const currentOrders = parseInt(totalOrdersEl.textContent) || 0;
+        animateNumber('totalOrders', currentOrders, globalStats.completedOrders, 1000);
+    }
+    
+    // حفظ dashboardStats بنفس القيم للتوافق
+    const stats = {
+        totalOrders: globalStats.completedOrders,
+        completedOrders: globalStats.completedOrders,
+        happyClients: globalStats.happyClients
+    };
+    
+    localStorage.setItem('dashboardStats', JSON.stringify(stats));
+    console.log('Saved dashboard stats:', stats);
+}
+
+function animateNumber(elementId, start, end, duration) {
+    const element = document.getElementById(elementId);
+    const increment = (end - start) / (duration / 50);
+    let current = start;
+    
+    const timer = setInterval(() => {
+        current += increment;
+        if (current >= end) {
+            current = end;
+            clearInterval(timer);
+        }
+        element.textContent = Math.floor(current);
+    }, 50);
+}
+
+function updateServices() {
+    console.log('updateServices called');
+    
+    const platform = document.getElementById('platform');
+    const serviceSelect = document.getElementById('service');
+    
+    console.log('Platform element:', platform);
+    console.log('Service element:', serviceSelect);
+    
+    if (!platform || !serviceSelect) {
+        console.error('Platform or service element not found');
+        return;
+    }
+    
+    const platformValue = platform.value;
+    console.log('Platform selected:', platformValue);
+    console.log('Services database:', servicesDatabase);
+    
+    serviceSelect.innerHTML = '<option value="">اختر الخدمة...</option>';
+    
+    if (platformValue && servicesDatabase[platformValue]) {
+        console.log('Platform services:', servicesDatabase[platformValue].services);
+        const services = servicesDatabase[platformValue].services;
+        
+        Object.keys(services).forEach(serviceKey => {
+            const service = services[serviceKey];
+            console.log('Processing service:', serviceKey, service.name);
+            
+            const option = document.createElement('option');
+            option.value = serviceKey;
+            option.textContent = service.name;
+            serviceSelect.appendChild(option);
+            console.log('Added service option:', service.name);
+        });
+        
+        console.log('Total services added:', serviceSelect.options.length - 1);
+    } else {
+        console.log('No services found for platform:', platformValue);
+        console.log('Available platforms:', Object.keys(servicesDatabase));
+    }
+    
+    updatePrice();
+}
+
+function updatePrice() {
+    const platform = document.getElementById('platform').value;
+    const service = document.getElementById('service').value;
+    const quantity = parseInt(document.getElementById('quantity').value) || 0;
+    
+    const priceDisplay = document.getElementById('priceDisplay');
+    const priceInfo = document.getElementById('priceInfo');
+    
+    if (platform && service && quantity > 0) {
+        const serviceData = servicesDatabase[platform].services[service];
+        
+        // التحقق من الحدود المسموحة
+        if (quantity < serviceData.minQuantity) {
+            priceDisplay.textContent = `الحد الأدنى: ${serviceData.minQuantity}`;
+            priceInfo.textContent = '';
+            priceDisplay.style.color = '#e74c3c';
+            return;
+        }
+        
+        if (quantity > serviceData.maxQuantity) {
+            priceDisplay.textContent = `الحد الأقصى: ${serviceData.maxQuantity}`;
+            priceInfo.textContent = '';
+            priceDisplay.style.color = '#e74c3c';
+            return;
+        }
+        
+        const price = (quantity / 1000) * serviceData.pricePerThousand;
+        
+        priceDisplay.textContent = `${price.toFixed(2)} جنيه`;
+        priceInfo.textContent = `${serviceData.pricePerThousand} جنيه لكل 1000`;
+        priceDisplay.style.color = '#27ae60';
+        
+        // إضافة أنيميشن للسعر
+        priceDisplay.style.animation = 'none';
+        setTimeout(() => {
+            priceDisplay.style.animation = 'pulse 0.3s ease';
+        }, 10);
+    } else {
+        priceDisplay.textContent = '0 جنيه';
+        priceInfo.textContent = '';
+        priceDisplay.style.color = '#333';
+    }
+}
+
+function quickOrder() {
+    const platform = document.getElementById('platform').value;
+    const service = document.getElementById('service').value;
+    const link = document.getElementById('link').value;
+    const quantity = parseInt(document.getElementById('quantity').value) || 0;
+    
+    if (!platform || !service || !link || quantity <= 0) {
+        alert('يرجى ملء جميع الحقول بشكل صحيح');
+        return;
+    }
+    
+    // التحقق من الرابط
+    if (!validateLink()) {
+        alert('يرجى إدخال رابط صحيح للمنصة المختارة');
+        return;
+    }
+    
+    const serviceData = servicesDatabase[platform].services[service];
+    const price = (quantity / 1000) * serviceData.pricePerThousand;
+    
+    const orderData = {
+        platform: servicesDatabase[platform].name,
+        service: serviceData.name,
+        link: link,
+        quantity: quantity,
+        price: price.toFixed(2),
+        timestamp: new Date().toISOString()
+    };
+    
+    localStorage.setItem('currentOrder', JSON.stringify(orderData));
+    
+    // زيادة الإحصائيات عند الطلب
+    incrementStats();
+    
+    // الانتقال لصفحة الدفع
+    window.location.href = `payment.html?service=social-media&platform=${platform}&serviceType=${service}&quantity=${quantity}&price=${price.toFixed(2)}`;
+}
+
+
+function setupSearchInput() {
+    const searchInput = document.getElementById('searchInput');
+    searchInput.addEventListener('input', function() {
+        searchServices();
+    });
+    
+    searchInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            searchServices();
+        }
+    });
+}
+
+function searchServices() {
+    const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+    const searchResults = document.getElementById('searchResults');
+    
+    if (searchTerm.length < 2) {
+        searchResults.classList.remove('active');
+        searchResults.innerHTML = '';
+        return;
+    }
+    
+    const results = [];
+    
+    // البحث في جميع المنصات والخدمات
+    Object.keys(servicesDatabase).forEach(platform => {
+        const platformData = servicesDatabase[platform];
+        
+        Object.keys(platformData.services).forEach(serviceKey => {
+            const service = platformData.services[serviceKey];
+            
+            // نص البحث الشامل
+            const searchText = `${platformData.name} ${service.name} ${service.description}`.toLowerCase();
+            
+            // البحث المطابق
+            if (searchText.includes(searchTerm)) {
+                results.push({
+                    platform: platform,
+                    service: serviceKey,
+                    platformName: platformData.name,
+                    serviceName: service.name,
+                    description: service.description,
+                    price: service.pricePerThousand,
+                    // إضافة درجة التطابق
+                    matchScore: calculateMatchScore(searchTerm, searchText)
+                });
+            }
+        });
+    });
+    
+    // ترتيب النتائج حسب درجة التطابق
+    results.sort((a, b) => b.matchScore - a.matchScore);
+    
+    if (results.length > 0) {
+        searchResults.innerHTML = `
+            <h4>🔍 تم العثور على ${results.length} خدمة:</h4>
+            ${results.slice(0, 10).map((result, index) => `
+                <div class="search-result-item" onclick="fillServiceFromSearch('${result.platform}', '${result.service}')">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <strong>${result.platformName} - ${result.serviceName}</strong>
+                            <p>${result.description}</p>
+                        </div>
+                        <div style="text-align: left;">
+                            <div style="color: #27ae60; font-weight: bold;">${result.price} جنيه/1000</div>
+                            ${index === 0 ? '<span style="background: #3498db; color: white; padding: 2px 8px; border-radius: 10px; font-size: 11px;">الأكثر تطابقاً</span>' : ''}
+                        </div>
+                    </div>
+                </div>
+            `).join('')}
+            ${results.length > 10 ? `<p style="text-align: center; color: #aaa; margin-top: 10px;">و ${results.length - 10} نتائج أخرى...</p>` : ''}
+        `;
+        searchResults.classList.add('active');
+    } else {
+        searchResults.innerHTML = `
+            <div style="text-align: center; padding: 20px;">
+                <p style="color: #e74c3c;">❌ لم يتم العثور على نتائج</p>
+                <p style="color: #aaa; font-size: 14px;">جرب البحث بكلمات مختلفة مثل: "متابعين"، "لايكات"، "مشاهدات"، أو اسم المنصة</p>
+            </div>
+        `;
+        searchResults.classList.add('active');
+    }
+}
+
+// دالة لحساب درجة التطابق
+function validateLink() {
+    const platform = document.getElementById('platform').value;
+    const link = document.getElementById('link').value;
+    const linkError = document.getElementById('linkError');
+    const linkInput = document.getElementById('link');
+    
+    if (!link) {
+        linkError.style.display = 'none';
+        linkInput.style.borderColor = '';
+        return true;
+    }
+    
+    // روابط المنصات المتاحة
+    const platformUrls = {
+        'instagram': ['instagram.com', 'instagr.am'],
+        'facebook': ['facebook.com', 'fb.com'],
+        'twitter': ['twitter.com', 'x.com', 't.co'],
+        'youtube': ['youtube.com', 'youtu.be'],
+        'tiktok': ['tiktok.com'],
+        'telegram': ['t.me', 'telegram.org'],
+        'whatsapp': ['wa.me', 'api.whatsapp.com', 'chat.whatsapp.com'],
+        'snapchat': ['snapchat.com'],
+        'linkedin': ['linkedin.com', 'lnkd.in']
+    };
+    
+    if (!platform) {
+        linkError.textContent = '⚠️ يرجى اختيار المنصة أولاً';
+        linkError.style.display = 'block';
+        linkInput.style.borderColor = '#e74c3c';
+        return false;
+    }
+    
+    const validUrls = platformUrls[platform];
+    let isValid = false;
+    
+    // التحقق من الرابط
+    for (const url of validUrls) {
+        if (link.includes(url)) {
+            isValid = true;
+            break;
+        }
+    }
+    
+    if (isValid) {
+        linkError.style.display = 'none';
+        linkInput.style.borderColor = '#27ae60';
+        return true;
+    } else {
+        const platformNames = {
+            'instagram': 'انستجرام',
+            'facebook': 'فيسبوك',
+            'twitter': 'تويتر/X',
+            'youtube': 'يوتيوب',
+            'tiktok': 'تيك توك',
+            'telegram': 'تليجرام',
+            'whatsapp': 'واتساب',
+            'snapchat': 'سناب شات',
+            'linkedin': 'لينكدان'
+        };
+        
+        linkError.textContent = `❌ يجب أن يكون رابط ${platformNames[platform]} صحيحًا`;
+        linkError.style.display = 'block';
+        linkInput.style.borderColor = '#e74c3c';
+        return false;
+    }
+}
+
+function updatePlaceholder() {
+    const platform = document.getElementById('platform').value;
+    const linkInput = document.getElementById('link');
+    
+    const placeholders = {
+        'instagram': 'https://instagram.com/username',
+        'facebook': 'https://facebook.com/page',
+        'twitter': 'https://twitter.com/username',
+        'youtube': 'https://youtube.com/channel',
+        'tiktok': 'https://tiktok.com/@username',
+        'telegram': 'https://t.me/channel',
+        'whatsapp': 'https://wa.me/1234567890',
+        'snapchat': 'https://snapchat.com/add/username',
+        'linkedin': 'https://linkedin.com/in/username'
+    };
+    
+    linkInput.placeholder = placeholders[platform] || 'https://...';
+    // إعادة تعيين التحقق عند تغيير المنصة
+    document.getElementById('linkError').style.display = 'none';
+    linkInput.style.borderColor = '';
+}
+
+function fillServiceFromSearch(platform, serviceKey) {
+    document.getElementById('platform').value = platform;
+    updateServices();
+    document.getElementById('service').value = serviceKey;
+    
+    const serviceData = servicesDatabase[platform].services[serviceKey];
+    document.getElementById('quantity').value = serviceData.minQuantity;
+    updatePrice();
+    
+    // التمرير إلى نموذج الطلب
+    document.querySelector('.order-form-section').scrollIntoView({ behavior: 'smooth' });
+    
+    // إغلاق نتائج البحث
+    document.getElementById('searchResults').classList.remove('active');
+    document.getElementById('searchInput').value = '';
+}
+
+
+// تحديث الصفحة كل دقيقة مثل الصفحة الرئيسية
+setInterval(() => {
+    loadDashboardStats();
+}, 60000);
+
+// محاكاة النشاط الطبيعي للإحصائيات كل 30 ثانية
+setInterval(() => {
+    simulateActivity();
+}, 30000);
+
+// محاكاة النشاط الطبيعي
+function simulateActivity() {
+    const stats = JSON.parse(localStorage.getItem('dashboardStats'));
+    const globalStats = JSON.parse(localStorage.getItem('globalStats'));
+    
+    if (!stats || !globalStats) return;
+    
+    // احتمالية 30% لإضافة طلب جديد (محاكاة نشاط المستخدمين)
+    if (Math.random() < 0.3) {
+        const orderAmount = Math.floor(Math.random() * 200) + 30; // 30-230 جنيه
+        
+        stats.totalOrders += 1;
+        stats.completedOrders += 1;
+        
+        // تحديث globalStats
+        globalStats.completedOrders = stats.totalOrders;
+        globalStats.totalSpent += orderAmount;
+        globalStats.lastUpdate = new Date().toISOString();
+        
+        // زيادة العملاء السعداء بشكل معقول
+        if (stats.totalOrders % 8 === 0) {
+            stats.happyClients += 1;
+            globalStats.happyClients += 1;
+        }
+        
+        localStorage.setItem('dashboardStats', JSON.stringify(stats));
+        localStorage.setItem('globalStats', JSON.stringify(globalStats));
+        
+        // تحديث العرض بشكل سلس (إجمالي الطلبات فقط)
+        animateNumber('totalOrders', parseInt(document.getElementById('totalOrders').textContent), stats.totalOrders, 1000);
+    }
+}
+
+// تحديث الأرقام عند كل طلب جديد
+function incrementStats() {
+    let stats = JSON.parse(localStorage.getItem('dashboardStats'));
+    let globalStats = JSON.parse(localStorage.getItem('globalStats'));
+    
+    if (!stats) {
+        stats = {
+            totalOrders: 2847,
+            completedOrders: 2847,
+            happyClients: 1923
+        };
+    }
+    
+    if (!globalStats) {
+        globalStats = {
+            completedOrders: 2847,
+            totalSpent: 156780,
+            happyClients: 1923,
+            activeServices: 28
+        };
+    }
+    
+    // زيادات واقعية عند كل طلب جديد
+    const orderAmount = Math.floor(Math.random() * 300) + 50; // 50-350 جنيه للطلب الواحد
+    
+    stats.totalOrders += 1;
+    stats.completedOrders += 1;
+    
+    // تحديث globalStats
+    globalStats.completedOrders = stats.totalOrders;
+    globalStats.totalSpent += orderAmount;
+    globalStats.lastUpdate = new Date().toISOString();
+    
+    // زيادة العملاء السعداء بشكل معقول (كل 10 طلبات تقريباً)
+    if (stats.totalOrders % 10 === 0) {
+        stats.happyClients += 1;
+        globalStats.happyClients += 1;
+    }
+    
+    localStorage.setItem('dashboardStats', JSON.stringify(stats));
+    localStorage.setItem('globalStats', JSON.stringify(globalStats));
+    
+    // تحديث العرض فوراً (إجمالي الطلبات فقط)
+    const currentOrders = parseInt(document.getElementById('totalOrders').textContent) || 0;
+    animateNumber('totalOrders', currentOrders, stats.totalOrders, 500);
+}
+
+</script>
+
+<style>
+.service-features {
+    margin: 15px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.feature-tag {
+    background: rgba(52,152,219,0.2);
+    border: 1px solid rgba(52,152,219,0.3);
+    border-radius: 15px;
+    padding: 4px 10px;
+    font-size: 12px;
+    color: #3498db;
+}
+
+.price-info {
+    margin: 15px 0;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.price-per-thousand {
+    display: block;
+    color: #2ecc71;
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.min-max {
+    display: block;
+    color: #aaa;
+    font-size: 12px;
+}
+
+.search-result-item {
+    background: rgba(52,152,219,0.1);
+    border: 1px solid rgba(52,152,219,0.3);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.search-result-item:hover {
+    background: rgba(52,152,219,0.2);
+    transform: translateX(-5px);
+}
+
+.search-result-item strong {
+    color: #3498db;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.search-result-item p {
+    color: #aaa;
+    font-size: 14px;
+    margin: 0;
+}
+</style>
+
+</body>
+</html>
+
+

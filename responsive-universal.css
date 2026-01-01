@@ -1,0 +1,296 @@
+/* ===== Responsive Universal Design ===== */
+
+/* Base reset and performance */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Performance optimizations */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  /* Font optimization for all devices */
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Cairo', sans-serif;
+  line-height: 1.6;
+  /* Prevent text selection issues */
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+  /* Prevent long content horizontal scrolling */
+  overflow-x: hidden;
+  /* Better touch scrolling on mobile */
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Universal container styles */
+.container,
+.auth-box,
+.gate {
+  max-width: 100%;
+  width: 90%;
+  margin: 0 auto;
+}
+
+/* Desktop first approach */
+@media (min-width: 1200px) {
+  .container,
+  .auth-box {
+    max-width: 500px;
+    padding: 40px;
+  }
+  
+  .service-gates {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+}
+
+/* Large tablets and small desktops */
+@media (max-width: 1199px) and (min-width: 992px) {
+  .container,
+  .auth-box {
+    max-width: 450px;
+    padding: 35px;
+  }
+  
+  .service-gates {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+  }
+}
+
+/* Tablets */
+@media (max-width: 991px) and (min-width: 768px) {
+  .container,
+  .auth-box {
+    max-width: 400px;
+    padding: 30px;
+  }
+  
+  .service-gates {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  
+  h1 { font-size: 1.8em; }
+  h2 { font-size: 1.5em; }
+  h3 { font-size: 1.3em; }
+}
+
+/* Mobile landscape */
+@media (max-width: 767px) and (min-width: 481px) {
+  .container,
+  .auth-box {
+    width: 95%;
+    padding: 25px;
+  }
+  
+  .service-gates {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  h1 { font-size: 1.6em; }
+  h2 { font-size: 1.4em; }
+  h3 { font-size: 1.2em; }
+  
+  /* Disable heavy animations */
+  .animated-bg,
+  .animated-bg::before,
+  .animated-bg::after,
+  .social-icons-bg,
+  #snow-bg {
+    display: none !important;
+  }
+  
+  body {
+    background: #0f0f0f !important;
+    background-image: none !important;
+  }
+}
+
+/* Mobile portrait */
+@media (max-width: 480px) {
+  .container,
+  .auth-box {
+    width: 98%;
+    padding: 20px;
+  }
+  
+  .service-gates {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  
+  h1 { font-size: 1.4em; }
+  h2 { font-size: 1.3em; }
+  h3 { font-size: 1.1em; }
+  p { font-size: 0.9em; }
+  
+  /* Disable all animations on small mobile */
+  .animated-bg,
+  .animated-bg::before,
+  .animated-bg::after,
+  .social-icons-bg,
+  #snow-bg {
+    display: none !important;
+  }
+  
+  body {
+    background: #0f0f0f !important;
+    background-image: none !important;
+  }
+  
+  /* Optimize buttons for touch */
+  button,
+  .submit-btn,
+  input[type="submit"] {
+    min-height: 44px;
+    padding: 12px 20px;
+    font-size: 14px;
+    touch-action: manipulation;
+  }
+  
+  /* Optimize form inputs */
+  input,
+  select,
+  textarea {
+    min-height: 44px;
+    padding: 10px;
+    font-size: 16px; /* Prevent zoom on iOS */
+  }
+  
+  /* Reduce shadows and effects */
+  .container,
+  .auth-box,
+  .gate {
+    box-shadow: none !important;
+    border: 1px solid #333 !important;
+  }
+  
+  /* Disable hover effects */
+  .gate:hover,
+  .submit-btn:hover,
+  button:hover {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 360px) {
+  .container,
+  .auth-box {
+    width: 100%;
+    padding: 15px;
+    border-radius: 0;
+  }
+  
+  h1 { font-size: 1.3em; }
+  h2 { font-size: 1.2em; }
+  h3 { font-size: 1em; }
+  p { font-size: 0.85em; }
+}
+
+/* High DPI displays optimization */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  /* Better rendering on retina displays */
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #0f0f0f !important;
+    color: #fff !important;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print styles */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  
+  .container,
+  .auth-box {
+    box-shadow: none !important;
+    border: 1px solid #ccc !important;
+  }
+}
+
+/* Cross-browser compatibility */
+@supports (display: grid) {
+  .service-gates {
+    display: grid;
+  }
+}
+
+@supports not (display: grid) {
+  .service-gates {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  
+  .service-gates .gate {
+    flex: 1 1 45%;
+    margin: 10px;
+  }
+}
+
+/* Touch device optimization */
+@media (hover: none) and (pointer: coarse) {
+  button,
+  .submit-btn,
+  .gate {
+    cursor: default;
+  }
+  
+  .gate:hover,
+  .submit-btn:hover,
+  button:hover {
+    transform: none !important;
+  }
+}
+
+/* Keyboard navigation support */
+button:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid #3498db;
+  outline-offset: 2px;
+}
+
+/* Screen reader support */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
